@@ -79,7 +79,10 @@ test('home: in-page links scroll, the colour switch works and persists, fonts fi
   await page.locator('a.btn[href="#tr"]').first().click();
   await page.waitForTimeout(1200);
   assert.ok((await page.evaluate(() => scrollY)) > before + 300, 'Tournaments button scrolled the page');
-  const sw = page.locator('button[aria-label*="colour" i], button[aria-label*="color" i]').first();
+  // v91: no floating colour button; the colour switch lives in the player sheet (island -> Now playing -> palette)
+  await page.locator('.lwp-ic').click();
+  await page.locator('.lwp-open').click();
+  const sw = page.locator('.lwp-th');
   const k0 = await page.evaluate(() => localStorage.getItem('ie_accent'));
   await sw.click();
   const k1 = await page.evaluate(() => localStorage.getItem('ie_accent'));
@@ -89,6 +92,37 @@ test('home: in-page links scroll, the colour switch works and persists, fonts fi
   assert.equal(await page.evaluate(() => document.querySelector('link[data-asyncfont]')?.media), 'all', 'font stylesheet switched to media=all');
   assert.deepEqual(problems, []);
   await ctx.close();
+});
+
+test('v91: no floating buttons, and the island group is centred on PC and phone', { skip: !exe && 'no Chrome' }, async () => {
+  const seed = () => {
+    localStorage.setItem('ie_tourneys', JSON.stringify([{ n: 'Elite Cup S3', s: 'up', start: new Date(Date.now() + 172800000).toISOString(), rg: true }]));
+  };
+  for (const opts of [{ viewport: { width: 1440, height: 900 } }, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }]) {
+    for (const path of ['/', '/tournaments.html']) {
+      const { ctx, page, problems } = await newPage(opts);
+      await page.addInitScript(seed);
+      await page.goto(srv.base + path, { waitUntil: 'load' });
+      await page.waitForTimeout(1800);
+      const r = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth, floats = [];
+        document.querySelectorAll('body *').forEach(el => {
+          if (el.closest('#ie-isl, header, #hd, nav, aside, [role=dialog]') || !['BUTTON', 'A'].includes(el.tagName) && !/fab|toggle|-th$|-tg$/.test(el.id)) return;
+          const cs = getComputedStyle(el), b = el.getBoundingClientRect();
+          if (cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.top > -1 && b.bottom <= innerHeight + 1) floats.push(el.id || el.className);
+        });
+        const isl = document.querySelector('#ie-isl'), kids = [...isl.children].filter(k => k.getBoundingClientRect().width > 0).map(k => k.getBoundingClientRect());
+        const l = Math.min(...kids.map(k => k.left)), rr = Math.max(...kids.map(k => k.right));
+        return { vw, floats, centre: (l + rr) / 2, left: l, right: rr, top: isl.getBoundingClientRect().top };
+      });
+      assert.deepEqual(r.floats, [], `${path} ${opts.viewport.width}px: floating buttons found`);
+      assert.ok(Math.abs(r.centre - r.vw / 2) <= 1.5, `${path} ${opts.viewport.width}px: island group centre ${r.centre} vs ${r.vw / 2}`);
+      assert.ok(r.left >= 0 && r.right <= r.vw, 'island stays on screen');
+      assert.ok(r.top >= 69, 'island sits under the header, never over the logo or menu');
+      assert.deepEqual(problems, []);
+      await ctx.close();
+    }
+  }
 });
 
 test('home: phone layout has no sideways scroll', { skip: !exe && 'no Chrome' }, async () => {

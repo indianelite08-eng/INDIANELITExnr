@@ -300,7 +300,7 @@
       var t = d.getElementById("toast");
       if (t) { t.textContent = on() ? "Motion effects on" : "Motion effects off"; t.classList.add("on"); clearTimeout(t.__v); t.__v = setTimeout(function () { t.classList.remove("on"); }, 1600); }
     });
-    d.body.appendChild(tg);
+    /* v91: the round motion button is no longer shown (it was a floating button); ?v90=0 / ?v90=1 still switch the layer */
     sync();
   }
 

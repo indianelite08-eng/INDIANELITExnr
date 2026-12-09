@@ -62,7 +62,7 @@ function squadTabs(){var r=d.getElementById("r");if(!r)return;var bar;
  build();d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ie-sqtabs button");if(!b)return;[].forEach.call(r.querySelectorAll(".lu"),function(x){x.classList.toggle("ie-cur",x.id===b.dataset.id)});build()});
  try{new MutationObserver(function(m){if(m.some(function(x){return x.target===r||x.target.classList&&x.target.classList.contains("w")}))build()}).observe(r,{childList:true,subtree:false})}catch(e){}}
 function init(){
- themeBtn();
+ /* v91: no floating colour button (colour is in the player sheet and the home Theme panel) */
  if(HOME){foldHome();squadTabs()}
  var btn=d.getElementById("mb"),nl=d.getElementById("nl"),host;
  /* desktop dropdown nav */

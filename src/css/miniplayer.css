@@ -1,5 +1,5 @@
-/* Indian Elite v88 - LastWave browser player. Pairs with js/player.js. Colours follow the site theme (--ac, --ac2, --acr). */
-.lwp{--r:26px;--glass:rgba(12,16,18,.74);position:fixed;left:14px;bottom:14px;z-index:66;font-family:var(--bf,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#f2f4f0;-webkit-tap-highlight-color:transparent}
+/* Indian Elite v91 - LastWave island player (lives inside the shared centred island group #ie-isl; no floating buttons). Pairs with js/player.js. Colours follow the site theme (--ac, --ac2, --acr). */
+.lwp{--r:26px;--glass:rgba(12,16,18,.74);position:relative;z-index:2;flex:none;font-family:var(--bf,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#f2f4f0;-webkit-tap-highlight-color:transparent}
 .lwp *{box-sizing:border-box}
 /* reset: page stylesheets (e.g. a bare button{width:100%;margin-top:18px}) must not leak into the player */
 .lwp :where(button){font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;margin:0;width:auto;min-height:0;max-width:none;border-radius:0;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none}
@@ -7,39 +7,26 @@
 .lwp [hidden]{display:none!important}
 
 /* ---- shared glass ---- */
-.lwp-dock,.lwp-mini,.lwp-full{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -14px rgba(0,0,0,.8),0 8px 30px -16px rgba(var(--acr),.55)}
+.lwp-mini,.lwp-full{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -14px rgba(0,0,0,.8),0 8px 30px -16px rgba(var(--acr),.55)}
 .lwp-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#e9ede4;transition:background .2s,transform .35s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),color .2s}
 .lwp-b:hover{background:rgba(255,255,255,.1)}
 .lwp-b:active{transform:scale(.9)}
 .lwp-b.on{color:var(--ac)}
 .lwp button:focus-visible,.lwp input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
-/* ---- dock (round button) ---- */
-.lwp-dock{display:none;width:54px;height:54px;border-radius:50%;place-items:center;color:var(--ac);transition:transform .45s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),border-color .2s}
-.lwp[data-ui="dock"] .lwp-dock{display:grid}
-.lwp-dock:hover{border-color:var(--ac)}
-.lwp-dock:active{transform:scale(.92)}
-.lwp-dock svg{width:24px;height:24px}
-.lwp-eq{position:absolute;inset:auto 0 9px;display:none;justify-content:center;gap:2px;height:9px;align-items:flex-end}
-.lwp-eq i{width:3px;height:100%;border-radius:2px;background:var(--ac2);transform-origin:bottom}
-.lwp.is-play .lwp-eq{display:flex}
-.lwp.is-play .lwp-dock svg{transform:translateY(-4px) scale(.82)}
-html.lw-motion .lwp.is-play .lwp-eq i{animation:lwpEq .9s ease-in-out infinite}
-html.lw-motion .lwp.is-play .lwp-eq i:nth-child(2){animation-delay:.18s}
-html.lw-motion .lwp.is-play .lwp-eq i:nth-child(3){animation-delay:.36s}
 @keyframes lwpEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 
-/* ---- island: pure black, top centre. compact -> peek (title) -> expanded (card). One element morphs with a spring. ---- */
+/* ---- island: pure black, centred under the header. compact -> peek (title) -> expanded (card). One element morphs with a spring. ---- */
 .lwp{--sp:var(--lw-ease,cubic-bezier(.34,1.45,.64,1))}
-.lwp-mini{display:none;position:fixed;left:50%;top:8px;z-index:67;width:112px;height:34px;margin-left:-56px;border-radius:17px;overflow:hidden;background:#000;color:#fff;
+.lwp-mini{display:block;position:relative;z-index:3;flex:none;width:112px;height:34px;border-radius:17px;overflow:hidden;background:#000;color:#fff;animation:lwpIn .6s var(--sp) both;
  border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 30px -8px rgba(0,0,0,.85),0 0 22px -10px rgba(var(--acr),.55);
  -webkit-backdrop-filter:none;backdrop-filter:none;
- transition:width .62s var(--sp),height .62s var(--sp),margin-left .62s var(--sp),border-radius .5s var(--sp),transform .35s var(--sp),box-shadow .4s}
-.lwp[data-ui="mini"] .lwp-mini{display:block;animation:lwpIn .6s var(--sp) both}
+ transition:width .62s var(--sp),height .62s var(--sp),border-radius .5s var(--sp),transform .35s var(--sp),box-shadow .4s}
 @keyframes lwpIn{from{opacity:0;transform:translateY(-20px) scale(.6)}}
 .lwp-mini:not(.x):active{transform:scale(.94)}
-.lwp-mini.pk:not(.x){width:min(250px,calc(100vw - 24px));margin-left:calc(min(250px,calc(100vw - 24px))/-2)}
-.lwp-mini.x{width:min(372px,calc(100vw - 24px));height:156px;margin-left:calc(min(372px,calc(100vw - 24px))/-2);border-radius:34px}
+.lwp.is-play .lwp-mini:not(.x){box-shadow:0 10px 30px -8px rgba(0,0,0,.85),0 0 26px -6px rgba(var(--acr),.85)}
+.lwp-mini.pk:not(.x){width:min(250px,calc(100vw - 24px))}
+.lwp-mini.x{width:min(372px,calc(100vw - 24px));height:164px;border-radius:34px}
 /* compact layer */
 .lwp-ic{position:absolute;inset:0;display:flex;align-items:center;gap:9px;padding:0 14px 0 4px;transition:opacity .2s ease .1s,filter .25s ease .1s,transform .4s var(--sp) .05s}
 .lwp-ico{width:26px;height:26px;margin-left:3px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:rgba(var(--acr),.2);color:var(--ac)}
@@ -68,7 +55,12 @@ html.lw-motion .lwp.is-play .lwp-eq2 i:nth-child(4){animation-delay:.45s}
 .lwp-hide{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);align-self:flex-start;flex:none}
 .lwp-hide:hover{color:#fff;background:rgba(255,255,255,.16)}
 .lwp-hide svg{width:14px;height:14px}
-.lwp-mw{display:block;width:100%;height:16px;margin:10px 0 2px;pointer-events:none}
+.lwp-ms{position:relative;margin:10px 0 2px}
+.lwp-mw{display:block;width:100%;height:20px;pointer-events:none}
+.lwp-mr{position:absolute;left:0;top:-4px;width:100%;height:28px;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+.lwp-mr::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:28px}
+.lwp-mr::-moz-range-thumb{width:26px;height:28px;border:0}
+.lwp-ms:focus-within .lwp-mw{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 .lwp-ixc{display:flex;align-items:center;justify-content:center;gap:10px}
 .lwp-t1,.lwp-t2{flex:1;font:600 11.5px var(--bf,system-ui,sans-serif);color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
 .lwp-t2{text-align:right}
@@ -80,16 +72,19 @@ html.lw-motion .lwp.is-play .lwp-eq2 i:nth-child(4){animation-delay:.45s}
 .lwp-playm:hover{filter:brightness(1.1)}
 .lwp-playm svg{width:22px;height:22px}
 
-/* ---- full sheet ---- */
-.lwp-full{position:fixed;left:14px;bottom:14px;width:min(420px,calc(100vw - 28px));max-height:min(88vh,760px);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;
- transform:translateY(calc(100% + 40px)) scale(.96);opacity:0;pointer-events:none;transition:transform .55s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),opacity .25s ease}
-/* closed = slid off-screen but still alive (the video keeps playing) */
+/* ---- full sheet: drops from the island, centred; phones get a full-height bottom sheet ---- */
+.lwp-scrim{position:fixed;inset:0;z-index:1;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lwp[data-ui="full"] .lwp-scrim{opacity:1;pointer-events:auto}
+.lwp-full{position:fixed;z-index:2;left:0;right:0;margin:0 auto;top:calc(env(safe-area-inset-top,0px) + 124px);width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 124px - env(safe-area-inset-top,0px) - 14px);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;
+ background:rgba(7,11,12,.985);transform-origin:50% 0;transform:translateY(-18px) scale(.9);opacity:0;pointer-events:none;transition:transform .55s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),opacity .25s ease}
+/* closed = invisible but still alive (the video keeps playing) */
 .lwp[data-ui="full"] .lwp-full{transform:none;opacity:1;pointer-events:auto}
-.lwp:not([data-ui="full"]) .lwp-full{transition:transform .45s cubic-bezier(.4,0,1,1),opacity .2s ease}
+.lwp:not([data-ui="full"]) .lwp-full{transition:transform .35s cubic-bezier(.4,0,1,1),opacity .18s ease}
 .lwp-bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(46px) saturate(1.7);opacity:.42;transform:scale(1.2);pointer-events:none}
 .lwp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,11,.55),rgba(3,11,11,.9))}
 .lwp-top,.lwp-scroll{position:relative}
-.lwp-top{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 0 22px;min-height:56px}
+.lwp-top{display:flex;align-items:center;padding:10px 10px 0 22px;min-height:56px;gap:2px}
+.lwp-top strong{margin-right:auto}
 .lwp-top strong{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .lwp-grab{position:absolute;left:50%;top:8px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.28)}
 .lwp-scroll{overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 22px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
@@ -152,20 +147,19 @@ html.lw-motion .lwp.is-play .lwp-eq2 i:nth-child(4){animation-delay:.45s}
 .lwp-qx svg{width:16px;height:16px}
 .lwp-qx:hover{color:#fff;background:rgba(255,255,255,.1)}
 
-/* ---- phone: clear the bottom tab bar and the round colour button; the sheet becomes a full-height sheet ---- */
+/* ---- phone: the sheet becomes a full-height bottom sheet ---- */
 @media(max-width:700px){
- .lwp-mini{top:76px}
- .lwp{left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
- .lwp-full{left:0;right:0;bottom:0;width:100%;max-height:none;height:calc(100dvh - 10px);border-radius:30px 30px 0 0}
+ .lwp-full{top:auto;bottom:0;left:0;right:0;margin:0;width:100%;max-height:none;height:calc(100dvh - 120px - env(safe-area-inset-top,0px));border-radius:30px 30px 0 0;transform-origin:50% 100%;transform:translateY(calc(100% + 40px))}
  .lwp-volw{display:none}  /* phones use the hardware volume keys */
  .lwp-scroll{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:700px) and (max-height:640px){.lwp-vid{aspect-ratio:21/9}}
 html:not(.lw-motion) .lwp *{transition-duration:0s!important;animation:none!important}
-@media print{.lwp{display:none!important}}
+@media print{.lwp,.ie-isl{display:none!important}}
 
 /* LastWave look: slightly deeper teal glass */
 html[data-accent="lastwave"] .lwp{--glass:rgba(2,24,26,.78)}
+html[data-accent="lastwave"] .lwp-full{background:rgba(2,16,17,.985)}
 html[data-accent="lastwave"] .lwp-bg::after{background:linear-gradient(180deg,rgba(1,26,28,.55),rgba(2,14,15,.92))}
 
 /* active tabs / pills: dark text on lime */

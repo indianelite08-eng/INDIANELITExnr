@@ -1,5 +1,5 @@
 /* Origin Island (v87)
-   A small pill at the top centre that shows what matters right now: a live event, the next event
+   A small pill in the centred island group (top centre, under the header, PC and phone) that shows what matters right now: a live event, the next event
    countdown, open registration, and (for a team that registered on this device) the status of their
    team and a "Room ID is out" alert. Tap it to expand. Inspired by phone "island" status bars.
    - Works on every public page, no libraries, no timers while the tab is hidden.
@@ -57,7 +57,8 @@
     root = d.createElement('div'); root.id = 'ie-island'; root.className = 'oi'; root.hidden = true;
     root.innerHTML = '<button type="button" class="oi-pill" aria-expanded="false" aria-controls="oi-panel"><i class="oi-dot" aria-hidden="true"></i><span class="oi-txt" aria-live="polite"></span></button>' +
       '<div class="oi-panel" id="oi-panel" role="dialog" aria-label="Live status" hidden></div>';
-    d.body.appendChild(root);
+    var h = d.getElementById('ie-isl'); if (!h) { h = d.createElement('div'); h.id = 'ie-isl'; h.className = 'ie-isl'; d.body.appendChild(h) } // shared centred group with the music island
+    h.appendChild(root);
     pill = root.firstChild; txt = pill.querySelector('.oi-txt'); panel = root.lastChild;
     pill.addEventListener('click', function () { toggle() });
     panel.addEventListener('click', function (e) {

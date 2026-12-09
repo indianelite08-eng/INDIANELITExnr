@@ -1,0 +1,5 @@
+/* v91: no floating buttons on public pages.
+   Everything below is hidden, not deleted, so features that click these elements from code (Share, Quick find, WhatsApp links in menus) keep working.
+   Kept on purpose: the island at the top centre (status + music), the mobile bottom tab bar, the shop cart button (it only appears when a sale item is in the cart). */
+html body :is(#ie-fab,#ie-tb,#ie-th,.ie-th,#v90-tg,#top,#ie-top,#ixsh,#ie-hq,#ie-an,#ie-fwa,.ie-fab,#ie-k){display:none!important}
+/* the earlier home-page rules force these on with `html body #ie-fab`; this one comes last and matches their weight */

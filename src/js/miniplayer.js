@@ -1,5 +1,5 @@
-/* Indian Elite v88 - floating LastWave island player (public pages; the full player stays at /player.html).
-   A floating glass player: round dock -> mini bar -> full now-playing sheet. Plays YouTube / YouTube Music links through the
+/* Indian Elite v91 - LastWave island player (public pages; the full player stays at /player.html).
+   The island lives in the shared centred group (#ie-isl) under the header, on PC and phone. No floating buttons: compact island -> peek -> expanded card -> full now-playing sheet. Plays YouTube / YouTube Music links through the
    official YouTube embed (nothing is downloaded or re-hosted). Queue, position and settings are remembered on this device.
    Owner: put your own songs in DEFAULT_IDS below (11-character YouTube video IDs), or visitors add links themselves.
    Off switch for a device: add ?player=0 to any address (back on with ?player=1). */
@@ -16,7 +16,7 @@
   if (d.getElementById("lwp") || /(^|\/)(admin|control-room|player)(\.html)?$/.test(location.pathname)) return; // not on the Control Room, not on the Elite Player page itself
 
   /* ---------- state (saved) ---------- */
-  var S = { seen: [], q: [], i: 0, pos: 0, play: false, sh: false, rp: 1, v: 80, ui: "dock" };
+  var S = { seen: [], q: [], i: 0, pos: 0, play: false, sh: false, rp: 1, v: 80, ui: "mini" };
   try { var raw = JSON.parse(localStorage.getItem(K) || "null"); if (raw && typeof raw === "object") for (var k in S) if (k in raw) S[k] = raw[k]; } catch (e) {}
   if (!Array.isArray(S.q)) S.q = [];
   if (!Array.isArray(S.seen)) S.seen = [];
@@ -25,13 +25,13 @@
   if (S.i >= S.q.length || S.i < 0) S.i = 0;
   S.rp = S.rp === 0 || S.rp === 2 ? S.rp : 1;
   S.v = Math.max(0, Math.min(100, +S.v || 80));
-  if (S.ui !== "dock" && S.ui !== "mini" && S.ui !== "full") S.ui = "dock";
+  S.ui = "mini"; // every page starts with the island; the full sheet is opened on purpose
   var resume = S.play && S.q.length; // was playing when the last page closed: one tap anywhere resumes
-  if (resume && S.ui === "dock") S.ui = "mini";
   var saveT = 0;
   function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
 
   /* ---------- helpers ---------- */
+  function host() { var h = d.getElementById("ie-isl"); if (!h) { h = d.createElement("div"); h.id = "ie-isl"; h.className = "ie-isl"; d.body.appendChild(h); } return h; }
   function $(s, r) { return (r || root).querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
@@ -48,7 +48,8 @@
     note: '<path d="M9 17.5V6.2l10-2v11.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="17.6" r="2.7"/><circle cx="16.8" cy="15.6" r="2.7"/>',
     down: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     x: '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-    add: '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
+    add: '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    pal: '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.6" cy="11.4" r="1.3"/><circle cx="10.6" cy="7.6" r="1.3"/><circle cx="15.4" cy="7.8" r="1.3"/>'
   };
   function svg(n, c) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"' + (c ? ' class="' + c + '"' : "") + ' fill="currentColor">' + IC[n] + "</svg>"; }
 
@@ -56,21 +57,21 @@
   var root = d.createElement("div");
   root.id = "lwp"; root.className = "lwp";
   root.innerHTML =
-    '<button type="button" class="lwp-dock" aria-label="Open music player">' + svg("note") + '<span class="lwp-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
     '<div class="lwp-mini" role="region" aria-label="Music player">' +
       '<button type="button" class="lwp-ic" aria-label="Expand player" aria-expanded="false"><span class="lwp-ico"><img alt="" width="26" height="26" decoding="async">' + svg("note") + '</span><span class="lwp-pk"></span><span class="lwp-eq2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>' +
       '<div class="lwp-ix ies-p">' +
         '<div class="lwp-ixr"><button type="button" class="lwp-open" aria-label="Open now playing"><img alt="" width="56" height="56" decoding="async"><span class="lwp-mt"><b></b><small></small></span></button>' +
-        '<button type="button" class="lwp-hide" aria-label="Hide player">' + svg("x") + '</button></div>' +
-        '<canvas class="lwp-mw" aria-hidden="true"></canvas>' +
+        '<button type="button" class="lwp-hide" aria-label="Close player card">' + svg("x") + '</button></div>' +
+        '<div class="lwp-ms ies-p"><canvas class="lwp-mw" aria-hidden="true"></canvas><input class="lwp-mr" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek"></div>' +
         '<div class="lwp-ixc"><span class="lwp-t1">0:00</span><button type="button" class="lwp-pv" aria-label="Previous track">' + svg("prev") + '</button>' +
         '<button type="button" class="lwp-playm" aria-label="Play">' + svg("play") + '</button>' +
         '<button type="button" class="lwp-nextm" aria-label="Next track">' + svg("next") + '</button><span class="lwp-t2">0:00</span></div>' +
       '</div>' +
     '</div>' +
+    '<div class="lwp-scrim" aria-hidden="true"></div>' +
     '<div class="lwp-full" role="dialog" aria-label="Now playing" aria-hidden="true">' +
       '<div class="lwp-bg" aria-hidden="true"></div>' +
-      '<div class="lwp-top"><span class="lwp-grab" aria-hidden="true"></span><strong>Now playing</strong><button type="button" class="lwp-b lwp-min" aria-label="Minimise player">' + svg("down") + '</button></div>' +
+      '<div class="lwp-top"><span class="lwp-grab" aria-hidden="true"></span><strong>Now playing</strong><button type="button" class="lwp-b lwp-th" aria-label="Change colour theme">' + svg("pal") + '</button><button type="button" class="lwp-b lwp-min" aria-label="Minimise player">' + svg("down") + '</button></div>' +
       '<div class="lwp-scroll">' +
         '<div class="lwp-vid"><div id="lwp-yt"></div><div class="lwp-empty"><p>Paste a YouTube or YouTube Music link below to start.</p></div></div>' +
         '<div class="lwp-meta"><h3 class="lwp-title">Nothing playing</h3><p class="lwp-art"></p></div>' +
@@ -90,11 +91,11 @@
       '</div>' +
     '</div>';
 
-  var mini = $(".lwp-mini"), full = $(".lwp-full"), dock = $(".lwp-dock");
-  var mw = $(".lwp-mw"), sw = $(".lwp-sw"), range = $(".lwp-range"), volIn = $(".lwp-vol");
+  var mini = $(".lwp-mini"), full = $(".lwp-full");
+  var mw = $(".lwp-mw"), sw = $(".lwp-sw"), range = $(".lwp-range"), mrange = $(".lwp-mr"), volIn = $(".lwp-vol");
 
   /* ---------- YouTube ---------- */
-  var peekId = null, yt = null, ytReady = false, ytLoading = false, importing = null, dur = 0, cur = 0, scrub = false, lastState = -1, errRun = 0;
+  var scrubF = 0, peekId = null, yt = null, ytReady = false, ytLoading = false, importing = null, dur = 0, cur = 0, scrub = false, lastState = -1, errRun = 0;
   function ensureYT(cb) {
     if (ytReady) { cb && cb(); return; }
     if (cb) (ensureYT.q = ensureYT.q || []).push(cb);
@@ -158,16 +159,17 @@
   /* Island behaviour (Dynamic Island / OriginOS style): three sizes that morph with a spring.
      compact = artwork + live bars; peek = pill with the song title (new track); expanded = card with controls.
      Expanded collapses by itself after a few seconds (unless the pointer or focus is on it), on outside tap, Esc, or swipe up. */
+  function syncHost() { var h = d.getElementById("ie-isl"); if (h) h.classList.toggle("mx", exp || S.ui === "full" || mini.classList.contains("pk")); }
   function island(on, secs) {
-    exp = !!on; clearTimeout(expT); mini.classList.toggle("x", exp);
-    if (exp) { clearTimeout(pkT); mini.classList.remove("pk"); }
+    exp = !!on; clearTimeout(expT); mini.classList.toggle("x", exp); syncHost();
+    if (exp) { clearTimeout(pkT); mini.classList.remove("pk"); syncHost(); }
     $(".lwp-ic").setAttribute("aria-expanded", exp ? "true" : "false");
     if (exp) { tickStart(); if (secs) expT = setTimeout(function () { if (mini.matches(":hover,:focus-within")) island(true, 2.5); else island(false); }, secs * 1000); }
   }
   function peek(secs) {
     if (exp || S.ui !== "mini") return;
-    mini.classList.add("pk"); clearTimeout(pkT);
-    pkT = setTimeout(function () { mini.classList.remove("pk"); }, (secs || 3) * 1000);
+    mini.classList.add("pk"); syncHost(); clearTimeout(pkT);
+    pkT = setTimeout(function () { mini.classList.remove("pk"); syncHost(); }, (secs || 3) * 1000);
   }
   function cueIndex(i, start, play) {
     if (!S.q[i]) return;
@@ -284,12 +286,12 @@
     $(".lwp-pk").textContent = title;
     var imgs = [$(".lwp-open img"), $(".lwp-ico img")];
     imgs.forEach(function (img) {
-      if (t) { if (img.getAttribute("data-id") !== t.id) { img.setAttribute("data-id", t.id); img.src = thumb(t.id); } img.hidden = false; }
+      if (t) { if (img.getAttribute("data-id") !== t.id) { img.setAttribute("data-id", t.id); img.src = thumb(t.id); } img.hidden = false; img.onerror = function () { img.hidden = true; $(".lwp-ico").classList.remove("has"); }; }
       else { img.hidden = true; img.removeAttribute("data-id"); }
     });
     $(".lwp-ico").classList.toggle("has", !!t);
     $(".lwp-bg").style.backgroundImage = t ? "url(" + thumb(t.id, "hqdefault") + ")" : "";
-    mini.classList.toggle("x", exp);
+    mini.classList.toggle("x", exp); syncHost();
     $(".lwp-ic").setAttribute("aria-expanded", exp ? "true" : "false");
     var lbl = playing ? "Pause" : "Play";
     [$(".lwp-playm"), $(".lwp-play")].forEach(function (b) { b.setAttribute("aria-label", lbl); b.innerHTML = svg(playing ? "pause" : "play"); });
@@ -308,6 +310,8 @@
       return '<li class="' + (i === S.i ? "on" : "") + '"><button type="button" class="lwp-qi" data-i="' + i + '"' + (i === S.i ? ' aria-current="true"' : "") + '><img alt="" loading="lazy" decoding="async" width="48" height="36" src="' + thumb(t.id) + '"><span><b>' + esc(t.t || "Track " + (i + 1)) + "</b><small>" + esc(t.a || "YouTube") + '</small></span></button><button type="button" class="lwp-qx" data-i="' + i + '" aria-label="Remove from queue">' + svg("x") + "</button></li>";
     }).join("");
   }
+
+  mini.addEventListener("transitionend", function (e) { if (e.target === mini && (e.propertyName === "width" || e.propertyName === "height")) drawAll(); }); // the card finished growing: redraw the wave at its final size
 
   /* ---------- wavy seek (the LastWave signature) ---------- */
   var phase = 0, amp = 0, col = ["#c6f100", "#e3ff6b"], raf = 0, lastFrame = 0;
@@ -334,8 +338,8 @@
   }
   function frac() { return dur > 0 ? Math.min(1, cur / dur) : 0; }
   function drawAll() {
-    var f = scrub ? range.value / 1000 : frac();
-    if (S.ui === "mini" && exp) { wave(mw, f, amp * .6, false); $(".lwp-t1").textContent = fmt(cur); $(".lwp-t2").textContent = fmt(dur); }
+    var f = scrub ? scrubF : frac();
+    if (exp) { wave(mw, f, amp * .6, false); if (!scrub) mrange.value = Math.round(f * 1000); $(".lwp-t1").textContent = fmt(scrub ? f * dur : cur); $(".lwp-t2").textContent = fmt(dur); }
     if (S.ui === "full") {
       wave(sw, f, amp, true);
       if (!scrub) range.value = Math.round(f * 1000);
@@ -349,11 +353,12 @@
     if (!scrub) { try { cur = yt.getCurrentTime() || 0; } catch (e) {} }
     if (!dur) { try { dur = yt.getDuration() || 0; } catch (e) {} }
     S.pos = cur;
+    if (dur && "mediaSession" in navigator && navigator.mediaSession.setPositionState) { try { navigator.mediaSession.setPositionState({ duration: dur, position: Math.min(cur, dur), playbackRate: 1 }); } catch (e) {} }
     if (Date.now() - saveT > 3000) { saveT = Date.now(); save(); }
   }
   function frame(t) {
     raf = 0;
-    if (d.hidden || S.ui === "dock") return;
+    if (d.hidden) return;
     var playing = isPlaying(), tgt = playing ? 3.4 : 0, anim = motion();
     if (!anim && t - lastFrame < 250) { raf = requestAnimationFrame(frame); return; } // animations off: still wavy, but redraw only 4x/second
     lastFrame = t;
@@ -362,16 +367,16 @@
     if (playing || amp > .05 || scrub) raf = requestAnimationFrame(frame);
     else { amp = 0; drawAll(); }
   }
-  function tickStart() { if (!raf && !d.hidden && S.ui !== "dock") raf = requestAnimationFrame(frame); }
+  function tickStart() { if (!raf && !d.hidden) raf = requestAnimationFrame(frame); }
   function tickLoop() { clearInterval(iv); iv = setInterval(function () { if (isPlaying()) { poll(); if (d.hidden) drawAll(); } }, 1000); }
 
   /* ---------- UI state ---------- */
   var lastFocus = null;
   function setUI(u) {
-    var was = S.ui; S.ui = u; save(); paint();
+    var was = S.ui; S.ui = u; if (u === "full") island(false); save(); paint(); syncHost();
     if (u === "full" && was !== "full") { lastFocus = d.activeElement; setTimeout(function () { try { $(".lwp-min").focus({ preventScroll: true }); } catch (e) {} }, 60); }
     if (was === "full" && u !== "full" && lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-    if (u !== "dock") { readCols(); tickStart(); }
+    readCols(); tickStart();
   }
 
   /* ---------- media session (lock-screen / headset keys) ---------- */
@@ -391,9 +396,9 @@
   /* ---------- events ---------- */
   root.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("lwp-dock")) { setUI("mini"); island(true, 4); return; }
-    if (b.classList.contains("lwp-ic")) { island(true, 6); return; }
-    if (b.classList.contains("lwp-hide")) { setUI("dock"); return; }
+    if (b.classList.contains("lwp-ic")) { if (S.ui === "full") setUI("mini"); else island(true, 6); return; }
+    if (b.classList.contains("lwp-hide")) { island(false); return; }
+    if (b.classList.contains("lwp-th")) { try { window.ieAccent && ieAccent.next(); } catch (er) {} return; }
     if (b.classList.contains("lwp-open")) { island(false); setUI("full"); return; }
     if (b.classList.contains("lwp-min")) { setUI("mini"); return; }
     if (b.classList.contains("lwp-playm") || b.classList.contains("lwp-play")) { resume = false; toggle(); return; }
@@ -412,10 +417,25 @@
   });
   $(".lwp-in").addEventListener("paste", function () { var inp = this; setTimeout(function () { var f = $(".lwp-add"); if (parse(inp.value) && f.requestSubmit) f.requestSubmit(); }, 0); });
   volIn.addEventListener("input", function () { S.v = +volIn.value; try { yt && yt.setVolume(S.v); yt && S.v > 0 && yt.unMute(); } catch (e) {} save(); });
-  range.addEventListener("input", function () { scrub = true; tickStart(); drawAll(); });
-  range.addEventListener("change", function () { var f = range.value / 1000; scrub = false; if (dur) seekTo(f * dur); drawAll(); });
-  d.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (S.ui === "full") setUI("mini"); else if (exp) island(false); } });
-  d.addEventListener("pointerdown", function (e) { if (exp && !mini.contains(e.target)) island(false); }, true);
+  function wireSeek(el) {
+    el.addEventListener("input", function () { scrub = true; scrubF = el.value / 1000; tickStart(); drawAll(); });
+    el.addEventListener("change", function () { scrubF = el.value / 1000; scrub = false; if (dur) seekTo(scrubF * dur); drawAll(); });
+  }
+  wireSeek(range); wireSeek(mrange);
+  d.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (S.ui === "full") setUI("mini"); else if (exp) island(false); return; }
+    // keyboard control while the player is open: Space = play / pause, arrows = seek 5 s
+    if ((S.ui !== "full" && !exp) || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tg = e.target, tn = tg && tg.tagName;
+    if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || tn === "BUTTON" || tn === "A" || (tg && tg.isContentEditable)) return;
+    if (e.key === " ") { e.preventDefault(); resume = false; toggle(); }
+    else if (e.key === "ArrowRight" && dur) { e.preventDefault(); seekTo(Math.min(dur, cur + 5)); }
+    else if (e.key === "ArrowLeft" && dur) { e.preventDefault(); seekTo(Math.max(0, cur - 5)); }
+  });
+  d.addEventListener("pointerdown", function (e) {
+    if (exp && !mini.contains(e.target)) island(false);
+    if (S.ui === "full" && !full.contains(e.target) && !mini.contains(e.target)) setUI("mini");
+  }, true);
   var sy = null;
   mini.addEventListener("pointerdown", function (e) { sy = exp ? e.clientY : null; });
   mini.addEventListener("pointerup", function (e) { if (sy !== null && sy - e.clientY > 28) { island(false); } sy = null; });
@@ -455,10 +475,11 @@
   /* ---------- boot ---------- */
   function boot() {
     if (!d.body || d.getElementById("lwp")) return;
-    d.body.appendChild(root);
+    host().appendChild(root);
     R.classList.add("lwp-on");
+    if (!window.ieAccent) $(".lwp-th").hidden = true; // colour themes not loaded on this page
     readCols(); paint(); tickLoop(); seedTeam();
-    if (S.q.length && (S.play || S.ui !== "dock")) ensureYT(); // lazy: only visitors who already used the player pay for the YouTube script
+    if (S.q.length && S.play) ensureYT(); // lazy: only visitors who already used the player pay for the YouTube script
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot); else boot();
 

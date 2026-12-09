@@ -23,6 +23,15 @@ Supabase → SQL Editor. Every file is safe to re-run.
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+### v91 - one centred island, no floating buttons (on top of v90)
+No SQL changes. Run `npm run build` after editing `src/`. New file: `src/css/nofloat.css` (loaded last on every public page).
+- **No floating buttons.** Hidden on every public page: WhatsApp / tech-support bubbles, round colour button, motion bolt, back-to-top, Quick find, Share button, and the old bottom-corner pills. They are hidden, not deleted, so code that clicks them (Share from the menu, Quick find) still works. Kept on purpose: the phone bottom tab bar and the shop cart button (it only appears when a sale item is in the cart). The Control Room is untouched.
+- **One centred island group** (`#ie-isl`) on PC and phone, just under the header so it never covers the logo or the menu. The status pill (next tournament / live / room ID) and the music island sit side by side as a pair that is centred as a whole; the music island alone is exactly centred. While the music island shows its title, expanded card or full player, the status pill steps aside so the player is dead centre. The status panel opens centred under the group. The group fades out while a menu is open.
+- **Music island is always there** (no more round music button): compact artwork + live bars -> peek (title) -> expanded card -> full "Now playing" sheet. The full sheet drops from the island on PC, and is a bottom sheet under the island on phones, with a dimmed backdrop (tap outside to close).
+- **Better music system:** seek by dragging the wave in the island card too (not only in the full sheet); Space plays / pauses and the arrow keys seek 5 s while the player is open; lock-screen / headset controls now also show the position scrubber; if a thumbnail cannot load the island falls back to the note icon; the colour theme switch now lives in the full player sheet (palette button), since the floating colour button is gone.
+- `?player=0` still hides the music island on a device; `?v90=0` still switches the motion layer off (the bolt button is gone).
+- Service worker cache label is now `ie-v91`.
+
 ### v90 - premium motion layer (on top of v88 + LastWave)
 No SQL changes. Run `npm run build` after editing `src/`. New files: `src/js/v90.js`, `src/css/v90.css` (loaded on every public page after the LastWave layer; nothing from v88 was removed).
 - **Cards:** 3D tilt toward the cursor, 6px lift, brand-colour glow, press-scale (mouse; touch gets press-scale only).
