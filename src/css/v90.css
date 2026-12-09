@@ -1,0 +1,81 @@
+/* Indian Elite v90 - premium motion layer. Pairs with js/v90.js.
+   Everything is gated on html.v90 (site Motion setting + system reduce-motion + the bolt toggle).
+   Moves only transform / opacity (plus the individual translate and scale properties). Durations 0.2s - 0.6s. */
+:root{--v90-ease:cubic-bezier(.16,1,.3,1)}
+
+/* ---------- toggle button (bottom-left, above the music button) ---------- */
+#v90-tg{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:60;width:38px;height:38px;padding:0;border-radius:50%;
+ display:grid;place-items:center;cursor:pointer;color:var(--ac,#fc840c);background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.16);
+ -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);
+ transition:transform .3s var(--v90-ease),opacity .3s var(--v90-ease),color .25s}
+#v90-tg svg{width:18px;height:18px;fill:currentColor}
+#v90-tg.off{color:rgba(255,255,255,.45)}
+#v90-tg.off svg{opacity:.7}
+#v90-tg:disabled{opacity:.35;cursor:not-allowed}
+#v90-tg:active:not(:disabled){transform:scale(.9)}
+#v90-tg:focus-visible{outline:2px solid var(--ac,#fc840c);outline-offset:3px}
+@media print{#v90-tg,#v90-spot{display:none!important}}
+
+/* ---------- cursor spotlight (mouse only; moved with transform) ---------- */
+#v90-spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:2;pointer-events:none;border-radius:50%;
+ background:radial-gradient(circle,rgba(var(--acr,252,132,12),.16),rgba(var(--acr,252,132,12),.05) 42%,transparent 66%);
+ opacity:0;transition:opacity .4s var(--v90-ease);will-change:transform;contain:strict}
+#v90-spot.on{opacity:1}
+html:not(.v90) #v90-spot,html.ie-lite #v90-spot{display:none}
+@media(hover:none),(pointer:coarse){#v90-spot{display:none}}
+
+/* ---------- cards: 3D tilt (JS), lift 6px, brand glow, press ---------- */
+html.v90 .v90-t{transition:box-shadow .3s var(--v90-ease),border-color .25s!important;transform-origin:50% 50%;backface-visibility:hidden}
+html.v90 .v90-t.v90-g{box-shadow:0 16px 38px -14px rgba(var(--acr,252,132,12),.55),0 0 0 1px rgba(var(--acr,252,132,12),.42)}
+/* touch / keyboard: press-scale on tappable cards */
+html.v90 a.card,html.v90 a.tile,html.v90 a.gp-card{transition:transform .3s var(--v90-ease),box-shadow .3s var(--v90-ease)}
+html.v90 a.card:active,html.v90 a.tile:active,html.v90 a.gp-card:active{transform:scale(.975)}
+
+/* ---------- buttons: press-scale, shine sweep, magnetic ---------- */
+html.v90 button:active:not(:disabled):not(.lw-pill),html.v90 .btn:active,html.v90 .cta:active,html.v90 .ie-reg:active{scale:.96}
+.v90-hs{position:relative;overflow:hidden}
+.v90-sh{position:absolute;top:0;left:0;width:55%;height:100%;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-140%) skewX(-18deg)}
+html.v90 .v90-hs:hover>.v90-sh,html.v90 .v90-hs:focus-visible>.v90-sh,html.v90 .v90-hs.v90-go>.v90-sh{animation:v90Shine .6s var(--v90-ease) both}
+@keyframes v90Shine{0%{transform:translateX(-140%) skewX(-18deg);opacity:1}100%{transform:translateX(280%) skewX(-18deg);opacity:0}}
+
+/* ---------- header: logo reveal on load, compact on scroll ---------- */
+html.v90 .bb img,html.v90 .br img{animation:v90Logo .6s var(--v90-ease) both}
+html.v90 .bb span,html.v90 .br{animation:v90Fade .5s .12s var(--v90-ease) both}
+@keyframes v90Logo{0%{opacity:0;transform:scale(.5) rotate(-16deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes v90Fade{from{opacity:0}to{opacity:1}}
+html.v90 .bb,html.v90 .hd .br{transform-origin:left center;transition:transform .4s var(--v90-ease)}
+html.v90.v90-sc .bb,html.v90.v90-sc .hd .br{transform:scale(.9)}
+html.v90 .bh{-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+
+/* ---------- headline reveal (inner pages): words slide up through a mask, 60ms apart ---------- */
+html.v90 .v90-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+html.v90 .v90-w>span{display:inline-block;transform:translateY(112%);animation:v90Up .6s var(--v90-ease) forwards;animation-delay:calc(var(--i,0)*60ms + 120ms)}
+@keyframes v90Up{to{transform:none}}
+
+/* ---------- stagger: cards inside re-rendered tab panels come in 60ms apart ---------- */
+@keyframes v90Rise{from{opacity:0;transform:translateY(16px)}}
+html.v90 :is(#v,#trp,#lvp,#out)>:is(.card,.tile,.gp-card,.pc){animation:v90Rise .5s var(--v90-ease) both}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(2){animation-delay:.06s}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(3){animation-delay:.12s}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(4){animation-delay:.18s}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(5){animation-delay:.24s}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(6){animation-delay:.3s}
+html.v90 :is(#v,#trp,#lvp,#out)>:nth-child(n+7){animation-delay:.36s}
+
+/* ---------- numbers + live badge ---------- */
+.st b,[data-cu]{font-variant-numeric:tabular-nums}
+.v90-lv{position:relative}
+.v90-ping{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1.5px solid currentColor;opacity:0}
+html.v90 .v90-ping{animation:v90Ping 1.8s var(--v90-ease) infinite}
+@keyframes v90Ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.32,1.6);opacity:0}}
+
+/* ---------- mobile menu: opens with a clip-path reveal ---------- */
+@keyframes v90Menu{from{clip-path:inset(0 0 100% 0 round 22px);opacity:0}to{clip-path:inset(0 0 0 0 round 22px);opacity:1}}
+html.v90 #nl.open{animation:v90Menu .5s var(--v90-ease) both}
+
+/* ---------- toast: springy pop ---------- */
+html.v90 #toast{transition:opacity .25s ease,transform .5s var(--v90-ease)!important}
+
+/* the bolt switch can also be off while a visitor's device asks for reduced motion */
+@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]) .v90-sh,html:not([data-motion="full"]) .v90-ping{display:none}}

@@ -1,0 +1,12 @@
+/* Control Room skin v75: same two looks as the website (Blue default, Default = logo colours), glass cards */
+html:root,html:root[data-accent]{--acr:252,132,12;--ac:#fc840c;--ac2:#f5b335;--bg:#000;--bg2:#0a0a0a;--card:rgba(255,255,255,.045);--tx:#f2f2f2;--mut:#a0a0a0;--ln:rgba(255,255,255,.12);--bt:#1a0d00;--glow:rgba(252,132,12,.22)}
+body{background:#000!important;color:var(--tx)}
+.card,.stat,.tw{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--ln)!important}
+.card{border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important}
+.stat{border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important}
+.stat b{color:var(--ac)!important}
+.btn{background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--bt)}
+input,select,textarea{background:rgba(255,255,255,.05)!important;border-color:var(--ln)!important;color:var(--tx)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(var(--acr),.6)!important;outline-offset:1px}
+.ie-th{position:fixed;right:14px;bottom:14px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,22,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -10px rgba(var(--acr),.8)}
+.ie-th i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:block}

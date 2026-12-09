@@ -1,0 +1,4 @@
+{
+  "_help": "Team playlist for /player.html. Add tracks below. Each track needs a title and EITHER \"yt\" (a YouTube link or 11-character video id) OR \"src\" (a secure https link to an audio file you own or have the right to share). Optional: \"artist\", \"cover\" (https image link or /img/... path), \"id\" (any unique short text).",
+  "tracks": []
+}

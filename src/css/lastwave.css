@@ -1,0 +1,90 @@
+/* Indian Elite v87 - LastWave-inspired motion layer. Pairs with js/lastwave.js. Everything animated is gated on html.lw-motion (site Motion setting + system reduce-motion). */
+:root{
+ --lw-ease:cubic-bezier(.34,1.45,.64,1);       /* gentle overshoot spring (fallback) */
+ --lw-soft:cubic-bezier(.22,.9,.28,1);         /* calm decelerate */
+ --lw-out:cubic-bezier(.4,0,1,1)
+}
+@supports (transition-timing-function:linear(0,1)){
+ :root{--lw-ease:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+}
+
+/* ---------- 1. liquid glass selector ---------- */
+.lw-tabs{position:relative}
+.lw-tabs>*:not(.lw-pill){position:relative}
+.lw-pill{position:absolute;left:0;top:0;z-index:auto;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;
+ background:linear-gradient(135deg,var(--ac),var(--ac2));
+ -webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -9px 16px -9px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 24px -10px rgba(var(--acr),.85);
+ transition:transform .55s var(--lw-ease),width .55s var(--lw-ease),height .4s var(--lw-soft),opacity .25s ease,scale .19s var(--lw-soft)}
+.lw-pill::after{content:"";position:absolute;inset:1px 12% auto;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));opacity:.55;pointer-events:none}
+.lw-pill.sq{scale:var(--lw-str,1.1) .88}
+.lw-pill.drag{scale:1.06 .94;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.3),0 16px 34px -10px rgba(var(--acr),.95)}
+/* the pill is the highlight now, so the active button itself goes clear */
+html body .lw-tabs>button.on,html body .lw-tabs>a.on,html body .lw-tabs>.ch.on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;touch-action:pan-y;cursor:grab}
+html body .lw-tabs>button.on:active{cursor:grabbing}
+html body .lw-tabs>button:not(.on){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not(.lw-motion) .lw-pill{transition:none}
+
+/* ---------- 2. hover glass in nav rows ---------- */
+.lw-hovnav{position:relative}
+.lw-hov{position:absolute;left:0;top:0;width:0;height:0;border-radius:12px;pointer-events:none;opacity:0;
+ background:rgba(var(--acr),.16);border:1px solid rgba(var(--acr),.42);
+ -webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+ transition:transform .42s var(--lw-ease),width .42s var(--lw-ease),height .3s ease,opacity .22s ease}
+.lw-hov.on{opacity:1}
+html:not(.lw-motion) .lw-hov{display:none}
+/* the individual nav items stop painting their own hover box (the glass does it) */
+html.lw-motion .lw-hovnav .ie-dd-b:hover,html.lw-motion .lw-hovnav .ie-ln:not(.ie-reg):hover,html.lw-motion .lw-hovnav .ie-dd.open>.ie-dd-b{background:transparent}
+
+/* ---------- 3. wavy scroll progress ---------- */
+#lw-wave{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:14px;width:100%;z-index:71;pointer-events:none;display:block}
+html.lw-home #bar{display:none!important}
+@media print{#lw-wave,#lw-art{display:none!important}}
+
+/* ---------- 4. rotating artwork background ---------- */
+#lw-art{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+#lw-art i{position:absolute;display:block;border-radius:50%;background-image:var(--lw-cover,url(/icon-512.png));background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(64px) saturate(1.6);will-change:transform}
+#lw-art .a1{width:min(120vmax,1100px);height:min(120vmax,1100px);left:50%;top:50%;margin:calc(min(120vmax,1100px)/-2) 0 0 calc(min(120vmax,1100px)/-2);opacity:.16}
+html.lw-motion #lw-art .a1{animation:lwSpin 90s linear infinite}
+html.lw-motion @keyframes lwSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){#lw-art i{filter:blur(48px) saturate(1.5)}#lw-art .a1{opacity:.17}}
+
+/* ---------- 5. smooth motion ---------- */
+@keyframes lwRise{from{opacity:0;transform:translateY(18px) scale(.985)}}
+@keyframes lwVtOut{to{opacity:0;transform:scale(.985);filter:blur(4px)}}
+@keyframes lwVtIn{from{opacity:0;transform:translateY(20px) scale(.99)}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:.26s var(--lw-out) both lwVtOut}
+ ::view-transition-new(root){animation:.6s var(--lw-ease) both lwVtIn}
+}
+/* inner pages: content rises in, one block after another */
+html.lw-motion.lw-inner body>main>*{animation:lwRise .8s var(--lw-ease) both}
+html.lw-motion.lw-inner body>main>:nth-child(2){animation-delay:.06s}
+html.lw-motion.lw-inner body>main>:nth-child(3){animation-delay:.12s}
+html.lw-motion.lw-inner body>main>:nth-child(4){animation-delay:.18s}
+html.lw-motion.lw-inner body>main>:nth-child(5){animation-delay:.24s}
+html.lw-motion.lw-inner body>main>:nth-child(n+6){animation-delay:.3s}
+/* tab panels re-render on every tab switch: each switch gets a soft spring-in */
+html.lw-motion #v>*,html.lw-motion #trp>*,html.lw-motion #lvp>*{animation:lwRise .55s var(--lw-ease) both}
+/* scroll reveals get the spring too */
+html.lw-motion.fx-on [data-fx]{transition:opacity .6s ease,transform .9s var(--lw-ease),filter .6s ease;transition-delay:var(--d,0s)}
+html.lw-motion .rv{transition:opacity .6s ease,transform .9s var(--lw-ease)}
+html.lw-motion .card,html.lw-motion .tile{transition:transform .5s var(--lw-ease),border-color .25s,box-shadow .35s}
+/* press = squish, release = spring back */
+html.lw-motion body .btn,html.lw-motion body a.btn,html.lw-motion body .cta,html.lw-motion body .ie-reg,html.lw-motion body .ie-fold-b,html.lw-motion body .lw-tabs>button{transition-timing-function:var(--lw-ease)}
+html.lw-motion body .btn:active,html.lw-motion body a.btn:active,html.lw-motion body .cta:active,html.lw-motion body .ie-reg:active,html.lw-motion body .ie-fold-b:active,html.lw-motion body .lw-tabs>button:not(.on):active{transform:scale(.95)!important;transition-duration:.12s!important}
+
+/* The Control Room's "Animations, one by one" switches (html.na-*) and the site-wide off switch were written for the older effects.
+   The LastWave layer is its own feature: it stays on unless html.lw-motion is missing (reduce-motion, low-end "animations off", or ?lw=0). */
+html.lw-motion body #lw-art .a1{animation:lwSpin 90s linear infinite!important}
+html.lw-motion body html.lw-motion body .lw-tabs>.lw-pill{transition:transform .55s var(--lw-ease),width .55s var(--lw-ease),height .4s var(--lw-soft),opacity .25s ease,scale .19s var(--lw-soft)!important}
+html.lw-motion body .lw-tabs>.lw-pill.drag{transition:none!important}
+html.lw-motion body .lw-hovnav>.lw-hov{transition:transform .42s var(--lw-ease),width .42s var(--lw-ease),height .3s ease,opacity .22s ease!important}
+html.lw-motion.lw-inner body>main>*{animation:lwRise .8s var(--lw-ease) both!important}
+html.lw-motion.lw-inner body>main>:nth-child(2){animation-delay:.06s!important}
+html.lw-motion.lw-inner body>main>:nth-child(3){animation-delay:.12s!important}
+html.lw-motion.lw-inner body>main>:nth-child(4){animation-delay:.18s!important}
+html.lw-motion.lw-inner body>main>:nth-child(5){animation-delay:.24s!important}
+html.lw-motion.lw-inner body>main>:nth-child(n+6){animation-delay:.3s!important}
+html.lw-motion body #v>*,html.lw-motion body #trp>*,html.lw-motion body #lvp>*{animation:lwRise .55s var(--lw-ease) both!important}

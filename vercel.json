@@ -1,0 +1,238 @@
+{
+  "outputDirectory": "site",
+  "rewrites": [
+    {
+      "source": "/img/:name(p-[a-f0-9]+).jpg",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)image/webp(.*)"
+        }
+      ],
+      "destination": "/img-webp/:name.webp"
+    },
+    {
+      "source": "/control-room",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/.netlify/functions/:name",
+      "destination": "/api/:name"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://www.youtube.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; connect-src 'self' https://wpcsrbkvfugoahaberci.supabase.co wss://wpcsrbkvfugoahaberci.supabase.co https://www.googleapis.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.kick.com https://discord.com https://calendar.google.com https://accounts.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(admin.html|control-room)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wpcsrbkvfugoahaberci.supabase.co https://i.ytimg.com; font-src 'self' data:; connect-src 'self' https://wpcsrbkvfugoahaberci.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/img-webp/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(p-.*\\.jpg)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/img/(artist-.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/schedule.html",
+      "destination": "/tournaments.html",
+      "permanent": true
+    },
+    {
+      "source": "/standings.html",
+      "destination": "/tournaments.html",
+      "permanent": true
+    },
+    {
+      "source": "/arena.html",
+      "destination": "/rules.html",
+      "permanent": true
+    },
+    {
+      "source": "/status.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hub.html",
+      "destination": "/tournaments.html",
+      "permanent": true
+    },
+    {
+      "source": "/owner.html",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/owner",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/studio.html",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/money.html",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/money",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/fix.html",
+      "destination": "/control-room",
+      "permanent": true
+    },
+    {
+      "source": "/fix",
+      "destination": "/control-room",
+      "permanent": true
+    }
+  ],
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": null
+}

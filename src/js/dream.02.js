@@ -1,0 +1,21 @@
+var SB='https://wpcsrbkvfugoahaberci.supabase.co',KEY='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov',H={apikey:KEY},$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sd(k){return fetch(SB+'/rest/v1/site_data?key=eq.'+k+'&select=value',{headers:H}).then(function(r){return r.json()}).then(function(d){return JSON.parse(d[0].value)}).catch(function(){return null})}
+var DEF={kick:'Our dream',title:'From a small room to the world stage',sub:'Indian Elite is building a home where every Indian Free Fire player gets a fair shot.',cta:'Register for a tournament',ctaLink:'/register.html',storyTitle:'Why we started',story:'We are players first. We know what it feels like to grind for months and never get noticed, to have the skill but not the stage.\n\nIndian Elite exists so that talent from every small town has a place to compete, learn and grow, with fair rules, honest results and a family behind you.\n\nOne day we want to walk onto the world stage with the tricolour on our chest, and bring this community with us.',roadTitle:'The road ahead',steps:'Build the family | Fill every squad with players who love the game | auto\nWin our league | Prove ourselves in community tournaments | auto\nQualify | Earn our place in the big qualifiers | next\nRepresent India | FFWS and FFMIC with the tricolour on our chest | next',promise:'We promise to stay fair, stay honest and never forget the people who believed in us first.'};
+function lines(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function paint(x,live){var d=Object.assign({},DEF,(x&&x.dream)||{});
+ $('kk').textContent=d.kick;$('ti').textContent=d.title;$('su').textContent=d.sub;var c=$('cta');c.textContent=d.cta;if(/^(\/|https?:\/\/)/.test(d.ctaLink))c.href=d.ctaLink;
+ $('sh').textContent=d.storyTitle;$('sb').innerHTML=String(d.story).split(/\n{2,}/).map(function(p){return'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('');
+ $('rh').textContent=d.roadTitle;$('pr').textContent='\u201c'+d.promise+'\u201d';
+ $('rd').innerHTML=lines(d.steps).map(function(l,i){var p=l.split('|').map(function(s){return s.trim()}),st=(p[2]||'next').toLowerCase(),pc=null;
+  if(st==='auto'){if(i===0&&live.cap){pc=Math.round(live.pl/live.cap*100);st=pc>=100?'done':'now'}else if(i===1){pc=Math.min(100,live.won?100:live.past*20);st=live.won?'done':(live.past?'now':'next')}else st='next'}
+  var tg=st==='done'?'Done':st==='now'?'In progress':'Next';
+  return'<div class="st rv '+(st==='done'?'done':st==='now'?'now':'')+'"><span class="tag">'+tg+'</span><h3>'+(i+1)+'. '+esc(p[0])+'</h3><p>'+esc(p[1]||'')+'</p>'+(pc==null?'':'<div class="bar"><i style="width:'+pc+'%"></i></div>')+'</div>'}).join('');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv:not(.in)').forEach(function(e){io.observe(e)})}else document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
+var X={};try{X=JSON.parse(localStorage.getItem('ie_x')||'{}')}catch(e){}
+var live={pl:0,cap:0,past:0,won:0};paint(X,live);
+Promise.all([sd('ie_pl_squads'),sd('ie_tourneys')]).then(function(a){var S=a[0]?Object.keys(a[0]).map(function(k){return a[0][k]}):[],T=a[1]||[],pl=0,cap=0;
+ S.forEach(function(x){(x.slots||[]).forEach(function(s){cap++;if(s.t==='p'&&s.h)pl++})});var past=T.filter(function(x){return x.s==='past'}),won=past.filter(function(x){return /elite/i.test(x.w||'')}).length;
+ $('c1').textContent=pl;$('c2').textContent=S.length;$('c3').textContent=past.length;$('c4').textContent=won;live={pl:pl,cap:cap,past:past.length,won:won};paint(X,live)});
+sd('ie_x').then(function(x){if(x){X=x;try{localStorage.setItem('ie_x',JSON.stringify(x))}catch(e){}paint(X,live)}});
+$('shr').onclick=function(e){e.preventDefault();var t='Indian Elite is building a Free Fire team to carry the tricolour to the world stage.';if(navigator.share)navigator.share({text:t,url:location.href}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+location.href).then(function(){alert('Copied. Paste it anywhere.')})};

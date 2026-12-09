@@ -1,0 +1,36 @@
+/* v88 — registration (review, UPI) and tournaments (My team strip, richer cards) */
+.stp{counter-reset:s}
+.stp i::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--ln);color:var(--tx);font:800 10px system-ui;letter-spacing:0}
+.stp i.on::before{background:var(--ac);color:#000}
+.rv .rvt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.rv .rvt div{border:1px solid var(--ln);padding:8px 10px;background:#0b0b0b}
+.rv .rvt small{display:block;color:var(--mut);font:700 10px system-ui;letter-spacing:.12em;text-transform:uppercase}
+.rv .rvt b{display:block;overflow-wrap:anywhere}
+.rvp{margin:8px 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:6px}
+.rvp li{counter-increment:p;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-left:3px solid var(--ac);background:#0b0b0b}
+.rvp li::before{content:counter(p);color:var(--mut);font:800 12px system-ui;margin-right:8px}
+.rvp li b{flex:1;overflow-wrap:anywhere}.rvp li span{color:var(--mut);font-variant-numeric:tabular-nums}
+.upi{border:1px solid var(--ac);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 12%,#0b0b0b),#0b0b0b);padding:14px;margin:12px 0}
+.upi .upa{font:900 2.2rem system-ui;color:var(--ac2);line-height:1.1;margin:2px 0 8px}
+.upi .upr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.upi .upr span{color:var(--mut);font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase}
+.upi .upr b{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.upi .upq{display:block;margin:12px 0;background:#fff;padding:6px;max-width:100%;height:auto}
+.upi .ups{margin:10px 0;padding-left:20px;color:var(--mut);font-size:.9rem}
+.upi .btn2{margin-top:6px}
+#upl{display:inline-block}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid var(--ac);border-left-width:4px;background:#0f0f0f;padding:12px 14px;margin:0 0 14px}
+.mine[hidden]{display:none}
+.mine .mn{flex:1 1 180px;min-width:0}.mine .mn small{display:block;color:var(--mut);font:700 10px system-ui;letter-spacing:.12em;text-transform:uppercase}
+.mine .mn b{display:block;font-size:1.05rem;overflow-wrap:anywhere}.mine .mn span{color:var(--mut);font-size:.85rem}
+.mine .pill{display:inline-block;padding:4px 10px;font:800 11px system-ui;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ln)}
+.mine .pill.approved{background:#1f7a3a}.mine .pill.pending,.mine .pill.waitlist{background:color-mix(in srgb,var(--ac) 53%,#000)}.mine .pill.rejected{background:#7a1f1f}
+.mine .btn2{margin:0;display:inline-block;padding:9px 14px;text-decoration:none;font:700 .85rem system-ui;background:linear-gradient(120deg,var(--ac),var(--ac2));color:#000}
+.tc .cta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.tc .cdc{font:800 10px system-ui;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ln);padding:3px 8px;color:var(--mut)}
+.tc .cdc.hot{border-color:#ff5a5a;color:#ff8b8b}
+.tc .go{margin-left:auto;font:800 .85rem system-ui;color:var(--ac2)}
+.tc:hover .go,.tc:focus-visible .go{text-decoration:underline}
+.tc:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.tc{transition:transform .2s,border-color .2s}.tc:hover{transform:translateY(-2px)}}
+html.ie-lite .tc:hover{transform:none}

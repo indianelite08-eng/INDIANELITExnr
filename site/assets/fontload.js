@@ -1,0 +1,1 @@
+(function(){for(var a=document.querySelectorAll("link[data-asyncfont]"),e=0;e<a.length;e++)(function(n){var t=function(){n.media="all"};n.sheet?t():(n.addEventListener("load",t),setTimeout(t,4e3))})(a[e])})();
