@@ -1,18 +1,12 @@
 # Indian Elite — Free Fire tournament site
 
-Static multi-page site (built from `src/` into `site/`) + Supabase (database, auth, storage) + one small deploy API. Hosted on Vercel (or Netlify). Owner / admin email: **babitabansal386@gmail.com**.
+Static multi-page site (built from `src/` into `site/`) + Supabase (database, auth, storage) + one small deploy API. Hosted on Vercel (or Netlify). Owner / admin email: **indianelite08@gmail.com**.
 
-## 1. Set up — which SQL to run
-Supabase → SQL Editor. Every file is safe to re-run.
+## 1. Set up
+Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-run). It is the only SQL file you need.
 
-| Your situation | Run |
-|---|---|
-| **Already live (v86 or older)** | `supabase/02-v87-update.sql`, then `supabase/03-v88-update.sql` |
-| **Brand-new Supabase project** | `01-base.sql`, then `02-v87-update.sql`, then `03-v88-update.sql` |
-
-- The owner email is already set to babitabansal386@gmail.com inside both files. Sign up / sign in with that email (keep "Confirm email" ON in Authentication → Email).
-- **Nightly backup:** Supabase → Database → Extensions → enable **pg_cron**, then re-run `02-v87-update.sql`. It schedules a backup at 03:00 IST (21:30 UTC) and keeps the newest 30. Without pg_cron everything else works; use "Back up now" in Control Room → Backups.
-- Elite Pass and Elite AI were removed from the site. Their old tables (if you had them) are left untouched in your database; nothing needs deleting.
+- Owner email is set to indianelite08@gmail.com inside the file. Create that user in Supabase -> Authentication -> Users -> Add user (tick Auto Confirm), then sign in at `/control-room`.
+- **Nightly backup:** Supabase -> Database -> Extensions -> enable **pg_cron**, then re-run `00-ALL-IN-ONE.sql`. Without pg_cron use "Back up now" in Control Room -> Backups.
 - Vercel env vars (all optional now): `BUILD_HOOK_URL`, `NETLIFY_TOKEN`, `NETLIFY_SITE_ID` (deploy button), `SUPABASE_URL`, `SUPABASE_KEY`. `SUPABASE_SERVICE_KEY` and `ANTHROPIC_API_KEY` are no longer used.
 - Open `/control-room`, sign in, check **Health & security**.
 

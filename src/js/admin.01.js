@@ -1,8 +1,8 @@
 (function(){
 "use strict";
 /* ============ SETTINGS ============ */
-var SB_URL="https://wpcsrbkvfugoahaberci.supabase.co";
-var SB_KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov";   /* public key, same one the website uses */
+var SB_URL="https://zmtpzdnwzqoswwvgbdbu.supabase.co";
+var SB_KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";   /* public key, same one the website uses */
 var OWNER_EMAILS=[];   /* optional extra lock: ["you@gmail.com"] */
 /* ================================== */
 var $=function(i){return document.getElementById(i)};

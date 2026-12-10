@@ -1,4 +1,4 @@
-var SB='https://wpcsrbkvfugoahaberci.supabase.co',KEY='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov',$=function(i){return document.getElementById(i)},TOK=null;
+var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',KEY='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5',$=function(i){return document.getElementById(i)},TOK=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function hdr(j){var h={apikey:KEY,Authorization:'Bearer '+(TOK||KEY)};if(j)h['Content-Type']='application/json';return h}
 function sd(k){return fetch(SB+'/rest/v1/site_data?key=eq.'+k+'&select=value',{headers:hdr()}).then(function(r){return r.json()}).then(function(d){return d[0]?JSON.parse(d[0].value):[]}).catch(function(){return[]})}
