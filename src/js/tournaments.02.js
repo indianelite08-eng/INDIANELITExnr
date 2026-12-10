@@ -1,4 +1,4 @@
-var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',KEY='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+var SB='https://wpcsrbkvfugoahaberci.supabase.co',KEY='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
 var $=function(i){return document.getElementById(i)},T=[],CNT={},view='tour',filt='all',mfilt='all',rmode='br',TM=null,LF=null,tmr=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rpc(n,b){return fetch(SB+'/rest/v1/rpc/'+n,{method:'POST',headers:H,body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}

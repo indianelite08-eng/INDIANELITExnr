@@ -1,7 +1,7 @@
 // Netlify Function: /.netlify/functions/deploy   (owner only)
 //   POST  -> starts a fresh Netlify build (re-bakes the latest Supabase content). Needs env BUILD_HOOK_URL.
 //   GET   -> latest deploys (state, time, commit). Needs env NETLIFY_TOKEN and NETLIFY_SITE_ID (optional).
-const SB_URL = process.env.SUPABASE_URL || 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', SB_KEY = process.env.SUPABASE_KEY || 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5';
+const SB_URL = process.env.SUPABASE_URL || 'https://wpcsrbkvfugoahaberci.supabase.co', SB_KEY = process.env.SUPABASE_KEY || 'sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov';
 const json = (c, o) => ({ statusCode: c, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(o) });
 async function isOwner(h) {
   const t = (h || '').replace(/^Bearer\s+/i, ''); if (!t || !SB_URL || !SB_KEY) return false;

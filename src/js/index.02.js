@@ -9,8 +9,8 @@ try{if(sessionStorage.getItem("ie_spl"))document.documentElement.className+=" no
    - Visitors: site content is loaded from the database.
    - Admin (signed in): every change saved in the admin panel is pushed to the database. */
 (function () {
-  var SB_URL = "https://zmtpzdnwzqoswwvgbdbu.supabase.co";   // Supabase > Project Settings > API > Project URL
-  var SB_KEY = "sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";               // same page > anon public key (safe to expose)
+  var SB_URL = "https://wpcsrbkvfugoahaberci.supabase.co";   // Supabase > Project Settings > API > Project URL
+  var SB_KEY = "sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov";               // same page > anon public key (safe to expose)
 
   // Only these keys are shared. Secrets (ie_access, ie_ak) are NEVER synced.
   var SHARED = /^ie_(tourneys|links|banner|staff|roles|streams|live|merch|spl|cfg|menu_cfg|map_.*|pl_.*)$/;

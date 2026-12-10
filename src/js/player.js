@@ -1,4 +1,5 @@
-/* Indian Elite v87 - Elite Player (browser music player, LastWave-style Now Playing).
+/* Indian Elite v92 - Elite Player (v92: search a song by name and it plays straight from YouTube)
+   Indian Elite v87 - Elite Player (browser music player, LastWave-style Now Playing).
    Plays: (a) the team playlist from /playlist.json, (b) tracks a visitor adds on this device.
    Sources: direct https audio links (mp3, ogg, wav, m4a, flac ...) through an <audio> element, and YouTube links through the
    official YouTube IFrame Player API (the video stays visible; nothing is downloaded or extracted).
@@ -71,7 +72,10 @@
     '<section class="mp-side" aria-label="Playlist">' +
     '<div class="tabs" id="mp-tabs"><button type="button" class="on" data-t="team">Team playlist <em id="mp-n0">0</em></button><button type="button" data-t="mine">My tracks <em id="mp-n1">0</em></button></div>' +
     '<ol class="mp-q" id="mp-q"></ol>' +
-    '<form class="mp-add" id="mp-add" autocomplete="off"><h3>Add a track</h3>' +
+    '<form class="mp-find" id="mp-find" role="search" autocomplete="off"><h3>Search a song</h3>' +
+    '<div class="mp-fr"><input id="mp-fq" type="search" enterkeyhint="search" placeholder="Song or artist name" maxlength="100" aria-label="Search for a song"><button type="submit" class="btn">Play</button></div>' +
+    '<ol class="mp-sr" id="mp-sr" hidden aria-label="Search results"></ol></form>' +
+    '<form class="mp-add" id="mp-add" autocomplete="off"><h3>Or add a link</h3>' +
     '<label>YouTube link or https audio link<input id="mp-url" type="url" inputmode="url" placeholder="https://youtu.be/…  or  https://…/song.mp3" maxlength="500" required></label>' +
     '<div class="mp-two"><label>Title (optional)<input id="mp-ti" type="text" maxlength="90"></label><label>Artist (optional)<input id="mp-ar" type="text" maxlength="70"></label></div>' +
     '<button type="submit" class="btn">Add to my tracks</button>' +
@@ -438,6 +442,60 @@
     renderQueue(); say("Added. Press play on it to start.");
     var li = qEl.querySelector('.mp-it[data-i="' + S.list.indexOf(t) + '"]'); if (li) li.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
   });
+
+
+  /* ---------- search a song by name (v92) ---------- */
+  var srRes = [], srQ = "", srCtl = null, srT = 0, srEl = $("#mp-sr");
+  function cleanQ(v) { return String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 100); }
+  function paintResults() {
+    srEl.hidden = !srRes.length;
+    srEl.innerHTML = "";
+    srRes.forEach(function (r, i) {
+      var li = el("li"), b = el("button", "mp-sri"), im = el("img"), sp = el("span"), t1 = el("b", "", r.t), t2 = el("small", "", r.a + (r.d ? " \u00b7 " + fmt(r.d) : ""));
+      b.type = "button"; b.setAttribute("data-i", i); b.setAttribute("aria-label", "Play " + r.t);
+      im.alt = ""; im.width = 48; im.height = 36; im.loading = "lazy"; im.src = "https://i.ytimg.com/vi/" + r.id + "/mqdefault.jpg";
+      sp.appendChild(t1); sp.appendChild(t2); b.appendChild(im); b.appendChild(sp); li.appendChild(b); srEl.appendChild(li);
+    });
+  }
+  function playFound(i) {
+    var r = srRes[i]; if (!r) return;
+    var at = S.list.findIndex(function (x) { return x.yt === r.id; });
+    if (at < 0) {
+      if (mine.length >= MAXMINE) { say("You can keep up to " + MAXMINE + " tracks. Remove one first."); return; }
+      var t = normTrack({ id: uid(), title: r.t, artist: r.a, yt: r.id }, true); if (!t) return;
+      var curId = cur() && cur().id;
+      mine.unshift(t); persistMine(); rebuildList(curId); at = S.list.indexOf(t);
+    }
+    var tr = S.list[at];
+    S.tab = tr && tr.mine ? "mine" : "team";
+    [].slice.call($("#mp-tabs").children).forEach(function (x) { if (x.tagName === "BUTTON") x.classList.toggle("on", x.getAttribute("data-t") === S.tab); });
+    select(at, true); say("Playing \u201c" + r.t + "\u201d");
+  }
+  function findSongs(q, autoplay) {
+    q = cleanQ(q); if (q.length < 2) { srRes = []; paintResults(); return; }
+    try { srCtl && srCtl.abort(); } catch (e) {}
+    var ctl = window.AbortController ? new AbortController() : null; srCtl = ctl; srQ = q; root.classList.add("finding");
+    fetch("/api/yt-search?q=" + encodeURIComponent(q), { credentials: "same-origin", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.error) || "failed"); return j; }); })
+      .then(function (j) {
+        if (srQ !== q) return; root.classList.remove("finding");
+        srRes = ((j && j.results) || []).filter(function (r) { return r && /^[\w-]{11}$/.test(r.id) && r.t; }).slice(0, 12);
+        paintResults();
+        if (!srRes.length) say("No songs found for \u201c" + q + "\u201d. Try the artist name too."); else if (autoplay) playFound(0);
+      })
+      .catch(function (e) { if (e && e.name === "AbortError") return; if (srQ !== q) return; root.classList.remove("finding"); say("Search is not available right now. You can still add a YouTube link below."); });
+  }
+  $("#mp-find").addEventListener("submit", function (e) {
+    e.preventDefault(); clearTimeout(srT);
+    var v = cleanQ($("#mp-fq").value); if (!v) return;
+    if (srRes.length && srQ.toLowerCase() === v.toLowerCase()) playFound(0); else findSongs(v, true);
+  });
+  $("#mp-fq").addEventListener("input", function () {
+    var v = cleanQ(this.value); clearTimeout(srT);
+    if (v.length < 2) { srRes = []; paintResults(); return; }
+    srT = setTimeout(function () { findSongs(v, false); }, 380);
+  });
+  srEl.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-i]"); if (b) playFound(+b.getAttribute("data-i")); });
 
   function saveState() { lsSet(LS_ST, { i: cur() ? cur().id : "", v: S.vol, sh: S.shuffle ? 1 : 0, rp: S.repeat }); }
 

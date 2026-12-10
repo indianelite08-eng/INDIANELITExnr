@@ -251,7 +251,7 @@ if(R.classList.contains("ie-embed")){var tv0_=$("tv");if(tv0_)tv0_.classList.rem
 ;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 ;
-(function(){var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',K='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5';
+(function(){var SB='https://wpcsrbkvfugoahaberci.supabase.co',K='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov';
 function apply(l){var o=false,v=false;(l||[]).forEach(function(t){if(t.s==='live')v=true;if(t.s==='up'&&!/registration\s*-?\s*closed/i.test(t.stg||''))o=true});
 document.querySelectorAll('[data-reg]').forEach(function(e){e.hidden=!o});document.querySelectorAll('[data-std]').forEach(function(e){e.hidden=!v});document.querySelectorAll('[data-row]').forEach(function(e){e.hidden=!(o||v)})}
 function snap(){try{return JSON.parse(JSON.parse(document.getElementById('sd-data').textContent).k.ie_tourneys)}catch(e){return[]}}

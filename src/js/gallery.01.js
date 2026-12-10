@@ -1,6 +1,6 @@
 /* Highlights & gallery page (v87). Data: site_data key ie_gallery = [{id,type:photo|clip|winner,t,img,yt,tn,d,cap,pin}] */
 (function () {
-  var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5', $ = function (i) { return document.getElementById(i) };
+  var SB = 'https://wpcsrbkvfugoahaberci.supabase.co', KEY = 'sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov', $ = function (i) { return document.getElementById(i) };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) };
   function okImg(u) { return /^(https:\/\/|\/img\/|data:image\/(png|jpeg|webp);base64,)/.test(String(u || '')) }
   function ytId(u) { var m = String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/); return m ? m[1] : '' }

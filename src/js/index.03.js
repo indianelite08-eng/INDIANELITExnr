@@ -19,7 +19,7 @@
   var EMB=/[?&]embed=1/.test(location.search)||(window.self!==window.top);
   if(EMB)R.classList.add("ie-embed");
   else if(/^#(admin|tools)$/.test(location.hash)){location.replace("admin.html#hub");return}
-  var SB_URL="https://zmtpzdnwzqoswwvgbdbu.supabase.co",SB_KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";
+  var SB_URL="https://wpcsrbkvfugoahaberci.supabase.co",SB_KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov";
   var HD={apikey:SB_KEY,"Content-Type":"application/json"};
   /* ---- 3. ANONYMOUS ANALYTICS (no IP, no cookies, respects Do Not Track) ---- */
   var DNT=(navigator.doNotTrack==="1"||window.doNotTrack==="1"),sent=0,MAX=80;

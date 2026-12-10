@@ -5,7 +5,7 @@
   var host = document.getElementById('ie-signup');
   if (!host || window.__ieSignup) return;
   window.__ieSignup = 1;
-  var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5';
+  var SB = 'https://wpcsrbkvfugoahaberci.supabase.co', KEY = 'sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov';
   var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   var links = {}; try { links = JSON.parse(localStorage.getItem('ie_links') || '{}') || {} } catch (e) { }

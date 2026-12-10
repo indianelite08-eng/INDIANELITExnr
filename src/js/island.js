@@ -9,7 +9,7 @@
 (function () {
   if (window.__ieIsland || /admin\.html|control-room/.test(location.pathname)) return;
   window.__ieIsland = 1;
-  var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5';
+  var SB = 'https://wpcsrbkvfugoahaberci.supabase.co', KEY = 'sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov';
   var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   var d = document, R = d.documentElement;
 

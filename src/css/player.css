@@ -82,3 +82,22 @@
 .mp-side .tabs button em{font-style:normal;opacity:.7;margin-left:4px}
 /* the site's lite mode hides decorative canvases; the seekbar is a control, so it stays */
 html.ie-lite #mp-wave{display:block!important}
+
+/* v92: search a song */
+.mp-find{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:10px}
+.mp-find h3{margin:0;font:800 16px var(--hf,system-ui);letter-spacing:.12em;text-transform:uppercase}
+.mp-fr{display:flex;gap:8px}
+.mp-fr input{flex:1;min-width:0;min-height:46px;box-sizing:border-box;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff;padding:0 14px;font:16px var(--bf,system-ui)}
+.mp-fr input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+.mp-fr .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#1a0d00;font:800 14px var(--bf,system-ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mp.finding .mp-fr input{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:mp-find 1s linear infinite}
+@keyframes mp-find{from{background-position:-40% 0}to{background-position:140% 0}}
+.mp-sr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:320px;overflow:auto}
+.mp-sr[hidden]{display:none}
+.mp-sri{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:6px 8px;border-radius:14px;min-height:52px;background:none;border:0;color:inherit;cursor:pointer}
+.mp-sri:hover,.mp-sri:focus-visible{background:rgba(255,255,255,.08)}
+.mp-sri img{display:block;min-width:48px;width:48px;height:36px;border-radius:9px;object-fit:cover;flex:none;background:rgba(255,255,255,.08)}
+.mp-sri span{display:flex;flex-direction:column;min-width:0}
+.mp-sri b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-sri small{font-size:12px;color:#b9bcc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.mp.finding .mp-fr input{animation:none}}

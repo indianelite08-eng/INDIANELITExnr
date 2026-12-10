@@ -185,3 +185,47 @@ test('service worker registers and never caches the Control Room', { skip: !exe 
   assert.ok(!cached.some(u => /admin|control-room/.test(u)), 'Control Room must not be in cache');
   await ctx.close();
 });
+
+test('v92: typing a song name finds it on YouTube and plays it, no link needed (island + Elite Player page)', { skip: !exe && 'no Chrome' }, async () => {
+  const { ctx, page, problems } = await newPage();
+  const hits = [];
+  await page.route('**/api/yt-search*', route => {
+    hits.push(new URL(route.request().url()).searchParams.get('q'));
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ src: 'web', results: [{ id: 'aaaaaaaaaaa', t: 'Tum Hi Ho', a: 'T-Series', d: 262 }, { id: 'bbbbbbbbbbb', t: 'Tum Hi Ho (Cover)', a: 'Someone', d: 240 }] }) });
+  });
+  await page.goto(srv.base + '/', { waitUntil: 'load' });
+  await page.locator('.lwp-ic').click();
+  await page.locator('.lwp-open').click();
+  assert.equal(await page.locator('.lwp-in').getAttribute('type'), 'search');
+  assert.ok(await page.locator('.lwp-chip').count() >= 4, 'suggestion chips are shown');
+  await page.locator('.lwp-in').fill('tum hi ho');
+  await page.locator('.lwp-sri').first().waitFor();
+  assert.equal(await page.locator('.lwp-sri').count(), 2, 'results listed');
+  assert.deepEqual(hits, ['tum hi ho'], 'one debounced search');
+  await page.locator('.lwp-in').press('Enter'); // results on screen -> plays the top match, no second search
+  const q = await page.evaluate(() => JSON.parse(localStorage.getItem('ie_lwp')).q);
+  assert.equal(q[0].id, 'aaaaaaaaaaa'); assert.equal(q[0].t, 'Tum Hi Ho'); assert.equal(q[0].alt[0].id, 'bbbbbbbbbbb', 'next match kept as a fallback');
+  assert.equal(hits.length, 1);
+  await page.locator('.lwp-sra').nth(1).click(); // "+" adds the second result to the queue
+  assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem('ie_lwp')).q)).length, 2);
+  await page.reload({ waitUntil: 'load' });
+  await page.locator('.lwp-ic').click(); await page.locator('.lwp-open').click();
+  await page.locator('.lwp-in').fill('arijit'); await page.locator('.lwp-sri').first().waitFor();
+  await page.locator('.lwp-in').press('Enter');
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('ie_lwp')).rs[0]), 'arijit', 'recent search remembered');
+  // a pasted link still works, and is not sent to search
+  const n = hits.length;
+  await page.locator('.lwp-in').fill('https://youtu.be/dQw4w9WgXcQ'); await page.locator('.lwp-in').press('Enter');
+  await page.waitForTimeout(500);
+  assert.equal(hits.length, n);
+  assert.ok((await page.evaluate(() => JSON.parse(localStorage.getItem('ie_lwp')).q)).some(t => t.id === 'dQw4w9WgXcQ'));
+  // Elite Player page
+  await page.goto(srv.base + '/player.html', { waitUntil: 'load' });
+  await page.locator('#mp-fq').fill('kesariya'); await page.locator('.mp-sri').first().waitFor();
+  await page.locator('#mp-fq').press('Enter');
+  const mine = await page.evaluate(() => JSON.parse(localStorage.getItem('iemp_mine')));
+  assert.equal(mine[0].yt, 'aaaaaaaaaaa'); assert.equal(mine[0].title, 'Tum Hi Ho');
+  assert.deepEqual(await page.evaluate(() => window.__csp), [], 'no CSP violations');
+  assert.deepEqual(problems.filter(p => !/youtube|ERR_|Failed to load resource/i.test(p)), []);
+  await ctx.close();
+});

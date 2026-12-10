@@ -4,7 +4,7 @@
 (function () {
   if (window.__ieSponsors || /admin\.html|control-room/.test(location.pathname)) return;
   window.__ieSponsors = 1;
-  var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5';
+  var SB = 'https://wpcsrbkvfugoahaberci.supabase.co', KEY = 'sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function okImg(u) { return /^(https:\/\/|\/img\/|data:image\/(png|jpeg|webp);base64,)/.test(String(u || '')) }
   function okLink(u) { return /^https:\/\//i.test(String(u || '')) }

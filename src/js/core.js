@@ -27,7 +27,7 @@ a=c.anim==="off"?"0":c.anim==="on"?"1":((window.matchMedia&&matchMedia("(prefers
 if(a==="0")document.documentElement.classList.add("noanim");try{var c2={};try{c2=JSON.parse(localStorage.getItem("ie_ctl")||"{}")}catch(e){}var on2=c2.animOn||{};["pg","rv","hv","bg","home","js","heart"].forEach(function(k){if(!on2[k])document.documentElement.classList.add("na-"+k)})}catch(e){}}catch(e){}})();
 
 /* v33: apply "Site control" settings from the Control Room on every page */
-(function(){var SB="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5",P=location.pathname,OWN=/admin|owner|studio|money/.test(P);
+(function(){var SB="https://wpcsrbkvfugoahaberci.supabase.co",KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov",P=location.pathname,OWN=/admin|owner|studio|money/.test(P);
 function get(){try{return JSON.parse(localStorage.getItem("ie_ctl")||"{}")}catch(e){return{}}}
 function apply(c){var d=document,h=d.head,st=d.getElementById("ie-ctl-st");if(!st){st=d.createElement("style");st.id="ie-ctl-st";h.appendChild(st)}
 var css="";if(c.c1)css+=":root{--ac:"+c.c1+"!important;"+(c.c2?"--ac2:"+c.c2+"!important;":"")+"}";
@@ -48,7 +48,7 @@ if(!OWN)try{fetch(SB+"/rest/v1/site_data?key=eq.ie_ctl&select=value",{headers:{a
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arm);else arm();setTimeout(arm,1500)})();
 
 /* v35: toolbox + trust strip + accessibility */
-(function(){var P=location.pathname;if(/admin|owner|studio|money/.test(P))return;var SB="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5",d=document,ls=localStorage,dp=null;
+(function(){var P=location.pathname;if(/admin|owner|studio|money/.test(P))return;var SB="https://wpcsrbkvfugoahaberci.supabase.co",KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov",d=document,ls=localStorage,dp=null;
 function E(t,a,h){var e=d.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
 function go(){
 // 1 skip link + 2 offline banner
@@ -94,7 +94,7 @@ document.addEventListener("pointerover",pf,{passive:true});document.addEventList
 /* --- plus.js --- */
 /* Indian Elite · shared extras (v41). One dropdown instead of floating buttons, social links, closing note, smooth page changes. */
 (function(){
-var d=document,P=location.pathname,SB="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";
+var d=document,P=location.pathname,SB="https://wpcsrbkvfugoahaberci.supabase.co",KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov";
 if(/admin|control-room/.test(P))return;
 var home=(P==="/"||/\/index\.html$/.test(P));
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -185,7 +185,7 @@ d.addEventListener("DOMContentLoaded",function(){[].forEach.call(d.images,functi
 (function(){
 var d=document,h=d.documentElement,P=location.pathname;
 if(/admin|control-room/.test(P))return;
-var SB="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KEY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";
+var SB="https://wpcsrbkvfugoahaberci.supabase.co",KEY="sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov";
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function J(k,def){try{return JSON.parse(ls(k)||"")||def}catch(e){return def}}
 function X(){return window.ieX?window.ieX():J("ie_x",{})}
@@ -262,8 +262,8 @@ if(!add())d.addEventListener("DOMContentLoaded",function(){add()});
   "use strict";
   var P = location.pathname;
   if (/admin|owner|studio|money/.test(P)) return;
-  var SB = "https://zmtpzdnwzqoswwvgbdbu.supabase.co",
-    KEY = "sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5",
+  var SB = "https://wpcsrbkvfugoahaberci.supabase.co",
+    KEY = "sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov",
     d = document, root = d.documentElement, timers = [];
 
   function get() { try { return JSON.parse(localStorage.getItem("ie_ctl") || "{}") } catch (e) { return {} } }
