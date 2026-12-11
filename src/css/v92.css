@@ -1,0 +1,75 @@
+/* Indian Elite v92 - refined motion layer. Pairs with js/v92.js.
+   Gated on html.v92 (reduce-motion, site Motion setting, ?v92=0) and the Control Room switches (na-rv / na-hv / na-home).
+   Only transform, translate and opacity are animated, so nothing in the layout can move (zero CLS).
+   One easing curve everywhere: cubic-bezier(.22,1,.36,1). */
+:root{--v92-ease:cubic-bezier(.22,1,.36,1)}
+
+/* ---------- 1. scroll reveals: 20px rise + fade, once, staggered 80ms via --v92-d ---------- */
+@keyframes v92-rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+html.v92 .v92-rv:not(.v92-in){opacity:0!important;translate:0 20px!important;transform:none!important;animation:none!important;transition:none!important}
+html.v92 .v92-rv.v92-in{animation:v92-rise .55s var(--v92-ease) backwards;animation-delay:var(--v92-d,0ms)}
+
+/* ---------- 2. sticky header: glass layer fades in past 50px (opacity only; no blur animation) ---------- */
+html.v92 #hd,html.v92 header.bh{isolation:isolate}
+html.v92 #hd::before,html.v92 header.bh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+ background:rgba(5,5,5,.74);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+ transition:opacity .25s var(--v92-ease)}
+html.v92.v92-hs #hd::before,html.v92.v92-hs header.bh::before{opacity:1}
+/* the old solid bar steps aside so the glass layer shows through */
+html.v92.v92-hs body header#hd.sc,html.v92.v92-hs body header.bh{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- 3. navigation: underline slides in from the left (180-250ms) ---------- */
+html.v92:not(.na-hv) .ie-nav :is(.ie-dd-b,.ie-ln:not(.ie-reg)){position:relative}
+html.v92:not(.na-hv) .ie-nav :is(.ie-dd-b,.ie-ln:not(.ie-reg))::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;
+ background:var(--ac,#fc840c);transform:scaleX(0);transform-origin:left center;transition:transform .22s var(--v92-ease);pointer-events:none}
+html.v92:not(.na-hv) .ie-nav :is(.ie-dd-b,.ie-ln:not(.ie-reg)):is(:hover,:focus-visible)::after,
+html.v92:not(.na-hv) .ie-nav .ie-dd.open>.ie-dd-b::after,
+html.v92:not(.na-hv) .ie-nav .ie-ln[aria-current]::after{transform:scaleX(1)}
+html.v92:not(.na-hv) .bh nav a::after{transition-duration:.22s}
+html.v92:not(.na-hv) .bh nav a{transition-duration:.22s}
+/* snappy press on every button and link-button (matches the 0.97 spec) */
+html.v92:not(.na-hv) :is(.btn,.cta,.ie-reg,.btn2):active{scale:.97;transition-duration:.18s}
+
+/* ---------- 4. hero entrance (home): masked headline lines, then a delayed fade for the rest ---------- */
+@keyframes v92-line{from{translate:0 108%}to{translate:0 0}}
+@keyframes v92-fade{from{opacity:0}to{opacity:1}}
+@keyframes v92-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v92-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes v92-float2{0%,100%{translate:0 0}50%{translate:0 9px}}
+
+html.v92:not(.na-home) body #a h1 .ln>span{translate:0 108%;animation:v92-line .7s var(--v92-ease) both!important}
+html.v92:not(.na-home) body #a h1 .ln:nth-child(1)>span{animation-delay:.05s!important}
+html.v92:not(.na-home) body #a h1 .ln:nth-child(2)>span{animation-delay:.15s!important}
+/* 120ms after the headline has landed (.15s + .7s = .85s), subtitle + visual fade in, CTAs and stats follow */
+html.v92:not(.na-home) #a :is(.hlogo,.eb){animation:v92-fade .5s var(--v92-ease) both}
+html.v92:not(.na-home) #a .hg .lead{animation:v92-up .6s .97s var(--v92-ease) both}
+html.v92:not(.na-home) #a .hg .row{animation:v92-up .6s 1.05s var(--v92-ease) both}
+html.v92:not(.na-home) #a .hg .hm{animation:v92-up .6s 1.13s var(--v92-ease) both}
+html.v92:not(.na-home) #a .hv{animation:v92-fade .7s .97s var(--v92-ease) both}
+
+/* ---------- 5. continuous floating on decorative hero pieces (slow, tiny, paused off screen) ---------- */
+html.v92:not(.na-home):not(.ie-lite) #a .hv .tag:nth-of-type(1){animation:v92-float 7s ease-in-out 1.7s infinite}
+html.v92:not(.na-home):not(.ie-lite) #a .hv .tag:nth-of-type(2){animation:v92-float2 8s ease-in-out 1.9s infinite}
+html.v92:not(.na-home):not(.ie-lite) #a .hv :is(.hs1,.sh.s1){animation:v92-float 9s ease-in-out 1.5s infinite}
+html.v92:not(.na-home):not(.ie-lite) #a .hv :is(.hs2,.sh.s2){animation:v92-float2 10s ease-in-out 1.5s infinite}
+html.v92.v92-hero-off #a *{animation-play-state:paused!important}
+
+/* ---------- safety nets ---------- */
+@media (prefers-reduced-motion:reduce){
+ html.v92 .v92-rv,html.v92 #a *{animation:none!important;opacity:1!important;translate:none!important;transform:none!important;transition:none!important}
+}
+@media print{html.v92 .v92-rv{opacity:1!important;translate:none!important;animation:none!important}}
+
+/* read by v92.js: true when the OS asks for reduced motion */
+.v92-probe{position:absolute;width:0;height:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.v92-probe{width:1px}}
+
+/* ---------- release bar (js/fresh.js): opacity + transform only ---------- */
+#ie-upd{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:99999;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);
+ padding:10px 10px 10px 18px;border-radius:999px;background:#15161b;color:#fff;border:1px solid rgba(255,255,255,.16);font:600 14px/1.3 var(--bf,system-ui,sans-serif);
+ box-shadow:0 18px 50px -18px rgba(0,0,0,.8);opacity:0;transform:translate(-50%,16px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+#ie-upd.on{opacity:1;transform:translate(-50%,0)}
+#ie-upd .go{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--ac,#fc840c);color:#111;font:800 13px var(--bf,system-ui,sans-serif);letter-spacing:.04em;cursor:pointer}
+#ie-upd .x{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#aeb2bd;font-size:20px;cursor:pointer}
+#ie-upd .go:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){#ie-upd{transition:none}}

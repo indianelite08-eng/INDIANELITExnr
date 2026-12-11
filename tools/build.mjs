@@ -62,12 +62,22 @@ for (const f of fs.readdirSync(SITE).filter(x => x.endsWith('.html'))) {
     if (!cssLinks[page]) throw new Error(`${f}: no css bundle for ${page}`);
     return `<!--css:${page}-->` + cssLinks[page].map(n => `<link rel="stylesheet" href="/assets/${n}?v=${hashes[n]}">`).join('') + '<!--/css-->';
   });
-  next = next.replace(/(\/assets\/([A-Za-z0-9._-]+))\?v=[a-f0-9]+/g, (m, base, name) => {
+  next = next.replace(/(\/assets\/([A-Za-z0-9._-]+))\?v=[A-Za-z0-9]+/g, (m, base, name) => {
     if (!hashes[name]) throw new Error(`${f} references missing asset ${name}`);
     return `${base}?v=${hashes[name]}`;
   });
   if (next !== html) { fs.writeFileSync(p, next); patched++; }
 }
+// Build version: one short id for this exact set of files. Written to version.json (never cached), stamped into every
+// page as <meta name="ie-v"> and into sw.js, so open tabs can notice a new release and old caches are dropped automatically.
+const BV = crypto.createHash('sha1').update(JSON.stringify(Object.keys(hashes).sort().map(k => [k, hashes[k]]))).digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(SITE, 'version.json'), JSON.stringify({ v: BV, t: new Date().toISOString() }));
+for (const f of fs.readdirSync(SITE).filter(x => x.endsWith('.html'))) {
+  const p = path.join(SITE, f), html = fs.readFileSync(p, 'utf8'), tag = `<meta name="ie-v" content="${BV}">`;
+  const next = /<meta name="ie-v" content="[^"]*">/.test(html) ? html.replace(/<meta name="ie-v" content="[^"]*">/, tag) : html.replace(/(<meta charset="utf-8">)/i, '$1' + tag);
+  if (next !== html) fs.writeFileSync(p, next);
+}
+{ const p = path.join(SITE, 'sw.js'); if (fs.existsSync(p)) { const t = fs.readFileSync(p, 'utf8'), n = t.replace(/var V='[^']*';/, `var V='ie-${BV}';`); if (n !== t) fs.writeFileSync(p, n); } }
 // sitemap is generated from the pages themselves, so a new page is listed automatically
 const SKIP = new Set(['admin.html', '404.html']);
 const pages = fs.readdirSync(SITE).filter(x => x.endsWith('.html') && !SKIP.has(x))
@@ -75,4 +85,4 @@ const pages = fs.readdirSync(SITE).filter(x => x.endsWith('.html') && !SKIP.has(
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map(f => `  <url><loc>__SITE_URL__/${f === 'index.html' ? '' : f}</loc></url>`).join('\n') + '\n</urlset>\n');
-console.log(`built ${Object.keys(hashes).length} assets, ${(rawTotal/1024).toFixed(0)} KB -> ${(minTotal/1024).toFixed(0)} KB, stamped ${patched} pages`);
+console.log(`build ${BV}: built ${Object.keys(hashes).length} assets, ${(rawTotal/1024).toFixed(0)} KB -> ${(minTotal/1024).toFixed(0)} KB, stamped ${patched} pages`);

@@ -198,7 +198,7 @@ if(R.classList.contains("ie-embed")){var tv0_=$("tv");if(tv0_)tv0_.classList.rem
   var shg=$("shg");if(!shg)return;
   var host=shg.parentNode,wish=jget("ie_wish",[]),onlyW=false,q="",sort="def";
   var strip=document.createElement("div");strip.className="shx rv in";
-  strip.innerHTML='<div><i>🏷</i><span>Official gear<small>Indian Elite logo on everything</small></span></div><div><i>💬</i><span>Order on WhatsApp<small>We confirm stock and delivery</small></span></div><div><i>₹</i><span>Prices in INR<small>No hidden charges in the cart</small></span></div><div><i>🇮🇳</i><span>Made for India<small>Tricolour trims and flag patch</small></span></div>';
+  strip.innerHTML='<div><i>🏷</i><span>Official gear<small>Indian Elite logo on everything</small></span></div><div><i>💬</i><span>Order on WhatsApp<small>We confirm stock and delivery</small></span></div><div><i>₹</i><span>Prices in INR<small>₹600 per jersey, free delivery</small></span></div><div><i>🇮🇳</i><span>Made for India<small>Tricolour trims and flag patch</small></span></div>';
   var tool=document.createElement("div");tool.className="shtool rv in";
   tool.innerHTML='<input id="shq" type="search" placeholder="Search hoodies, caps, cases…" aria-label="Search merch"><select id="shs" aria-label="Sort"><option value="def">Featured</option><option value="avail">Available first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option></select><button class="btn o sm" id="shw" type="button">♡ Saved</button>';
   host.insertBefore(strip,$("shb"));host.insertBefore(tool,shg);

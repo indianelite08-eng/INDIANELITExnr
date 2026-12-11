@@ -15,7 +15,7 @@ export default (handler) => async (req, res) => {
     if (limited(ip(req.headers || {}))) return send(res, 429, { error: 'Too many requests. Wait a minute and try again.' });
     const body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
     if (body.length > MAX_BODY) return send(res, 413, { error: 'Request too large.' });
-    const r = await handler({ httpMethod: req.method, headers: req.headers, body });
+    const r = await handler({ httpMethod: req.method, headers: req.headers, body, queryStringParameters: req.query || {} });
     Object.entries(r.headers || {}).forEach(([k, v]) => res.setHeader(k, v));
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.status(r.statusCode).send(r.body || '');

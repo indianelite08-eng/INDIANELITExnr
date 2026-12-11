@@ -10,6 +10,19 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 - Vercel env vars (all optional now): `BUILD_HOOK_URL`, `NETLIFY_TOKEN`, `NETLIFY_SITE_ID` (deploy button), `SUPABASE_URL`, `SUPABASE_KEY`. `SUPABASE_SERVICE_KEY` and `ANTHROPIC_API_KEY` are no longer used.
 - Open `/control-room`, sign in, check **Health & security**.
 
+### One-time setup for the new features (v92)
+| What | Where | How |
+|---|---|---|
+| **Jersey shop (UPI)** | Supabase SQL | `00-ALL-IN-ONE.sql` already includes it (or run `supabase/04-shop.sql` alone). Then Control Room -> **Jersey shop & orders** -> *Shop settings*: enter your **UPI ID**, name, delivery charge, jersey photos and sizes -> Save. Live at once. |
+| **Song search (YouTube)** | Vercel env var | `YOUTUBE_API_KEY`. Google Cloud Console -> new project -> enable **YouTube Data API v3** -> Credentials -> API key. Free quota is about 100 searches a day; results are cached at the edge for a day. Redeploy after adding it. |
+| **Publish button ("BUILD_HOOK_URL")** | Vercel | Project -> Settings -> Git -> **Deploy Hooks** -> create one -> copy the URL -> Settings -> Environment Variables -> add `BUILD_HOOK_URL` -> Redeploy. Optional: `VERCEL_TOKEN` + `VERCEL_PROJECT_ID` to show deploy status. |
+
+**Orders:** buyer pays by UPI and enters the UTR -> order shows under *Check payment* -> compare the UTR with your UPI app -> **Confirm payment** -> **Mark shipped** (courier + tracking) -> **Delivered**. WhatsApp buttons open a ready message. Export CSV any time.
+
+**Why some things updated and some did not (fixed):** every build now stamps a build id into `version.json`, every page and `sw.js`. Open tabs notice a new release by themselves and show a *Reload* bar; you never edit `?v=` or the service-worker version by hand. Content saved in the Control Room (squads, tournaments, links, shop) is read live from Supabase, never from the page. The Squads page refreshes by itself every 45 s. Code and image changes still need `npm run build` and a deploy. If you replace a photo, give it a new file name (images are cached for a year).
+
+**Music:** the Elite Island (every page) and the Elite Player page share one queue. Leave the player page and the YouTube song carries on in the Island at the same second; open the player page and the Island's song comes back. Browsers need one tap to resume sound on a new page. Files added from your own device only play on the player page. Motion: add `?v92=0` to switch the new scroll animations off on a device (still controlled by Control Room -> Animations).
+
 ## 2. Build and test
 `npm install` (once) → `npm run build` → `npm test` → deploy `site/`. Edit only files in `src/` (never `site/assets`). The build also writes `site/sitemap.xml`. After a domain change: `sh tools/set-domain.sh https://your-domain.in`.
 
@@ -17,6 +30,12 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+### v93 - UPI scanner, free delivery, calmer Control Room (on top of v92)
+Run `npm run build`, then run `supabase/00-ALL-IN-ONE.sql` once (adds a small update: jersey price 600, delivery 0, UPI ID filled in).
+- **Payment:** UPI ID `7827488064-u0ff@axl` is the default. The shop payment step shows the PhonePe scanner (`site/img/upi-qr.jpg`), the UPI ID with a Copy button, and a "Pay with your UPI app" button on phones. If you later change the UPI ID in Control Room -> Jersey shop, a fresh QR is generated for the new ID automatically.
+- **Jersey:** price is Rs 600 for both jerseys. Delivery is always free (shop page, cart, home kit section, and the database no longer adds a delivery charge).
+- **Control Room redesign:** new `src/css/admin.v93.css`, loaded last. No borders, rules or divider lines: soft filled surfaces, rounded cards, filled tabs and chips, spaced table rows, floating sidebar, calmer login. Works in every colour theme and on phones.
+
 ### v91 - one centred island, no floating buttons (on top of v90)
 No SQL changes. Run `npm run build` after editing `src/`. New file: `src/css/nofloat.css` (loaded last on every public page).
 - **No floating buttons.** Hidden on every public page: WhatsApp / tech-support bubbles, round colour button, motion bolt, back-to-top, Quick find, Share button, and the old bottom-corner pills. They are hidden, not deleted, so code that clicks them (Share from the menu, Quick find) still works. Kept on purpose: the phone bottom tab bar and the shop cart button (it only appears when a sale item is in the cart). The Control Room is untouched.

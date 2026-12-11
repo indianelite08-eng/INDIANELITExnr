@@ -82,3 +82,52 @@
 .mp-side .tabs button em{font-style:normal;opacity:.7;margin-left:4px}
 /* the site's lite mode hides decorative canvases; the seekbar is a control, so it stays */
 html.ie-lite #mp-wave{display:block!important}
+
+/* ---------- v92: speed + sleep pills, shortcuts, device files, drag and drop ---------- */
+.mp-extra{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.mp-pill{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font:700 13px var(--bf,system-ui);letter-spacing:.04em;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,transform .18s}
+.mp-pill:hover{background:rgba(var(--acr),.22);border-color:rgba(var(--acr),.6)}
+.mp-pill:active{transform:scale(.97)}
+.mp-pill:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.mp-pill.on{color:var(--ac2);border-color:rgba(var(--acr),.6);background:rgba(var(--acr),.18)}
+.mp-keys{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.9;color:#8f93a0}
+.mp-keys kbd{display:inline-block;min-width:20px;padding:0 6px;margin:0 1px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#d6d9e0;font:600 11px/18px var(--bf,system-ui);text-align:center}
+@media(hover:none){.mp-keys{display:none}}
+.mp-clear{display:block;margin:10px auto 0;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#aeb2bd;font:600 13px var(--bf,system-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mp-clear:hover,.mp-clear.sure{color:#ff8a7a}
+.mp-clear[hidden]{display:none}
+.mp-drop{margin-top:16px;padding:16px;border-radius:18px;border:1.5px dashed rgba(255,255,255,.22);display:grid;gap:8px;justify-items:center;text-align:center;transition:border-color .2s,background .2s}
+.mp-drop b{font:800 15px var(--hf,system-ui);letter-spacing:.08em;text-transform:uppercase}
+.mp-drop span{font-size:12.5px;line-height:1.5;color:#8f93a0;max-width:34ch}
+.mp-drop .btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px}
+.mp.drop .mp-drop{border-color:var(--ac);background:rgba(var(--acr),.14)}
+.mp.drop .mp-side{outline:2px solid var(--ac);outline-offset:3px}
+html.v92 .mp-b:active,html.v92 .mp-pill:active{scale:.97}
+
+/* ---------- v92: song search ---------- */
+.mp-search{display:flex;gap:8px;margin:0 0 14px}
+.mp-search input{flex:1;min-width:0;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 15px var(--bf,system-ui)}
+.mp-search input::placeholder{color:#8f93a0}
+.mp-search input:focus{outline:2px solid var(--ac);outline-offset:2px;border-color:transparent}
+.mp-search .btn{min-height:46px;padding:0 18px}
+.mp-sr{margin:0 0 16px;padding:12px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);max-height:440px;overflow:auto;overscroll-behavior:contain}
+.mp-sr[hidden]{display:none}
+.mp-srh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;font-size:13px;color:#c9ccd5}
+.mp-srh b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-srx{border:0;background:transparent;color:#aeb2bd;font:600 13px var(--bf,system-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:none}
+.mp-srl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mp-sri{display:flex;align-items:stretch;gap:6px}
+.mp-srp{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left;cursor:pointer;position:relative;transition:background .18s}
+.mp-srp:hover,.mp-srp:focus-visible{background:rgba(var(--acr),.16)}
+.mp-srp:focus-visible{outline:2px solid var(--ac)}
+.mp-srp img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:#1a1b22}
+.mp-srd{position:absolute;left:12px;top:44px;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.78);font:700 11px/16px var(--bf,system-ui);font-style:normal}
+.mp-srt{min-width:0;display:grid;gap:2px}
+.mp-srt b{font:700 14px/1.3 var(--bf,system-ui);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp-srt small{font-size:12px;color:#9a9eab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-sra{flex:none;width:44px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:700 20px var(--bf,system-ui);cursor:pointer;transition:background .18s,transform .18s}
+.mp-sra:hover:not(:disabled){background:rgba(var(--acr),.3)}
+.mp-sra:active:not(:disabled){transform:scale(.97)}
+.mp-sra:disabled{color:var(--ac2);cursor:default}
+.mp-srn{margin:6px 4px;font-size:14px;line-height:1.5;color:#c9ccd5}
+.mp-srn.err{color:#ffb4a8}.mp-srn.busy{opacity:.8}

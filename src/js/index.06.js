@@ -80,11 +80,11 @@ document.querySelectorAll("[data-role]").forEach(function(a){a.addEventListener(
 // jersey order
 (function(){var sz="",q=1,P=600,bs=[].slice.call(document.querySelectorAll("#sz button")),qv=$("qv");
 bs.forEach(function(b){b.onclick=function(){sz=b.textContent;bs.forEach(function(x){x.classList.toggle("on",x===b)})}});
-function up(){qv.textContent=q;$("buyb").textContent="Buy on WhatsApp · ₹"+(P*q)}
+function up(){qv.textContent=q;$("buyb").textContent="Order with UPI · ₹"+(P*q)}
 $("qm").onclick=function(){if(q>1){q--;up()}};$("qp").onclick=function(){if(q<10){q++;up()}};
 $("buyb").onclick=function(){if(!sz){toast("Please pick a size first.");return}
- var nm=$("jn").value.trim(),m="Hi Indian Elite, I want to buy the official jersey.\nKit: "+(window.ieKitName||"Option 1 (White)")+"\nSize: "+sz+"\nQuantity: "+q+(nm?"\nName on back: "+nm:"")+"\nTotal: ₹"+(P*q)+" (₹"+P+" each)";
- window.open("https://wa.me/919064977097?text="+encodeURIComponent(m),"_blank","noopener")}})();
+ var nm=$("jn").value.trim(),it=/second|black/i.test(window.ieKitName||"")?"jersey-black":"jersey-white";
+ location.href="/shop.html?item="+it+"&size="+encodeURIComponent(sz)+"&qty="+q+(nm?"&name="+encodeURIComponent(nm.slice(0,12)):"")}})();
 // form
 $("fm").onsubmit=function(e){e.preventDefault();var m="Indian Elite tryout application\nIGN: "+$("n").value+"\nUID: "+$("u").value+"\nRole: "+$("ro").value+"\nCity: "+$("ci").value+"\nBest achievement: "+$("ab").value;
  try{navigator.clipboard.writeText(m)}catch(x){}toast("Opening your email app. The application is also copied.");location.href="mailto:indianelite08@gmail.com?subject="+encodeURIComponent("Tryout application")+"&body="+encodeURIComponent(m);this.reset()};
@@ -889,7 +889,7 @@ function draw(focusLast){var m=W,keep=X.scrollTop,h='<h3>Edit Squad '+esc(m.n)+'
  [].forEach.call(X.querySelectorAll("[data-px]"),function(b){b.onclick=function(){grab();W.slots[+b.dataset.px]._ph="";draw()}});
  $("eq_a").onclick=function(){grab();W.slots.push({r:"Support",h:"",nm:"",ds:"",t:"p"});draw(true)};
  $("eq_c").onclick=close;$("eq_r").onclick=function(){if(!confirm("Reset this squad to the original?"))return;var o=all();delete o[m.id];ls(KS,JSON.stringify(o));load();paint();close();toast("Squad reset.")};
- $("eq_s").onclick=function(){grab();var mm=W;mm.slots.forEach(function(x){if(window.ieR&&x.r&&x.t!=="t")ieR.add(x.r,"");if(!x.r)x.r="Player";if(x.t==="o"&&x.h)x.t="p";if(x.t==="p"&&!x.h&&!x.nm)x.t="t";if(x.t==="p"&&x.h&&window.iePl)iePl.upsert(x.h,x.r,x.nm,x._ph,x._o);delete x._o;delete x._ph});
+ $("eq_s").onclick=function(){grab();var mm=W;mm.slots.forEach(function(x){if(window.ieR&&x.r&&x.t!=="t")ieR.add(x.r,"");if(!x.r)x.r="Player";if(x.t==="p"&&!x.h&&!x.nm)x.t="t";if(x.t==="p"&&x.h&&window.iePl)iePl.upsert(x.h,x.r,x.nm,x._ph,x._o);delete x._o;delete x._ph});
   cur[m.id]=mm;var o=all();o[m.id]=mm;var ok=ls(KS,JSON.stringify(o));W=null;paint();close();toast(ok?"Squad saved. Now press Download index.html and upload it.":"Shown for now, but this browser blocked saving.")}}
 function openSq(id,addNew){if(!cur[id])return;eid=id;W=JSON.parse(JSON.stringify(cur[id]));W.slots.forEach(function(x){x._o=x.h});if(addNew)W.slots.push({r:"Support",h:"",nm:"",ds:"",t:"p"});draw(!!addNew)}
 /* ---- role editor ---- */
