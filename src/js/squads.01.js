@@ -1,4 +1,4 @@
-var SB='https://wpcsrbkvfugoahaberci.supabase.co',KEY='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov',$=function(i){return document.getElementById(i)};
+var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',KEY='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5',$=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var ROLES=[['IGL','🧠','In-game leader. Calls drops, rotations and zone plays.'],['Rusher','⚡','Opens fights and sets the pace for the squad.'],['Sniper','🎯','Holds long angles and picks off key players.'],['Support','🛡️','Heals, throws utility and keeps the squad alive.'],['Nader','💣','Breaks enemy cover with grenades.'],['Flanker','🌀','Cuts angles from the side and punishes late rotations.'],['Substitute','🔁','Ready to step in. Trains with the main squad.']];
 function rk(r){r=String(r||'').toUpperCase();return/SUB/.test(r)?'Substitute':/IGL|CAPT|LEAD/.test(r)?'IGL':/SNIP/.test(r)?'Sniper':/NAD|GREN/.test(r)?'Nader':/FLANK/.test(r)?'Flanker':/RUSH/.test(r)?'Rusher':/SUPP|HEAL|MEDIC/.test(r)?'Support':'Player'}

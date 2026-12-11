@@ -1,4 +1,4 @@
-var SB='https://wpcsrbkvfugoahaberci.supabase.co',KEY='sb_publishable_ErzkbvB07oAlk-H7qgAlew_TyFXHvov',H={apikey:KEY,Authorization:'Bearer '+KEY},$=function(i){return document.getElementById(i)},T=[],M='all',SH={};
+var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',KEY='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5',H={apikey:KEY,Authorization:'Bearer '+KEY},$=function(i){return document.getElementById(i)},T=[],M='all',SH={};
 function e(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function md(t){return t.m==='cs'?'cs':(parseInt(t.sq,10)===1?'solo':'br')}
 function draw(){var q=$('rq').value.trim().toLowerCase(),L=T.filter(function(t){return(M==='all'||md(t)===M)&&(!q||(t.n+' '+(t.w||'')+' '+(t.lb||[]).map(function(r){return r.team}).join(' ')).toLowerCase().indexOf(q)>-1)});

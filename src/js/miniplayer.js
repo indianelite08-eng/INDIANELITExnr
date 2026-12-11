@@ -1,5 +1,4 @@
-/* Indian Elite v92 - LastWave island player (public pages; the full player stays at /player.html).
-   v92: type a song or artist name and it plays straight from YouTube (search runs through /api/yt-search); pasting a link still works.
+/* Indian Elite v91 - LastWave island player (public pages; the full player stays at /player.html).
    The island lives in the shared centred group (#ie-isl) under the header, on PC and phone. No floating buttons: compact island -> peek -> expanded card -> full now-playing sheet. Plays YouTube / YouTube Music links through the
    official YouTube embed (nothing is downloaded or re-hosted). Queue, position and settings are remembered on this device.
    Owner: put your own songs in DEFAULT_IDS below (11-character YouTube video IDs), or visitors add links themselves.
@@ -17,11 +16,10 @@
   if (d.getElementById("lwp") || /(^|\/)(admin|control-room|player)(\.html)?$/.test(location.pathname)) return; // not on the Control Room, not on the Elite Player page itself
 
   /* ---------- state (saved) ---------- */
-  var S = { seen: [], q: [], i: 0, pos: 0, play: false, sh: false, rp: 1, v: 80, ui: "mini", rs: [] };
+  var S = { seen: [], q: [], i: 0, pos: 0, play: false, sh: false, rp: 1, v: 80, ui: "mini" };
   try { var raw = JSON.parse(localStorage.getItem(K) || "null"); if (raw && typeof raw === "object") for (var k in S) if (k in raw) S[k] = raw[k]; } catch (e) {}
   if (!Array.isArray(S.q)) S.q = [];
   if (!Array.isArray(S.seen)) S.seen = [];
-  S.rs = Array.isArray(S.rs) ? S.rs.filter(function (x) { return typeof x === "string" && x.length > 1; }).map(function (x) { return x.slice(0, 100); }).slice(0, 8) : [];
   S.q = S.q.filter(function (t) { return t && /^[\w-]{11}$/.test(t.id); }).slice(0, 300);
   if (!S.q.length && DEFAULT_IDS.length) S.q = DEFAULT_IDS.map(function (id) { return { id: id, t: "", a: "" }; });
   if (S.i >= S.q.length || S.i < 0) S.i = 0;
@@ -47,7 +45,6 @@
     shuf: '<path d="M16 3h5v5m0-5-6.5 6.5M3 5l16 16m2-5v5h-5M4 20l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     rep: '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     vol: '<path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-    find: '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     note: '<path d="M9 17.5V6.2l10-2v11.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="17.6" r="2.7"/><circle cx="16.8" cy="15.6" r="2.7"/>',
     down: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     x: '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
@@ -76,7 +73,7 @@
       '<div class="lwp-bg" aria-hidden="true"></div>' +
       '<div class="lwp-top"><span class="lwp-grab" aria-hidden="true"></span><strong>Now playing</strong><button type="button" class="lwp-b lwp-th" aria-label="Change colour theme">' + svg("pal") + '</button><button type="button" class="lwp-b lwp-min" aria-label="Minimise player">' + svg("down") + '</button></div>' +
       '<div class="lwp-scroll">' +
-        '<div class="lwp-vid"><div id="lwp-yt"></div><div class="lwp-empty"><p>Search a song or artist below and it plays right here.</p></div></div>' +
+        '<div class="lwp-vid"><div id="lwp-yt"></div><div class="lwp-empty"><p>Paste a YouTube or YouTube Music link below to start.</p></div></div>' +
         '<div class="lwp-meta"><h3 class="lwp-title">Nothing playing</h3><p class="lwp-art"></p></div>' +
         '<div class="lwp-seek ies-p"><canvas class="lwp-sw" aria-hidden="true"></canvas><input class="lwp-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek"><div class="lwp-tm"><span class="lwp-cur">0:00</span><span class="lwp-dur">0:00</span></div></div>' +
         '<div class="lwp-ctl">' +
@@ -87,10 +84,8 @@
           '<button type="button" class="lwp-b lwp-rp" aria-label="Repeat: all" data-m="1">' + svg("rep") + '<em></em></button>' +
         '</div>' +
         '<label class="lwp-volw">' + svg("vol") + '<input class="lwp-vol" type="range" min="0" max="100" step="1" aria-label="Volume"></label>' +
-        '<form class="lwp-add" role="search" autocomplete="off"><input type="search" enterkeyhint="search" class="lwp-in" placeholder="Search any song or artist" aria-label="Search for a song" maxlength="100"><button type="submit" class="lwp-addb" aria-label="Search and play">' + svg("find") + '<span>Play</span></button></form>' +
-        '<div class="lwp-chips" aria-label="Suggestions"></div>' +
+        '<form class="lwp-add" autocomplete="off"><input type="text" inputmode="url" class="lwp-in" placeholder="Paste a YouTube / YT Music link or playlist" aria-label="Add a YouTube link"><button type="submit" class="lwp-addb" aria-label="Add to queue">' + svg("add") + '<span>Add</span></button></form>' +
         '<p class="lwp-st" role="status" aria-live="polite"></p>' +
-        '<ol class="lwp-sr" aria-label="Search results" hidden></ol>' +
         '<div class="lwp-qh"><strong>Queue</strong><span class="lwp-qn"></span><button type="button" class="lwp-clr">Clear</button></div>' +
         '<ol class="lwp-q"></ol>' +
       '</div>' +
@@ -153,10 +148,6 @@
     var c = e && e.data;
     if (importing) { importing = null; say("That playlist is private or can't be embedded."); restoreAfterImport(); return; }
     var t = S.q[S.i];
-    if (t && Array.isArray(t.alt) && t.alt.length) { // a song found by search: this upload can't be embedded, try the next match
-      var n = t.alt.shift();
-      if (n && /^[\w-]{11}$/.test(n.id)) { t.id = n.id; t.t = String(n.t || "").slice(0, 120); t.a = String(n.a || "").slice(0, 80); say("That version can't play here. Trying another one…"); cueIndex(S.i, 0, true); return; }
-    }
     say((t && t.t ? "“" + t.t + "”" : "This track") + (c === 100 ? " was removed." : " can't be played here.") + " Skipping.");
     errRun++;
     if (errRun < S.q.length && S.q.length > 1) { setTimeout(function () { advance(true); }, 700); }
@@ -276,70 +267,6 @@
     paint(); save();
   }
 
-/* ---------- search: type a name, get songs, tap (or press Enter) to play ---------- */
-  var DEFAULT_CHIPS = ["Bollywood hits", "Punjabi hits", "Arijit Singh", "Free Fire BGM", "Lofi beats", "Gaming music"];
-  var srT = 0, srCtl = null, srQ = "", srRes = [];
-  function cleanQ(v) { return String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 100); }
-  function remember(q) {
-    S.rs = [q].concat(S.rs.filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 8); save(); paintChips();
-  }
-  function paintChips() {
-    var box = $(".lwp-chips"), list = (S.rs.length ? S.rs : DEFAULT_CHIPS).slice(0, 6);
-    box.innerHTML = list.map(function (c) { return '<button type="button" class="lwp-chip" data-q="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
-    box.hidden = !!srRes.length;
-  }
-  function paintResults() {
-    var ol = $(".lwp-sr"), cur_ = S.q[S.i] && S.q[S.i].id;
-    ol.hidden = !srRes.length; $(".lwp-chips").hidden = !!srRes.length;
-    ol.innerHTML = srRes.map(function (r, i) {
-      return '<li class="' + (r.id === cur_ ? "on" : "") + '"><button type="button" class="lwp-sri" data-i="' + i + '" aria-label="Play ' + esc(r.t) + '"><img alt="" loading="lazy" decoding="async" width="48" height="36" src="' + thumb(r.id) + '"><span><b>' + esc(r.t) + "</b><small>" + esc(r.a) + (r.d ? " · " + fmt(r.d) : "") + '</small></span></button><button type="button" class="lwp-sra" data-i="' + i + '" aria-label="Add ' + esc(r.t) + ' to queue">' + svg("add") + "</button></li>";
-    }).join("");
-  }
-  function clearResults() { srRes = []; srQ = ""; try { srCtl && srCtl.abort(); } catch (e) {} root.classList.remove("is-busy"); paintResults(); }
-  function search(q, autoplay) {
-    q = cleanQ(q);
-    if (q.length < 2) { clearResults(); return; }
-    try { srCtl && srCtl.abort(); } catch (e) {}
-    var ctl = window.AbortController ? new AbortController() : null; srCtl = ctl; srQ = q;
-    root.classList.add("is-busy");
-    fetch("/api/yt-search?q=" + encodeURIComponent(q), { credentials: "same-origin", signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.error) || "search failed"); return j; }); })
-      .then(function (j) {
-        if (srQ !== q) return;
-        root.classList.remove("is-busy");
-        srRes = ((j && j.results) || []).filter(function (r) { return r && /^[\w-]{11}$/.test(r.id) && r.t; }).slice(0, 12);
-        paintResults();
-        if (!srRes.length) { say("No songs found for “" + q + "”. Try the artist name too."); return; }
-        remember(q);
-        if (autoplay) playResult(0);
-      })
-      .catch(function (e) {
-        if (e && e.name === "AbortError") return;
-        if (srQ !== q) return;
-        root.classList.remove("is-busy");
-        say("Search isn't available right now. You can still paste a YouTube link.");
-      });
-  }
-  function playResult(i) {
-    var r = srRes[i]; if (!r) return;
-    resume = false;
-    var ix = S.q.findIndex(function (t) { return t.id === r.id; });
-    if (ix < 0) {
-      if (S.q.length >= 300) { say("Your queue is full (300 tracks). Clear some first."); return; }
-      var alt = srRes.slice(i + 1, i + 4).map(function (x) { return { id: x.id, t: x.t, a: x.a }; });
-      ix = S.q.length ? S.i + 1 : 0;
-      S.q.splice(ix, 0, { id: r.id, t: r.t, a: r.a, alt: alt });
-    }
-    cueIndex(ix, 0, true); paintResults(); paintQueue(); save();
-  }
-  function addResult(i) {
-    var r = srRes[i]; if (!r) return;
-    if (!S.q.length) { playResult(i); return; }
-    if (S.q.some(function (t) { return t.id === r.id; })) { say("Already in your queue."); return; }
-    if (S.q.length >= 300) { say("Your queue is full (300 tracks). Clear some first."); return; }
-    S.q.push({ id: r.id, t: r.t, a: r.a }); paintQueue(); save(); say("Added to queue.");
-  }
-
   /* ---------- painting ---------- */
   var st = $(".lwp-st"), stT = 0;
   function say(t) { st.textContent = t; clearTimeout(stT); stT = setTimeout(function () { st.textContent = ""; }, 5000); }
@@ -373,7 +300,7 @@
     rp.setAttribute("aria-label", "Repeat: " + ["off", "all", "one track"][S.rp]);
     $(".lwp-clr").hidden = !S.q.length;
     volIn.value = S.v;
-    paintQueue(); paintResults(); paintChips();
+    paintQueue();
     drawAll();
   }
   function paintQueue() {
@@ -482,22 +409,11 @@
     if (b.classList.contains("lwp-clr")) { S.q = []; S.i = 0; S.play = false; S.pos = 0; try { yt && yt.stopVideo(); } catch (er) {} lastState = -1; dur = cur = 0; paint(); save(); return; }
     if (b.classList.contains("lwp-qx")) { removeAt(+b.dataset.i); return; }
     if (b.classList.contains("lwp-qi")) { resume = false; cueIndex(+b.dataset.i, 0, true); return; }
-    if (b.classList.contains("lwp-sri")) { playResult(+b.dataset.i); return; }
-    if (b.classList.contains("lwp-sra")) { addResult(+b.dataset.i); return; }
-    if (b.classList.contains("lwp-chip")) { var q0 = b.dataset.q || ""; $(".lwp-in").value = q0; search(q0, false); return; }
   });
   $(".lwp-add").addEventListener("submit", function (e) {
     e.preventDefault();
-    var inp = $(".lwp-in"), v = cleanQ(inp.value); if (!v) return;
-    clearTimeout(srT); resume = false;
-    if (parse(v)) { inp.value = ""; clearResults(); addLink(v); return; } // a pasted YouTube link still works
-    if (srRes.length && srQ.toLowerCase() === v.toLowerCase()) { playResult(0); return; } // results already on screen: play the top match
-    search(v, true);
-  });
-  $(".lwp-in").addEventListener("input", function () {
-    var v = cleanQ(this.value); clearTimeout(srT);
-    if (v.length < 2 || /^(https?:\/\/|www\.|youtu|music\.youtube)/i.test(v)) { if (!v) clearResults(); return; }
-    srT = setTimeout(function () { search(v, false); }, 380);
+    var inp = $(".lwp-in"), v = inp.value; if (!v.trim()) return;
+    inp.value = ""; resume = false; addLink(v);
   });
   $(".lwp-in").addEventListener("paste", function () { var inp = this; setTimeout(function () { var f = $(".lwp-add"); if (parse(inp.value) && f.requestSubmit) f.requestSubmit(); }, 0); });
   volIn.addEventListener("input", function () { S.v = +volIn.value; try { yt && yt.setVolume(S.v); yt && S.v > 0 && yt.unMute(); } catch (e) {} save(); });

@@ -1,19 +1,13 @@
 # Indian Elite — Free Fire tournament site
 
-Static multi-page site (built from `src/` into `site/`) + Supabase (database, auth, storage) + one small deploy API. Hosted on Vercel (or Netlify). Owner / admin email: **babitabansal386@gmail.com**.
+Static multi-page site (built from `src/` into `site/`) + Supabase (database, auth, storage) + one small deploy API. Hosted on Vercel (or Netlify). Owner / admin email: **indianelite08@gmail.com**.
 
-## 1. Set up — which SQL to run
-Supabase → SQL Editor. Every file is safe to re-run.
+## 1. Set up
+Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-run). It is the only SQL file you need.
 
-| Your situation | Run |
-|---|---|
-| **Already live (v86 or older)** | `supabase/02-v87-update.sql`, then `supabase/03-v88-update.sql` |
-| **Brand-new Supabase project** | `01-base.sql`, then `02-v87-update.sql`, then `03-v88-update.sql` |
-
-- The owner email is already set to babitabansal386@gmail.com inside both files. Sign up / sign in with that email (keep "Confirm email" ON in Authentication → Email).
-- **Nightly backup:** Supabase → Database → Extensions → enable **pg_cron**, then re-run `02-v87-update.sql`. It schedules a backup at 03:00 IST (21:30 UTC) and keeps the newest 30. Without pg_cron everything else works; use "Back up now" in Control Room → Backups.
-- Elite Pass and Elite AI were removed from the site. Their old tables (if you had them) are left untouched in your database; nothing needs deleting.
-- Vercel env vars (all optional now): `BUILD_HOOK_URL`, `NETLIFY_TOKEN`, `NETLIFY_SITE_ID` (deploy button), `SUPABASE_URL`, `SUPABASE_KEY`, `YOUTUBE_API_KEY` (song search, see v92). `SUPABASE_SERVICE_KEY` and `ANTHROPIC_API_KEY` are no longer used.
+- Owner email is set to indianelite08@gmail.com inside the file. Create that user in Supabase -> Authentication -> Users -> Add user (tick Auto Confirm), then sign in at `/control-room`.
+- **Nightly backup:** Supabase -> Database -> Extensions -> enable **pg_cron**, then re-run `00-ALL-IN-ONE.sql`. Without pg_cron use "Back up now" in Control Room -> Backups.
+- Vercel env vars (all optional now): `BUILD_HOOK_URL`, `NETLIFY_TOKEN`, `NETLIFY_SITE_ID` (deploy button), `SUPABASE_URL`, `SUPABASE_KEY`. `SUPABASE_SERVICE_KEY` and `ANTHROPIC_API_KEY` are no longer used.
 - Open `/control-room`, sign in, check **Health & security**.
 
 ## 2. Build and test
@@ -23,15 +17,6 @@ Supabase → SQL Editor. Every file is safe to re-run.
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
-### v92 - search any song by name, plays straight from YouTube (on top of v91)
-No SQL changes. Run `npm run build` after editing `src/`. New files: `api/yt-search.js`, `api/_lib/ytsearch.js`, `tests/ytsearch.test.mjs`.
-- **No link needed.** In the island's full player (and on `/player.html`) type a song or artist name. Results (thumbnail, title, channel, length) appear as you type; tap one to play, tap **+** to add it to the queue, or press **Enter / Play** to play the top match straight away. Pasting a YouTube link or playlist still works.
-- **Suggestions:** tappable chips (your last searches, or Bollywood hits / Punjabi hits / Arijit Singh / Free Fire BGM / Lofi beats / Gaming music before you have any). Recent searches are remembered on the device.
-- **Smart fallback:** a search result plays with the next 3 matches kept in reserve; if a video's owner blocks embedding, the player quietly tries the next match instead of skipping the song.
-- **How search works:** `/api/yt-search?q=...` is a small Vercel function (same origin, so the strict CSP is unchanged). Playback still uses the official YouTube embed; nothing is downloaded. Results are cached for an hour at the edge, hour-long mixes are ranked below normal songs, and it is rate limited per visitor.
-- **Optional but recommended: `YOUTUBE_API_KEY`** (Vercel env var, free from Google Cloud -> YouTube Data API v3). With it, search uses the official API (about 100 uncached searches a day on the free quota, repeated searches are cached). Without it, the function uses YouTube's public web search, which needs no key but can occasionally be blocked from a server; if search is ever unavailable the player says so and link pasting keeps working.
-- Service worker cache label is now `ie-v92`.
-
 ### v91 - one centred island, no floating buttons (on top of v90)
 No SQL changes. Run `npm run build` after editing `src/`. New file: `src/css/nofloat.css` (loaded last on every public page).
 - **No floating buttons.** Hidden on every public page: WhatsApp / tech-support bubbles, round colour button, motion bolt, back-to-top, Quick find, Share button, and the old bottom-corner pills. They are hidden, not deleted, so code that clicks them (Share from the menu, Quick find) still works. Kept on purpose: the phone bottom tab bar and the shop cart button (it only appears when a sale item is in the cart). The Control Room is untouched.
