@@ -889,7 +889,7 @@ function draw(focusLast){var m=W,keep=X.scrollTop,h='<h3>Edit Squad '+esc(m.n)+'
  [].forEach.call(X.querySelectorAll("[data-px]"),function(b){b.onclick=function(){grab();W.slots[+b.dataset.px]._ph="";draw()}});
  $("eq_a").onclick=function(){grab();W.slots.push({r:"Support",h:"",nm:"",ds:"",t:"p"});draw(true)};
  $("eq_c").onclick=close;$("eq_r").onclick=function(){if(!confirm("Reset this squad to the original?"))return;var o=all();delete o[m.id];ls(KS,JSON.stringify(o));load();paint();close();toast("Squad reset.")};
- $("eq_s").onclick=function(){grab();var mm=W;mm.slots.forEach(function(x){if(window.ieR&&x.r&&x.t!=="t")ieR.add(x.r,"");if(!x.r)x.r="Player";if(x.t==="p"&&!x.h&&!x.nm)x.t="t";if(x.t==="p"&&x.h&&window.iePl)iePl.upsert(x.h,x.r,x.nm,x._ph,x._o);delete x._o;delete x._ph});
+ $("eq_s").onclick=function(){grab();var mm=W;mm.slots.forEach(function(x){if(window.ieR&&x.r&&x.t!=="t")ieR.add(x.r,"");if(!x.r)x.r="Player";if(x.t==="o"&&x.h)x.t="p";if(x.t==="p"&&!x.h&&!x.nm)x.t="t";if(x.t==="p"&&x.h&&window.iePl)iePl.upsert(x.h,x.r,x.nm,x._ph,x._o);delete x._o;delete x._ph});
   cur[m.id]=mm;var o=all();o[m.id]=mm;var ok=ls(KS,JSON.stringify(o));W=null;paint();close();toast(ok?"Squad saved. Now press Download index.html and upload it.":"Shown for now, but this browser blocked saving.")}}
 function openSq(id,addNew){if(!cur[id])return;eid=id;W=JSON.parse(JSON.stringify(cur[id]));W.slots.forEach(function(x){x._o=x.h});if(addNew)W.slots.push({r:"Support",h:"",nm:"",ds:"",t:"p"});draw(!!addNew)}
 /* ---- role editor ---- */

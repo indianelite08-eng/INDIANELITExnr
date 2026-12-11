@@ -877,7 +877,7 @@ function sqCollect(){var o=sqObj();qa$("[data-sqid]",$("p-sqd")).forEach(functio
   var g=function(f){var n=q$('[data-sf="'+f+'"]',card);return n?n.value.trim():""};
   S.n=g("n")||S.n;S.pill=g("pill");S.live=!!q$('[data-sf="live"]',card).checked;
   S.slots=qa$("[data-slot]",card).map(function(r){var old=(S.slots||[])[+r.dataset.slot]||{};var v=function(f){return q$('[data-f="'+f+'"]',r).value.trim()};
-   return Object.assign({},old,{r:v("r"),h:v("h"),nm:v("nm"),ds:v("ds"),t:q$('[data-f="t"]',r).value==="o"?"o":"p"})})})}
+   return Object.assign({},old,{r:v("r"),h:v("h"),nm:v("nm"),ds:v("ds"),t:(q$('[data-f="t"]',r).value==="o"&&!v("h"))?"o":"p"})})})}
 function pSqd(){var el=$("p-sqd"),L=sqList();
  el.innerHTML='<div class="card hero"><h3>Squads &amp; players</h3><p class="muted" style="margin:6px 0 12px">Add as many squads as you want, add or remove players, mark open slots for tryouts. Everything shows on the Squads page after you press <b>Save all squads</b>.</p><div class="row"><button class="btn" type="button" data-sq="addsq">＋ Add squad</button><button class="btn" type="button" data-sq="saveall">Save all squads</button></div></div>'+
  '<datalist id="sq-pills"><option value="Roster announced"><option value="Tryouts open"><option value="Coming soon"></datalist>'+
@@ -888,7 +888,7 @@ function pSqd(){var el=$("p-sqd"),L=sqList();
 function sqClick(ev){var b=ev.target.closest("[data-sq]");if(!b)return;var a=b.dataset.sq,id=b.dataset.id,o=sqObj();
  if(a!=="saveall"&&a!=="addsq")sqCollect();else sqCollect();
  var S=o[id];
- if(a==="addsq"){var n=0;Object.keys(o).forEach(function(k){var m=/^lu(\d+)$/.exec(k);if(m)n=Math.max(n,+m[1]);var v=parseInt(o[k].n,10);if(v>n)n=Math.max(n,v)});n++;var nid="lu"+n;while(o[nid])nid="lu"+(++n);o[nid]={id:nid,n:("0"+n).slice(-2),pill:"Tryouts open",live:true,slots:[{r:"IGL",h:"",nm:"",ds:"",t:"o"},{r:"Rusher",h:"",nm:"",ds:"",t:"o"},{r:"Sniper",h:"",nm:"",ds:"",t:"o"},{r:"Support",h:"",nm:"",ds:"",t:"o"}]};pSqd();toast("Squad added below. Fill it in and press Save all squads.")}
+ if(a==="addsq"){var n=0;Object.keys(o).forEach(function(k){var m=/^lu(\d+)$/.exec(k);if(m)n=Math.max(n,+m[1]);var v=parseInt(o[k].n,10);if(v>n)n=Math.max(n,v)});n++;var nid="lu"+n;while(o[nid])nid="lu"+(++n);o[nid]={id:nid,n:("0"+n).slice(-2),pill:"Tryouts open",live:true,slots:[{r:"IGL",h:"",nm:"",ds:"",t:"p"},{r:"Rusher",h:"",nm:"",ds:"",t:"p"},{r:"Sniper",h:"",nm:"",ds:"",t:"p"},{r:"Support",h:"",nm:"",ds:"",t:"p"}]};pSqd();toast("Squad added below. Fill it in and press Save all squads.")}
  else if(a==="addrow"&&S){S.slots=(S.slots||[]).concat([{r:"Rusher",h:"",nm:"",ds:"",t:"p"}]);pSqd()}
  else if(a==="addopen"&&S){S.slots=(S.slots||[]).concat([{r:"Support",h:"",nm:"",ds:"",t:"o"}]);pSqd()}
  else if(a==="delrow"&&S){S.slots.splice(+b.dataset.i,1);pSqd()}
