@@ -38,3 +38,38 @@
   setInterval(check, 300000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 })();
+
+/* Live content sync: anything saved in the Control Room (site_data) reaches open pages within ~20 s without a deploy.
+   If the visitor is idle the page refreshes itself; if they are typing, in a form, or have a sheet open, a Refresh bar is shown instead. */
+(function () {
+  "use strict";
+  if (/(^|\/)(admin|control-room)(\.html)?$/.test(location.pathname)) return;
+  var SB = "https://zmtpzdnwzqoswwvgbdbu.supabase.co", KEY = "sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5", base = null, busy = false, bar = null;
+  function latest() {
+    return fetch(SB + "/rest/v1/site_data?select=updated_at&key=neq.ie_ping&order=updated_at.desc&limit=1", { cache: "no-store", headers: { apikey: KEY, Authorization: "Bearer " + KEY } })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { return a && a[0] ? a[0].updated_at : null; }).catch(function () { return null; });
+  }
+  function typing() {
+    var a = document.activeElement, t = a && a.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return true;
+    var ov = document.getElementById("ov"); if (ov && !ov.hidden) return true;
+    return !!document.querySelector("dialog[open], .lwp-full.on, #md.on");
+  }
+  function show() {
+    if (bar) return; bar = document.createElement("div"); bar.id = "ie-upd"; bar.setAttribute("role", "status");
+    var t = document.createElement("span"); t.textContent = "The site was just updated.";
+    var go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = "Refresh"; go.onclick = function () { location.reload(); };
+    bar.appendChild(t); bar.appendChild(go); document.body.appendChild(bar);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("on"); }); });
+  }
+  function tick() {
+    if (document.hidden || busy) return; busy = true;
+    latest().then(function (v) {
+      busy = false; if (!v) return;
+      if (base === null) { base = v; return; }
+      if (v > base) { if (typing() || /(^|\/)(register|shop)(\.html)?$/.test(location.pathname)) show(); else location.reload(); }
+    });
+  }
+  setTimeout(tick, 2500); setInterval(tick, 20000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+})();

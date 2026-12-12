@@ -6,7 +6,7 @@
 (function () {
   var Q = window.__hq; if (!Q) return;
   var $ = Q.$, esc = Q.esc, jf = Q.jf, toast = Q.toast, D = Q.D;
-  var SQLMSG = 'Run supabase/02-v87-update.sql in the Supabase SQL editor first.';
+  var SQLMSG = 'Run supabase/00-ALL-IN-ONE.sql in the Supabase SQL editor first.';
   function rpc(name, body) {
     return Q.api('rpc/' + name, { method: 'POST', body: JSON.stringify(body || {}) }).then(function (r) {
       if (r.ok) return r.json();

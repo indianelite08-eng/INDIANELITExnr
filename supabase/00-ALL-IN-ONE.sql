@@ -959,10 +959,11 @@ grant execute on function public.shop_cancel(text, text)           to anon, auth
 
 
 
--- v93: jersey delivery free, price Rs 600, owner UPI ID (safe to re-run)
+-- v93: jersey delivery free, price Rs 600, owner UPI ID. Runs ONCE (marker row ie_mig_v93), so re-running this file never resets prices you changed later.
 do $$
 declare v text; j jsonb;
 begin
+  if exists (select 1 from public.site_data where key = 'ie_mig_v93') then return; end if;
   select value into v from public.site_data where key = 'ie_shop';
   begin j := v::jsonb; exception when others then j := null; end;
   if j is not null and jsonb_typeof(j) = 'object' then
@@ -973,4 +974,5 @@ begin
     end if;
     update public.site_data set value = j::text where key = 'ie_shop';
   end if;
+  insert into public.site_data (key, value) values ('ie_mig_v93', 'done') on conflict (key) do nothing;
 end $$;

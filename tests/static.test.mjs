@@ -120,3 +120,20 @@ test('secrets: no service key or private token shipped in the static site', () =
     assert.doesNotMatch(t, /sb_secret_[A-Za-z0-9_-]{16,}|sk-ant-[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/, `${path.basename(f)} may contain a secret`);
   }
 });
+
+test('sitemap has no placeholder and no page has a duplicate offline banner source', () => {
+  const xml = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+  assert.doesNotMatch(xml, /__SITE_URL__/, 'sitemap still has the __SITE_URL__ placeholder');
+  const core = fs.readFileSync(path.join(ROOT, 'src', 'js', 'core.js'), 'utf8');
+  assert.equal((core.match(/['"]ie-off['"]/g) || []).length, 1, 'ie-off banner created more than once');
+});
+
+test('SQL migrations that touch owner-edited shop data run once, and admin help never names a missing SQL file', () => {
+  const sql = fs.readFileSync(path.join(ROOT, 'supabase', '00-ALL-IN-ONE.sql'), 'utf8');
+  assert.match(sql, /ie_mig_v93/, 'v93 shop migration must be guarded by a marker row');
+  const have = new Set(fs.readdirSync(path.join(ROOT, 'supabase')));
+  for (const f of ['admin.01.js', 'admin.desk.js', 'admin.jersey.js', 'shop.js']) {
+    const js = fs.readFileSync(path.join(ROOT, 'src', 'js', f), 'utf8');
+    for (const m of js.matchAll(/supabase\/([A-Za-z0-9._-]+\.sql)/g)) assert.ok(have.has(m[1]), `${f} mentions missing supabase/${m[1]}`);
+  }
+});

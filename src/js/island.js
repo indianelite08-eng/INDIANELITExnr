@@ -55,7 +55,7 @@
   /* ---------- drawing ---------- */
   function build() {
     root = d.createElement('div'); root.id = 'ie-island'; root.className = 'oi'; root.hidden = true;
-    root.innerHTML = '<button type="button" class="oi-pill" aria-expanded="false" aria-controls="oi-panel"><i class="oi-dot" aria-hidden="true"></i><span class="oi-txt" aria-live="polite"></span></button>' +
+    root.innerHTML = '<button type="button" class="oi-pill" aria-label="Site status" aria-expanded="false" aria-controls="oi-panel"><i class="oi-dot" aria-hidden="true"></i><span class="oi-txt" aria-live="polite"></span></button>' +
       '<div class="oi-panel" id="oi-panel" role="dialog" aria-label="Live status" hidden></div>';
     var h = d.getElementById('ie-isl'); if (!h) { h = d.createElement('div'); h.id = 'ie-isl'; h.className = 'ie-isl'; d.body.appendChild(h) } // shared centred group with the music island
     h.appendChild(root);

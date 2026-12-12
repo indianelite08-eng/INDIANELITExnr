@@ -1,0 +1,239 @@
+/* v96 - "Elite Edge": aggressive esports shapes + clean premium finish.
+   Pure override layer, loaded last. Delete this file's line in manifest.json to undo. */
+:root{--ee-hf:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--ee-bf:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ee-cut:14px;--ee-ac:var(--ac,#ff6a00);--ee-acr:var(--acr,255,106,0)}
+
+/* ---------- Hero: bigger, sharper headline ---------- */
+#a h1{font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;font-style:italic;transform:skewX(-6deg);transform-origin:left bottom;margin:18px 0 22px}
+#a h1 .ot{background:linear-gradient(100deg,#ffb347 0%,var(--ee-ac) 45%,#ff3d00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 6px 28px rgba(var(--ee-acr),.35))}
+#a .lead{max-width:34em;font-size:clamp(16px,1.5vw,19px);line-height:1.6;opacity:.82}
+
+/* diagonal scan lines + bottom slash for depth */
+#a{position:relative;isolation:isolate}
+#a::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 1px,transparent 1px 7px);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 95%);mask-image:linear-gradient(to bottom,#000 30%,transparent 95%)}
+#a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(28px,5vw,64px);z-index:1;pointer-events:none;background:linear-gradient(var(--ee-ac),var(--ee-ac)) 0 100%/100% 3px no-repeat;clip-path:polygon(0 100%,100% 0,100% 100%)}
+#a .w{position:relative;z-index:2}
+
+/* eyebrow tag */
+#a .eb{font-weight:800;letter-spacing:.24em;text-transform:uppercase;padding:7px 16px 7px 12px;background:rgba(var(--ee-acr),.12);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+/* ---------- Buttons: angled, one loud + rest quiet ---------- */
+html:not(.no-glass) body .btn{font-family:var(--ee-hf);font-weight:800;text-transform:uppercase;letter-spacing:.09em;border-radius:0!important;clip-path:polygon(var(--ee-cut) 0,100% 0,calc(100% - var(--ee-cut)) 100%,0 100%)!important;padding-inline:1.7em;transition:background-color .15s,filter .15s,translate .15s}
+html:not(.no-glass) body .btn:not(.o){background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a)!important;color:#120a04;box-shadow:none!important}
+.btn:not(.o):hover{filter:brightness(1.08) saturate(1.1)}
+html:not(.no-glass) body .btn.o{clip-path:polygon(var(--ee-cut) 0,100% 0,calc(100% - var(--ee-cut)) 100%,0 100%)!important;border:0!important;background:rgba(255,255,255,.06)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:.88}
+html:not(.no-glass) body .btn.o:hover{background:rgba(255,255,255,.13)!important;opacity:1}
+#a #inst{display:none} /* install stays in the menu; keeps hero to 1 loud + 2 quiet buttons */
+
+/* ---------- Stats strip: premium, spaced ---------- */
+html body #a .hm{gap:0;margin-top:44px;padding:0;border:0!important;max-width:760px;text-align:left!important;justify-content:flex-start!important}
+html body #a .hm>div{text-align:left;flex:1 1 120px;padding:6px 22px 6px 0;margin-right:22px;position:relative}
+#a .hm>div:not(:last-child)::after{content:"";position:absolute;right:0;top:12%;height:76%;width:2px;background:linear-gradient(transparent,rgba(var(--ee-acr),.7),transparent);transform:skewX(-18deg)}
+#a .hm b{font:900 clamp(34px,4.4vw,56px)/1 var(--ee-hf);color:#fff;letter-spacing:.01em}
+#a .hm span{display:block;margin-top:6px;font:700 11px var(--ee-bf);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+
+/* floating tags on hero art */
+.tag{font-family:var(--ee-hf);font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+
+/* ---------- Section headings: slash accent ---------- */
+h2{font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:.005em}
+.kk{font-family:var(--ee-hf);font-weight:800;font-size:14px;letter-spacing:.3em}
+.kk::before{content:"";width:26px;height:10px;background:var(--ee-ac);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+/* hairline glow between sections */
+main>section+section::before,#tr::before{content:"";display:block;height:1px;max-width:1100px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(var(--ee-acr),.55),transparent);opacity:.7}
+
+/* ---------- Polish ---------- */
+::selection{background:var(--ee-ac);color:#120a04}
+html{scrollbar-color:var(--ee-ac) #0b0b0b;scrollbar-width:thin}
+
+/* phones: keep angles smaller, keep it fast */
+@media(max-width:700px){
+  :root{--ee-cut:10px}
+  #a h1{transform:skewX(-4deg)}
+  #a .hm>div{flex:1 1 40%;margin-right:0;padding-bottom:14px}
+  #a .hm>div::after{display:none}
+  #a::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* stats row: left-aligned, no old rule above it */
+html body #a .hm>div{display:flex;flex-direction:column;align-items:flex-start!important;text-align:left!important}
+html body #a .hm::before,html body #a .hm::after{display:none!important}
+html body #a .hm>div span{text-align:left!important}
+
+/* =====================================================
+   Squads: game-style player cards
+   ===================================================== */
+html body .pc{--cc:14px;padding:0;border:0;border-radius:0;overflow:hidden;
+  background:linear-gradient(180deg,#15110d 0%,#0b0a09 100%);
+  clip-path:polygon(0 0,calc(100% - var(--cc)) 0,100% var(--cc),100% 100%,var(--cc) 100%,0 calc(100% - var(--cc)));
+  transition:translate .18s,filter .18s}
+html body .pc::before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px;background:linear-gradient(90deg,var(--rc),transparent 85%)}
+html body .pc:hover{transform:none;translate:0 -4px;filter:brightness(1.08)}
+/* role tag: slanted chip, top-left */
+html body .pc .rb{top:12px;left:0;right:auto;z-index:3;padding:5px 14px 5px 10px;border:0;border-radius:0;background:var(--rc);color:#120a04;
+  font:800 12px var(--ee-hf);letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+/* photo area */
+html body .pc .av{width:100%;height:auto;aspect-ratio:4/5;border-radius:0;margin:0;border:0;display:grid;place-items:center;
+  font:900 clamp(72px,9vw,120px)/1 var(--ee-hf);color:rgba(var(--ee-acr),.22);
+  background:radial-gradient(90% 70% at 50% 25%,rgba(var(--ee-acr),.22),transparent 70%),#100d0a}
+html body .pc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+html body .pc .av::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,#0b0a09 8%,transparent);pointer-events:none}
+html body .pc .cap{right:12px;top:10px;font-size:20px;z-index:3;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+/* name block overlaps the photo bottom */
+html body .pc h3{position:relative;z-index:2;margin:-34px 14px 0;font:900 clamp(24px,2.6vw,32px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+html body .pc .nm{position:relative;z-index:2;margin:8px 14px 0;font:700 12px var(--ee-bf);letter-spacing:.18em;text-transform:uppercase;color:var(--rc)}
+html body .pc .ds{margin:10px 14px 16px;font-size:13px;line-height:1.5;color:#b9b2a8}
+html body .pc:not(.op) .ds:empty,html body .pc .ds:empty{display:none}
+html body .pc:not(:has(.ds)){padding-bottom:16px}
+/* open slot: dashed, simpler, invites a click */
+html body .pc.op{clip-path:none;border:2px dashed rgba(var(--ee-acr),.45);background:rgba(var(--ee-acr),.04);padding-bottom:16px}
+html body .pc.op::before{display:none}
+html body .pc.op .av{border:0!important;aspect-ratio:4/3;background:transparent;color:rgba(var(--ee-acr),.55);font-size:84px}
+html body .pc.op .av::after{display:none}
+html body .pc.op .rb{left:10px}
+html body .pc.op h3{margin:6px 14px 0;font-size:24px}
+html body .pc.op .b{margin:12px 14px 0;display:inline-block}
+
+/* squad header row */
+html body .sq h2{font:900 clamp(30px,4vw,44px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+html body .sq .pl{border:0;border-radius:0;background:rgba(var(--ee-acr),.16);color:#ffd59a;font:800 12px var(--ee-hf);letter-spacing:.14em;text-transform:uppercase;padding:5px 14px 5px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+html body .sq .ct{font:700 12px var(--ee-bf);letter-spacing:.16em;text-transform:uppercase;color:#8f877c}
+
+/* page hero + small buttons on inner pages */
+html body .hero{border-radius:0;border:0;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:radial-gradient(120% 140% at 100% 0,rgba(var(--ee-acr),.24),transparent 60%),#0a0908}
+html body .hero h1{font-family:var(--ee-hf);font-size:clamp(44px,7vw,80px);line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em}
+html body .kick{font-family:var(--ee-hf);font-weight:800;letter-spacing:.3em}
+html body a.b,html body button.b{font-family:var(--ee-hf);font-weight:800;text-transform:uppercase;letter-spacing:.09em;border-radius:0!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+html body a.b:not(.o){background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+@media(max-width:700px){
+  html body .pc h3{margin:-38px 12px 0;font-size:24px}
+  html body .pc .nm{margin:5px 12px 0;font-size:11px}
+  html body .pc .ds{margin:8px 12px 14px;font-size:12px}
+  html body .pc .rb{font-size:11px;padding:4px 12px 4px 8px}
+}
+
+/* hero stats + trust chips (Squads / Shop heroes) */
+html body .st b{font:900 clamp(28px,3.4vw,40px)/1 var(--ee-hf)}
+html body .st small{letter-spacing:.18em;text-transform:uppercase}
+html body .st>div{border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+html body .trust li{border:0;border-radius:0;background:rgba(var(--ee-acr),.13);color:#ffe2bd;font-family:var(--ee-hf);font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:7px 18px 7px 12px}
+
+/* =====================================================
+   Shop: jersey cards
+   ===================================================== */
+html body .jc{--cc:16px;border:0;border-radius:0;background:linear-gradient(180deg,#15110d,#0b0a09);
+  clip-path:polygon(0 0,calc(100% - var(--cc)) 0,100% var(--cc),100% 100%,var(--cc) 100%,0 calc(100% - var(--cc)));transition:translate .18s,filter .18s}
+html body .jc:hover{transform:none;translate:0 -4px;filter:brightness(1.08)}
+html body .jim{background:radial-gradient(80% 60% at 50% 35%,rgba(var(--ee-acr),.26),transparent 72%),#0f0c09}
+html body .jim .tg{left:0;top:14px;border-radius:0;padding:6px 16px 6px 12px;font:800 13px var(--ee-hf);letter-spacing:.14em;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);background:linear-gradient(100deg,#ff8f1f,var(--ee-ac))}
+html body .jb{padding:6px 20px 20px;gap:8px}
+html body .jb h3{font:900 clamp(26px,2.4vw,32px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+html body .jb p{color:#b9b2a8}
+html body .pr{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+html body .pr b{font:900 clamp(34px,3.2vw,44px)/1 var(--ee-hf);color:#fff;letter-spacing:.01em}
+html body .pr s{color:#7d766c;font-size:15px}
+html body .fd{border-radius:0;background:rgba(126,226,168,.14);color:#8cf0b8;font:800 12px var(--ee-hf);letter-spacing:.12em;text-transform:uppercase;padding:4px 12px 4px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+html body .jb .b{margin-top:10px;padding:13px 18px;font-size:17px}
+html body .jim img{box-sizing:border-box}
+html body .jim{overflow:hidden}
+
+/* =====================================================
+   Inner pages: Tournaments / Register / Results
+   ===================================================== */
+html body main>h1{font-family:var(--ee-hf);font-weight:900!important;font-style:italic;font-size:clamp(46px,9vw,92px)!important;line-height:.92!important;letter-spacing:-.005em!important;margin:.08em 0 .16em!important}
+html body .kick::before{width:26px;height:10px;background:var(--ee-ac);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+html body main>.sub{max-width:40em;font-size:clamp(15px,1.4vw,18px);line-height:1.55}
+
+/* tabs */
+html body .tabs button{font-family:var(--ee-hf);font-size:16px;font-weight:800;letter-spacing:.1em;border:0;border-radius:0;background:rgba(255,255,255,.06);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 24px;transition:background-color .15s,color .15s}
+html body .tabs button:hover{background:rgba(255,255,255,.12)}
+html body .tabs button.on{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body .tabs.sm button{font-size:14px;padding:8px 18px}
+html body .tabs{gap:2px}
+
+/* cards + buttons */
+html body .card{border:0;border-top:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));position:relative}
+html body .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ee-ac),transparent 80%)}
+html body .btn2{font-family:var(--ee-hf);font-size:17px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:0;background:rgba(255,255,255,.08);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 26px}
+html body .btn2.p{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body .sec{font-family:var(--ee-hf);font-size:17px;letter-spacing:.2em}
+
+/* pills + chips */
+html body .pill,html body .ch{border:0;border-radius:0;font-family:var(--ee-hf);font-size:13px;font-weight:800;letter-spacing:.13em;padding:4px 14px 4px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+html body .pill.mdb,html body .ch.mdb{background:rgba(255,255,255,.1);color:#e9e4dc}
+html body .ch.live{position:relative;padding-left:24px}
+html body .ch.live::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;animation:ee-ping 1.4s ease-out infinite}
+@keyframes ee-ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+
+/* tournament poster cards */
+html body .tg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+html body .gh{font:900 clamp(26px,3vw,34px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:26px 0 12px}
+html body .gh small{font:700 13px var(--ee-bf);letter-spacing:.1em;color:#8f877c;margin-left:8px}
+html body .tc{--cc:16px;border:0;background:linear-gradient(180deg,#15110d,#0b0a09);clip-path:polygon(0 0,calc(100% - var(--cc)) 0,100% var(--cc),100% 100%,var(--cc) 100%,0 calc(100% - var(--cc)));transition:translate .18s,filter .18s;position:relative}
+html body .tc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:2;background:linear-gradient(90deg,var(--ee-ac),transparent 85%)}
+html body .tc:hover{translate:0 -4px;filter:brightness(1.08);border-color:transparent}
+html body .tc .im{height:180px;position:relative}
+html body .tc .im::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(to top,#0b0a09 6%,transparent)}
+html body .tc .bd{padding:0 18px 18px;position:relative;z-index:1;margin-top:-26px}
+html body .tc h3{font:900 clamp(26px,2.4vw,32px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em;margin:10px 0 12px}
+html body .kv{gap:0;font:700 11px var(--ee-bf);letter-spacing:.16em;text-transform:uppercase;color:#8f877c}
+html body .kv>span{flex:1 1 0;padding-right:12px}
+html body .kv b{font:900 22px/1.1 var(--ee-hf);letter-spacing:.02em;color:#fff;margin-top:3px;text-transform:none}
+html body .tc .bar{height:8px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+html body .hero2{border:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+html body .stats div{border:0;background:rgba(255,255,255,.05);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+html body .stats b{font:900 26px/1.1 var(--ee-hf)}
+html body .tl li{border-left-width:4px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+
+/* register: slanted progress + focus */
+html body .stp i{font-family:var(--ee-hf);font-size:14px;font-weight:800;letter-spacing:.14em;border-top-width:4px;transform:skewX(-14deg)}
+html body .stp i.on{color:#fff}
+html body .rtp>*{border-radius:0}
+html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible{outline:2px solid var(--ee-ac);outline-offset:1px;box-shadow:0 0 0 4px rgba(var(--ee-acr),.18)}
+
+/* leaderboard / results tables */
+html body .lb th{font-family:var(--ee-hf);font-size:14px;letter-spacing:.14em;color:#8f877c;border-bottom:2px solid rgba(var(--ee-acr),.45)}
+html body .lb td{padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+html body .lb tbody tr:hover td{background:rgba(var(--ee-acr),.07)}
+html body .lb tbody tr:nth-child(-n+3) td:first-child{font:900 24px/1 var(--ee-hf);border-left:4px solid var(--ee-ac)}
+html body .lb tbody tr:nth-child(1) td:first-child{color:#ffd24a;border-left-color:#ffd24a}
+html body .lb tbody tr:nth-child(2) td:first-child{color:#d6dbe4;border-left-color:#d6dbe4}
+html body .lb tbody tr:nth-child(3) td:first-child{color:#e0965a;border-left-color:#e0965a}
+html body .card h3{font:900 clamp(24px,2.6vw,30px)/1.05 var(--ee-hf);font-style:italic;text-transform:uppercase}
+@media(max-width:700px){
+  html body .tabs button{padding:9px 16px;font-size:15px}
+  html body .tc .im{height:150px}
+}
+html body .ch.live{background:#d62c1f;color:#fff}
+html body .ch.open{background:#1f9a4a;color:#fff}
+html body .ch.full,html body .ch.closed{background:#4a4540;color:#e9e4dc}
+html body .ch.ended{background:rgba(255,255,255,.08);color:#a8a095}
+html body .tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 14px}
+html body .tabs button{width:auto;flex:none;margin:0;color:var(--tx,#fff);cursor:pointer}
+html body .tabs button.on{color:#120a04}
+html body .lb{width:100%;min-width:380px;border-collapse:collapse}
+html body .lb th,html body .lb td{text-align:center}
+html body .lb th:nth-child(2),html body .lb td:nth-child(2){text-align:left}
+/* register form buttons: Next / Submit / Check status / Back */
+html body #nx,html body #go,html body #sg,html body #bk{font-family:var(--ee-hf);font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:14px 20px}
+html body #nx,html body #go,html body #sg{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body #bk.ghost{background:rgba(255,255,255,.08);color:#fff}
+html body .tabs{gap:6px}
+html body .tabs button{padding-inline:28px}
+
+/* =====================================================
+   IE player-card look for ANY uploaded photo:
+   transparent PNG cut-outs automatically sit on the IE orange/black
+   streak background with the IE mark; full photos simply fill the card.
+   ===================================================== */
+html body .pc:not(.op) .av{background:
+  radial-gradient(85% 60% at 50% 30%,rgba(var(--ee-acr),.34),transparent 70%),
+  repeating-linear-gradient(115deg,rgba(var(--ee-acr),.0) 0 22px,rgba(var(--ee-acr),.13) 22px 25px,rgba(var(--ee-acr),0) 25px 58px),
+  linear-gradient(160deg,#1b1511 0%,#0a0908 70%)}
+html body .pc:not(.op) .av::before{content:"";position:absolute;left:6%;top:8%;width:46%;aspect-ratio:1;background:url(/img/p-f48c4ffa38.webp) center/contain no-repeat;opacity:.28;filter:drop-shadow(0 0 18px rgba(var(--ee-acr),.45))}
+html body .pc .av{position:relative;overflow:hidden}
+
+/* filter chips (Squads page) */
+html body button.ch{cursor:pointer;color:#e9e4dc;background:rgba(255,255,255,.08);font-size:15px;padding:8px 18px 8px 14px}
+html body button.ch.on{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac));color:#120a04}

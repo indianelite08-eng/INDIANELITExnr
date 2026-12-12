@@ -80,9 +80,11 @@ for (const f of fs.readdirSync(SITE).filter(x => x.endsWith('.html'))) {
 { const p = path.join(SITE, 'sw.js'); if (fs.existsSync(p)) { const t = fs.readFileSync(p, 'utf8'), n = t.replace(/var V='[^']*';/, `var V='ie-${BV}';`); if (n !== t) fs.writeFileSync(p, n); } }
 // sitemap is generated from the pages themselves, so a new page is listed automatically
 const SKIP = new Set(['admin.html', '404.html']);
+// base URL comes from the home page canonical (set-domain.sh keeps it current), so the sitemap never ships a placeholder
+const BASE = ((/<link rel="canonical" href="(https?:\/\/[^"\/]+)\/?"/.exec(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')) || [])[1]) || '__SITE_URL__';
 const pages = fs.readdirSync(SITE).filter(x => x.endsWith('.html') && !SKIP.has(x))
   .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map(f => `  <url><loc>__SITE_URL__/${f === 'index.html' ? '' : f}</loc></url>`).join('\n') + '\n</urlset>\n');
+  pages.map(f => `  <url><loc>${BASE}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`build ${BV}: built ${Object.keys(hashes).length} assets, ${(rawTotal/1024).toFixed(0)} KB -> ${(minTotal/1024).toFixed(0)} KB, stamped ${patched} pages`);

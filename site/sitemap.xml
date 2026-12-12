@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>__SITE_URL__/</loc></url>
-  <url><loc>__SITE_URL__/awards.html</loc></url>
-  <url><loc>__SITE_URL__/community.html</loc></url>
-  <url><loc>__SITE_URL__/dream.html</loc></url>
-  <url><loc>__SITE_URL__/gallery.html</loc></url>
-  <url><loc>__SITE_URL__/player.html</loc></url>
-  <url><loc>__SITE_URL__/privacy.html</loc></url>
-  <url><loc>__SITE_URL__/register.html</loc></url>
-  <url><loc>__SITE_URL__/results.html</loc></url>
-  <url><loc>__SITE_URL__/rules.html</loc></url>
-  <url><loc>__SITE_URL__/shop.html</loc></url>
-  <url><loc>__SITE_URL__/squads.html</loc></url>
-  <url><loc>__SITE_URL__/terms.html</loc></url>
-  <url><loc>__SITE_URL__/tournaments.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/</loc></url>
+  <url><loc>https://indianelite.vercel.app/awards.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/community.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/dream.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/gallery.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/player.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/privacy.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/register.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/results.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/rules.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/shop.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/squads.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/terms.html</loc></url>
+  <url><loc>https://indianelite.vercel.app/tournaments.html</loc></url>
 </urlset>

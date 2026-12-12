@@ -1,0 +1,32 @@
+/* v94 · true black look. Loaded last. Neutral black surfaces, hairline neutral borders, one saffron accent. */
+html:root[data-accent="logo"]{--gt-bg1:#000;--gt-bg2:#000;--bg:#000;--bt:#000}
+html[data-accent="logo"],html[data-accent="logo"] body{background:#000!important;background-color:#000!important}
+html[data-accent="logo"] #ie-field{opacity:.55}
+/* remove warm/brown washes: header, panels, cards */
+html[data-accent="logo"] #hd,html[data-accent="logo"] header.bh{background:rgba(0,0,0,.82)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html[data-accent="logo"] :is(.card,.tile,.jc,.lu,.tpc,.sheet,.paybox,.tc,.w>div[class*="card"]){background-color:#0a0a0a!important;background-image:none!important;border-color:rgba(255,255,255,.09)!important}
+html[data-accent="logo"] :is(.btn.o,.cta.o,.ie-sqtabs .ch,.chp,.ch){background:#0f0f0f;border-color:rgba(255,255,255,.14)}
+html[data-accent="logo"] :is(input,select,textarea){background:#0b0b0b!important;border-color:rgba(255,255,255,.14)!important;color:#fff}
+html[data-accent="logo"] :is(input,select,textarea):focus{border-color:var(--ac)!important;outline:0;box-shadow:0 0 0 3px rgba(var(--acr),.22)}
+/* the blurred logo layer stays, but neutral and quiet */
+html[data-accent="logo"] :is(#lw-art,.lw-art,.lw-bg,[class*="artbg"]){filter:grayscale(1) brightness(.5);opacity:.5}
+/* dropdown menu: clean black panel, no stacked pill borders */
+.ie-dd-p{background:#0a0a0a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;box-shadow:0 30px 70px -20px #000,0 0 0 1px rgba(0,0,0,.6)!important;padding:6px!important}
+.ie-dd-p a{border:0!important;border-radius:10px!important;background:transparent!important;padding:10px 12px!important}
+.ie-dd-p a:hover,.ie-dd-p a:focus-visible,.ie-dd-p a.cur{background:rgba(255,255,255,.07)!important;transform:none!important}
+.ie-dd-p a small{color:#8d8d94}
+.ie-nav{flex-wrap:nowrap}
+@media(max-width:1180px) and (min-width:900px){.ie-dd-b,.ie-ln{padding:12px 9px;font-size:13px;letter-spacing:.08em}.ie-reg{padding:12px 14px}}
+/* mobile menu sheets */
+html[data-accent="logo"] #nl{background:#000!important}
+html[data-accent="logo"] #nl .mgrp,html[data-accent="logo"] #nl .mo{background:#0b0b0b!important;border-color:rgba(255,255,255,.09)!important}
+/* shop pay popup */
+.paybox{display:grid;gap:12px;justify-items:center;padding:16px;border-radius:18px}
+.paybox .amt{font:800 34px/1 var(--hf,system-ui);color:var(--ac2)}
+.paybox .qrw{background:#fff;padding:12px;border-radius:14px;width:min(240px,70vw)}
+.paybox .qrw svg,.paybox .qrw img{display:block;width:100%;height:auto}
+.paybox .upr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:#111;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px}
+.paybox .upr b{font-size:16px;word-break:break-all;user-select:all}
+/* v94 fix: overflow-x:hidden on html/body turns body into a scroll container and breaks the sticky header (menu scrolled away on Dream, Trophy room, Player). clip keeps sticky working. */
+html,body,body.ie-sub{overflow-x:clip!important}
+header.bh{position:sticky!important;top:0;z-index:3000!important}

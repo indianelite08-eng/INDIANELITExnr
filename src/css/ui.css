@@ -124,7 +124,7 @@ html:root[data-accent="indigo"]{--gt-rgb:91,140,255;--gt2-rgb:124,92,255;--gt3-r
 .ie-dd-p a:hover b,.ie-dd-p a.cur b{color:var(--ac2)}
 header.bh>nav.ie-nav{display:none!important}
 #ie-more{display:none!important}
-@media(min-width:1100px){
+@media(min-width:900px){
  header.bh>nav.ie-nav,.ie-nav{display:flex!important}
  #hd .pn,#hd .pn+*:is(.pn),header.bh>nav:not(.ie-nav){display:none!important}
  #mb,.ie-hb{display:none!important}
@@ -178,7 +178,7 @@ html body header.bh{overflow:visible!important}
 
 /* ===== second look: "logo" colours (orange + gold). Blue stays the default. ===== */
 html:root[data-accent="logo"][data-theme],html:root:root[data-accent="logo"]{--acr:252,132,12;--ac:#fc840c;--ac2:#f5b335;--ach:#fc840c;--ac2h:#f5b335;--ie-or:#fc840c;--ie-or2:#f5b335;--ie-grad:linear-gradient(120deg,#fc840c,#f5b335);--gt-rgb:252,132,12;--gt2-rgb:245,179,53;--gt3-rgb:255,205,130;--gt-bg1:#0d0905;--gt-bg2:#070504;--gt-acc:#fc840c;--gt-acc2:#f5b335}
-html[data-accent="logo"] body{background-color:#070504}
+html[data-accent="logo"] body{background-color:#000}
 html[data-accent="logo"] .ie-reg,html[data-accent="logo"] header.bh .ie-reg,html[data-accent="logo"] #hd .ie-reg{color:#1a0d00!important;text-shadow:none}
 .ie-th{position:fixed;right:14px;bottom:86px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,22,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -10px rgba(var(--acr),.8)}
 .ie-th i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:block}

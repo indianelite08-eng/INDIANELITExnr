@@ -31,7 +31,7 @@ function wireNav(nav){
    else if(e.key==="Escape"){closeAll();b.focus()}else if(e.key==="Tab"&&!e.shiftKey&&i===a.length-1)closeAll()})});
  d.addEventListener("click",function(e){if(!nav.contains(e.target))closeAll()});
  d.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
- addEventListener("scroll",function(){closeAll()},{passive:true})}
+ var sy0=scrollY;addEventListener("scroll",function(){if(Math.abs(scrollY-sy0)>60){sy0=scrollY;if(!nav.matches(":hover"))closeAll()}},{passive:true})}
 
 /* ---------- mobile sheet (inner pages; the home page keeps its own #mx sheet, built from the same list) ---------- */
 function sheetHTML(){var h='<div class="mh"><a class="mhome" href="'+(HOME?"#a":"/")+'">Home</a><span>Menu</span><button type="button" class="mx" aria-label="Close menu">&#10005;</button></div>';
@@ -57,7 +57,7 @@ function foldHome(){
 function squadTabs(){var r=d.getElementById("r");if(!r)return;var bar;
  function build(){var L=[].slice.call(r.querySelectorAll(".lu"));if(!L.length)return;r.classList.add("ie-tabs");if(!bar){bar=d.createElement("div");bar.className="ie-sqtabs";var first=L[0];first.parentNode.insertBefore(bar,first)}
   var cur=L.filter(function(x){return x.classList.contains("ie-cur")})[0]||L[0];
-  bar.innerHTML=L.map(function(x){var h=x.querySelector(".lh h3");return'<button type="button" class="ch'+(x===cur?" on":"")+'" data-id="'+x.id+'">Squad '+(h?h.textContent.trim():"")+'</button>'}).join("");
+  bar.innerHTML=L.map(function(x){var h=x.querySelector(".lh h3");return'<button type="button" class="ch'+(x===cur?" on":"")+'" data-id="'+x.id+'">'+(function(t){return /^\d+$/.test(t)?"Squad "+t:t})(h?h.textContent.trim():"")+'</button>'}).join("");
   L.forEach(function(x){x.classList.toggle("ie-cur",x===cur)})}
  build();d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ie-sqtabs button");if(!b)return;[].forEach.call(r.querySelectorAll(".lu"),function(x){x.classList.toggle("ie-cur",x.id===b.dataset.id)});build()});
  try{new MutationObserver(function(m){if(m.some(function(x){return x.target===r||x.target.classList&&x.target.classList.contains("w")}))build()}).observe(r,{childList:true,subtree:false})}catch(e){}}

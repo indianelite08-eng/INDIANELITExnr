@@ -1,0 +1,32 @@
+/* v94 motion rules (loaded last, every page incl. Control Room)
+   - buttons: 0.15s background-color transition; subtle fill on hover; primary buttons dim to 88% opacity
+   - page load: content (not nav/header) fades in, clearing blur; text slides up slightly; buttons/chips/cards fade + blur only (no slide)
+   - prefers-reduced-motion: everything off */
+:root{--ie-ease:cubic-bezier(.22,.61,.36,1)}
+@keyframes ie94-rise{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ie94-fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+
+@media (prefers-reduced-motion:no-preference){
+/* containers, cards, chips, buttons: fade + blur-clear only */
+html:root:root:not([data-mo="off"]) :is(main,.main>.pane.on,.w,.wrap)>*,
+html:root:root:not([data-mo="off"]) :is(.card,.tile,.jc,.lu,.stat,.tpc,.paybox,.tc,#lock .card),
+html:root:root:not([data-mo="off"]) :is(.btn,.cta,.b,.mini,.chp,.ch,.chip,.ie-reg,.ie-fold-b,.ie-sqtabs .ch){animation:ie94-fade .4s var(--ie-ease) backwards!important}
+/* text blocks: fade + blur-clear + slight upward slide */
+html:root:root:not([data-mo="off"]) :is(main,.main>.pane.on,.w,.wrap)>:is(h1,h2,h3,h4,p,ul,ol,form,table,figure,blockquote,.kick,.kk,.sub,.lead,.sec){animation:ie94-rise .4s var(--ie-ease) backwards!important}
+/* retire the older whole-page entrance so only this one runs */
+html:root:root:root:root,html:root:root:root:root main{animation:none!important}
+
+/* buttons: fast, subtle fills */
+:is(button,.btn,.cta,.b,.mini,.chp,.ch,.chip,.ie-reg,.ie-fold-b,.ie-dd-b,.ie-ln,a.btn){transition:background-color .15s ease,opacity .15s ease,color .15s ease,border-color .15s ease!important}
+:is(.btn.o,.cta.o,.b.o,.mini,.chp,.ch,.chip,.ie-fold-b,.ie-sqtabs .ch,.ie-dd-b,.ie-ln:not(.ie-reg)):not(.on):hover{background-color:rgba(255,255,255,.09)!important}
+:is(.btn,.cta,.b,.ie-reg):not(.o):not(.r):not(.gr):hover,
+.ie-reg:hover{opacity:.88;filter:none!important;transform:none!important;background-color:revert-layer}
+:is(.btn,.cta,.b,.ie-reg):not(.o):not(.r):not(.gr):active{opacity:.8}
+:is(.btn,.cta,.b):disabled{opacity:.5}
+
+}
+/* reduced motion (system setting) or Control Room Motion = Off: no animation, no transition. Highest specificity so it always wins. */
+@media (prefers-reduced-motion:reduce){
+ html:root:root:root:root *,html:root:root:root:root *::before,html:root:root:root:root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html:root:root:root:root[data-mo="off"] *,html:root:root:root:root[data-mo="off"] *::before,html:root:root:root:root[data-mo="off"] *::after{animation:none!important;transition:none!important}

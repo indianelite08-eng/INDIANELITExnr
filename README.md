@@ -30,6 +30,25 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+### v95 - bug-fix pass on v94 (no new SQL needed; re-run `00-ALL-IN-ONE.sql` is now safe)
+Run `npm run build`, deploy. Optional: re-run `supabase/00-ALL-IN-ONE.sql` (it now only applies the v93 shop update once).
+- **Shop prices:** re-running the SQL used to reset every shop item price to Rs 600 and wipe your delivery setting. The v93 update now runs once (marker row `ie_mig_v93` in `site_data`), so prices you set in the Control Room stay.
+- **Sitemap:** `npm run build` wrote `__SITE_URL__` into `sitemap.xml`. It now takes the domain from the home page canonical link.
+- **Control Room help text:** messages told you to run SQL files that no longer exist (`setup.sql`, `rooms.sql`, `ledger.sql`, `registration.sql`, `community.sql`, `RUN-THIS-ONE.sql`, `02-v87-update.sql`). They now all point to `00-ALL-IN-ONE.sql`. The Health check no longer probes a table (`lobby_ledger`) that does not exist.
+- **Offline banner:** every page created the "You are offline" banner twice (duplicate id). Now once.
+- **Accessibility:** the status pill button now has a label.
+- **Tests:** shop, player and gallery pages are now in the real-browser test; new checks for the sitemap, the offline banner and SQL file names.
+
+### v94 - fixed UPI amount, menu fix, black theme, Elite HQ redesign, motion rules
+Run `npm run build`. No SQL changes.
+- **Payment:** the QR and "Pay with UPI app" link carry the order amount (`am` + `mam`) and order code, so the buyer pays the fixed order total. The old static PhonePe image (no amount) is no longer shown. 
+- **Menu:** `overflow-x:hidden` on html/body (Dream, Trophy room, Player) broke the sticky header; fixed with `overflow-x:clip`. Desktop dropdown now shows from 900px.
+- **Black theme:** `src/css/black.css`. **Songs for everyone:** `node tools/add-song.mjs <youtube link> "Title" "Artist"` then build + deploy.
+- **Elite HQ:** `src/css/admin.v94.css` - black redesign, accent rail, glass top bar (no personalise option).
+- **Payment gate:** an order exists only once it is saved in the database; nothing is prepared or shipped until you press Confirm payment (a prompt makes you check the exact amount + UTR in your UPI app). Revenue counts confirmed orders only.
+- **Live sync:** anything saved in the Control Room reaches open site pages within ~20 s (page refreshes itself, or shows a Refresh bar if the visitor is typing / in shop or register).
+- **Motion (`src/css/motion94.css`):** buttons 0.15s background-color, primary dims to 88%; page content fades in with blur-clear (text also slides up, buttons/chips/cards fade only) in 0.4s; all off under prefers-reduced-motion.
+
 ### v93 - UPI scanner, free delivery, calmer Control Room (on top of v92)
 Run `npm run build`, then run `supabase/00-ALL-IN-ONE.sql` once (adds a small update: jersey price 600, delivery 0, UPI ID filled in).
 - **Payment:** UPI ID `7827488064-u0ff@axl` is the default. The shop payment step shows the PhonePe scanner (`site/img/upi-qr.jpg`), the UPI ID with a Copy button, and a "Pay with your UPI app" button on phones. If you later change the UPI ID in Control Room -> Jersey shop, a fresh QR is generated for the new ID automatically.

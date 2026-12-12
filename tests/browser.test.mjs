@@ -36,7 +36,7 @@ async function newPage(opts = {}) {
   return { ctx, page, problems, posts };
 }
 
-const PAGES = ['/', '/tournaments.html', '/register.html', '/results.html', '/squads.html', '/awards.html', '/community.html', '/dream.html', '/rules.html', '/privacy.html', '/terms.html', '/control-room'];
+const PAGES = ['/', '/tournaments.html', '/register.html', '/results.html', '/squads.html', '/awards.html', '/community.html', '/dream.html', '/shop.html', '/player.html', '/gallery.html', '/rules.html', '/privacy.html', '/terms.html', '/control-room'];
 
 for (const p of PAGES) {
   test(`loads cleanly under CSP: ${p}`, { skip: !exe && 'no Chrome found' }, async () => {

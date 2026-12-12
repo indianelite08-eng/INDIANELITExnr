@@ -16,8 +16,8 @@
   var DEFAULT = {
     open: true, print_price: 0, ship: { flat: 0, free_over: 0 }, upi: "7827488064-u0ff@axl", upn: "Indian Elite", wa: "919064977097", note: "",
     items: [
-      { id: "jersey-white", name: "First Jersey (White)", price: 600, active: true, custom: true, sizes: SIZES, tone: "dark", img: "/img/p-95231e6217.webp", img2: "/img/p-f6f89a46dc.webp", desc: "Official tricolour jersey. Breathable match-day fabric." },
-      { id: "jersey-black", name: "Second Jersey (Black)", price: 600, active: true, custom: true, sizes: SIZES, tone: "light", img: "/img/p-9a139f6735.webp", img2: "/img/p-c6bbff9bc3.webp", desc: "The black away kit with the tricolour trim." }
+      { id: "jersey-white", name: "First Jersey (White)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", tone: "dark", img: "/img/p-95231e6217.webp", img2: "/img/p-f6f89a46dc.webp", desc: "Official tricolour jersey. Breathable match-day fabric." },
+      { id: "jersey-black", name: "Second Jersey (Black)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", tone: "light", img: "/img/p-9a139f6735.webp", img2: "/img/p-c6bbff9bc3.webp", desc: "The black away kit with the tricolour trim." }
     ]
   };
   var QR_IMG = "/img/upi-qr.jpg";
@@ -50,6 +50,7 @@
   };
   function rpc(name, body) {
     return fetch(SB + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .catch(function () { throw new Error("Could not reach the shop. Check your connection and try again. Your order was not placed."); })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.ok) return j;
         var m = String(j && j.message || "").replace(/^.*?(\b[a-z_]{4,20}\b)\s*$/, "$1");
@@ -224,7 +225,7 @@
   }
 
   /* ---------- pay by UPI ---------- */
-  function upiLink(o) { return "upi://pay?pa=" + encodeURIComponent(CFG.upi) + "&pn=" + encodeURIComponent(CFG.upn) + "&am=" + (+o.total).toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Order " + o.code); }
+  function upiLink(o) { return "upi://pay?pa=" + encodeURIComponent(CFG.upi) + "&pn=" + encodeURIComponent(CFG.upn) + "&am=" + (+o.total).toFixed(2) + "&mam=" + (+o.total).toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Order " + o.code); }
   function qrSvg(text) {
     try { var q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { return ""; }
   }
@@ -238,7 +239,7 @@
         (mobile() ? '<a class="cta" style="text-decoration:none;display:grid;place-items:center;margin:0" id="upl" href="' + esc(upi) + '">Pay with your UPI app</a>' : "") +
         '<div class="qrw" id="qr" aria-label="UPI QR code. Scan with any UPI app."></div><p style="margin:0;font-size:13px;color:#98a2b8">' + (mobile() ? "Or scan this QR from another phone." : "Scan with GPay, PhonePe, Paytm or any UPI app.") + "</p>" +
         '<div class="upr"><span>UPI ID</span><b id="upid">' + esc(CFG.upi) + '</b><button type="button" class="mini" id="cpy">Copy</button></div></div>' +
-        '<ol class="ol"><li>Pay exactly <b>' + inr(o.total) + "</b>. Put <b>" + esc(o.code) + "</b> in the note if your app asks.</li><li>Open the payment in your UPI app and copy the <b>UTR / reference number</b>.</li><li>Paste it below and press <b>I have paid</b>.</li></ol>";
+        '<ol class="ol"><li>Pay exactly <b>' + inr(o.total) + "</b> (the amount is fixed for this order; a different amount will not be accepted). Put <b>" + esc(o.code) + "</b> in the note if your app asks.</li><li>Open the payment in your UPI app and copy the <b>UTR / reference number</b>.</li><li>Paste it below and press <b>I have paid</b>.</li></ol>";
     } else {
       h += '<div class="noupi">Online payment is being set up. Your order is saved. Message us on WhatsApp with your order code and we will send the payment details.</div>';
     }
@@ -246,7 +247,7 @@
       '<button type="submit" class="cta" id="paid">I have paid</button></form><a class="cta o" style="text-decoration:none;display:grid;place-items:center" href="' + esc(help) + '" target="_blank" rel="noopener">Need help? WhatsApp us</a>';
     setSheet(h);
     if (CFG.upi) {
-      if (CFG.upi === DEFAULT.upi) { $("qr").innerHTML = '<img src="' + QR_IMG + '" alt="PhonePe QR for Sidhartha Sehrawat. Scan with any UPI app." decoding="async">'; } else { var s = qrSvg(upi); if (s) $("qr").innerHTML = s; }
+      var qs = qrSvg(upi); if (qs) $("qr").innerHTML = qs; else $("qr").parentNode.removeChild($("qr"));
       $("cpy").addEventListener("click", function () { var t = CFG.upi, b = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { var r = d.createRange(); r.selectNodeContents($("upid")); var g = getSelection(); g.removeAllRanges(); g.addRange(r); b.textContent = "Select and copy"; }); });
     }
     $("pf").addEventListener("submit", function (e) {
@@ -305,6 +306,13 @@
     CFG = c; $("fine").textContent = CFG.note || "Prices are in Indian rupees. Name and number printing is made to order. Questions? Message us on WhatsApp with your order code.";
     renderCat(); resumeBar();
     var qs = new URLSearchParams(location.search), want = qs.get("item");
-    if (want && CFG.open) { var it = find(want); if (it) productSheet(it); }
+    if (want && CFG.open) { var it = find(want); if (it) {
+      var sz0 = qs.get("size") || "";
+      if (qs.get("checkout") === "1" && sz0 && it.sizes.indexOf(sz0) >= 0 && it.soldout.indexOf(sz0) < 0) {
+        var nm0 = (qs.get("name") || "").toUpperCase().replace(/[^A-Z0-9 .]/g, "").slice(0, 12);
+        cart = [{ id: it.id, size: sz0, qty: Math.max(1, Math.min(10, +qs.get("qty") || 1)), pname: it.custom ? nm0 : "", pnum: "" }]; saveCart(); formSheet(); openSheet();
+      } else productSheet(it);
+    } }
+    else if (ORD && qs.get("pay") === "1") paySheet();
   });
 })();

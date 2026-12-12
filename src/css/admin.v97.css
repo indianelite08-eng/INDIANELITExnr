@@ -1,0 +1,38 @@
+/* v97 Elite HQ: esports skin + squad manager + quick actions. Pure additions, safe to delete. */
+:root{--hq-cut:12px}
+#app h2#ttl,#lock h1{font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+aside#nav h6{letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+aside#nav .nv.on{background:linear-gradient(100deg,rgba(var(--acr),.22),transparent 90%);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn{border-radius:0!important;clip-path:polygon(var(--hq-cut) 0,100% 0,calc(100% - var(--hq-cut)) 100%,0 100%);letter-spacing:.04em}
+.btn.sm{--hq-cut:8px}
+.card{position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;height:3px;width:46%;background:linear-gradient(90deg,var(--ac),transparent);pointer-events:none}
+.chip{border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);padding-right:12px}
+
+/* quick actions */
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.qa{display:flex;align-items:center;gap:10px;text-align:left;padding:14px 14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;font:inherit;font-weight:700;border-radius:0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);transition:background-color .15s,border-color .15s}
+.qa i{font-style:normal;font-size:22px;line-height:1}
+.qa span{font-size:14px;line-height:1.2}
+.qa:hover,.qa:focus-visible{background:rgba(var(--acr),.12);border-color:var(--ac)}
+
+/* squads manager */
+.sq-stats{display:flex;flex-wrap:wrap;gap:8px}
+.sq-stats span{padding:7px 14px 7px 12px;background:rgba(var(--acr),.12);font-size:13px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.sq-stats b{font-size:18px;margin-right:4px;color:var(--ac)}
+.sq-card{margin-top:14px;border-left:3px solid var(--ac)}
+.sq-top{gap:10px;align-items:end}
+.sq-name{flex:0 0 240px;max-width:100%}
+.sq-name input{font-weight:800;font-size:17px}
+.sq-cnt{margin:0 0 12px auto;font-weight:700;font-size:13px;color:var(--ac);white-space:nowrap}
+.sq-bar{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;background:#17110a;border:1px solid var(--ac);box-shadow:0 14px 40px -10px rgba(0,0,0,.8)}
+.sq-bar[hidden]{display:none}
+.sq-bar span{font-weight:800;color:var(--ac)}
+@media(max-width:700px){.sq-name{flex:1 1 100%}.sq-cnt{margin-left:0}}
+
+/* fix: sidebar group arrows were stretched into long diagonal lines */
+aside#nav h6::after{flex:none!important;width:7px!important;height:7px!important;background:none!important}
+aside#nav h6{justify-content:space-between!important;text-align:left!important}
+aside#nav h6::before{display:none!important}
+#p-sqd th:nth-child(5){width:140px}
+#p-sqd select[data-f]{min-width:96px}

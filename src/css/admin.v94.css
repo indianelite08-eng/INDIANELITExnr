@@ -1,0 +1,31 @@
+/* v94 Elite HQ (Control Room) redesign: black surfaces, accent rail, floating glass bar, personalisation drawer, command palette. */
+:root{--r:18px;--rail:3px}
+html[data-surf="black"],html:not([data-surf]){--bg:#000;--bg2:#0a0a0a;--card:#0a0a0a}
+body{background:var(--bg)!important}
+/* ambient accent glow behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(var(--acr),.10),transparent 70%),radial-gradient(700px 420px at -5% 105%,rgba(var(--acr),.06),transparent 70%)}
+
+/* login */
+#lock{background:var(--bg)}
+#lock .card{border-radius:calc(var(--r) + 10px);box-shadow:0 40px 90px -40px rgba(var(--acr),.45),0 0 0 1px color-mix(in srgb,var(--tx) 8%,transparent)}
+#lock h1{background:linear-gradient(120deg,var(--tx),var(--ac));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* sidebar */
+aside#nav{border-radius:calc(var(--r) + 6px)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--tx) 7%,transparent)}
+aside#nav .nv{position:relative}
+aside#nav .nv.on::before{content:"";position:absolute;left:-12px;top:22%;bottom:22%;width:var(--rail);border-radius:0 3px 3px 0;background:var(--ac)}
+aside#nav .nv:hover svg{color:var(--ac)}
+
+/* top bar: sticky glass */
+.top{position:sticky;top:0;z-index:30;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top #ttl{margin-right:auto}
+.top .sub94{font-size:12.5px;color:var(--mut);font-weight:600}
+
+/* surfaces: lift + accent hairline on hover */
+.card,.stat{transition:transform .2s var(--ie-ease,ease),box-shadow .2s!important;border-radius:var(--r)!important}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--ac),transparent);opacity:.55}
+.stat:hover,.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(var(--acr),.55)}
+.hero{background:linear-gradient(140deg,rgba(var(--acr),.20),var(--s1) 65%)!important}
+table tr:hover td{background:var(--s2)}
+

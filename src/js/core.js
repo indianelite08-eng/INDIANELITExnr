@@ -7,8 +7,7 @@ function el(t,id,h){var e=d.createElement(t);if(id)e.id=id;if(h)e.innerHTML=h;d.
 var bar=el('div','ie-prog');
 function sc(){var h=d.documentElement,m=h.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%'}
 addEventListener('scroll',sc,{passive:true});sc();
-var off=el('div','ie-off','You are offline. Some things may not load.');
-function net(){off.style.display=navigator.onLine?'none':'block'}addEventListener('online',net);addEventListener('offline',net);net();
+
 var tt=el('div','ie-toast');window.ieToast=function(m){tt.textContent=m;tt.classList.add('on');clearTimeout(tt._t);tt._t=setTimeout(function(){tt.classList.remove('on')},2600)};
 if(!home){d.body.classList.add('ie-sub');
  var L=[['/','🏠','Home'],['/tournaments.html','🏆','Events'],['/register.html','📝','Register'],['/squads.html','👥','Squads'],['/rules.html','📜','Rules']];

@@ -162,7 +162,8 @@
     else if (a === 'f') { filt = b.getAttribute('data-f'); drawOrders(); }
     else if (a === 'csv') csv();
     else if (a === 'cp') { if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-v')).then(function () { toast('Copied.'); }); }
-    else if (a === 'st') { var s = b.getAttribute('data-s'); if (/^(cancelled|refunded)$/.test(s) && !confirm('Mark this order as ' + s + '?')) return; patch(id, b.getAttribute('data-clr') ? { status: s, utr: '' } : { status: s }, 'Order ' + (LBL[s] || s).toLowerCase() + '.'); }
+    else if (a === 'st') { var s = b.getAttribute('data-s'); if (/^(cancelled|refunded)$/.test(s) && !confirm('Mark this order as ' + s + '?')) return;
+      if (s === 'confirmed') { var oc = ORD.filter(function (x) { return String(x.id) === String(id); })[0]; if (oc && !confirm('Confirm ONLY if your UPI app shows exactly ' + inr(oc.total) + ' received' + (oc.utr ? ' with reference ' + oc.utr : '') + '.\n\nNothing is prepared or shipped until you confirm. Continue?')) return; } patch(id, b.getAttribute('data-clr') ? { status: s, utr: '' } : { status: s }, 'Order ' + (LBL[s] || s).toLowerCase() + '.'); }
     else if (a === 'manual') { inline(id, '<div><label>UTR (optional)</label><input id="jm-u" placeholder="payment reference"></div><button class="btn gr sm" data-jy="manual-ok" data-id="' + id + '" type="button">Mark paid and confirm</button>'); }
     else if (a === 'manual-ok') { var u = ($('jm-u').value || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); patch(id, u ? { status: 'confirmed', utr: u } : { status: 'confirmed' }, 'Order confirmed.'); }
     else if (a === 'ship') { inline(id, '<div><label>Courier</label><input id="js-c" placeholder="DTDC, India Post…" maxlength="40"></div><div><label>Tracking number</label><input id="js-t" maxlength="40"></div><button class="btn sm" data-jy="ship-ok" data-id="' + id + '" type="button">Save and mark shipped</button>'); }
