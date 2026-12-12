@@ -1,0 +1,30 @@
+/* v99 - Control Room bottom-right corner: one tidy stack instead of overlapping buttons.
+   Before: the toast + Undo dock, the colour button and the sticky save bar all sat in the same corner.
+   Now: colour button is the bottom-most item, the toast/Undo dock stacks above it, and the sticky save bar leaves room on the right. */
+:root{--v99-cb:46px;--v99-gap:12px}
+html body .ie-th{right:16px!important;bottom:16px!important;width:var(--v99-cb)!important;height:var(--v99-cb)!important;z-index:260!important;display:grid}
+html body #dock{right:16px!important;bottom:calc(16px + var(--v99-cb) + var(--v99-gap))!important;z-index:255!important;align-items:flex-end;gap:10px}
+html body #dock #toast{max-width:min(380px,calc(100vw - 32px))}
+html body #dock #undo{white-space:nowrap}
+/* sticky save bar (squad editor) never runs under the colour button */
+html body .sq-bar{margin-right:calc(var(--v99-cb) + var(--v99-gap) + 8px);bottom:16px}
+/* leave scroll room so the last card/button is never hidden behind the stack */
+html body #main,html body main{padding-bottom:calc(var(--v99-cb) + 48px)}
+@media(max-width:900px){
+  /* phone: the bottom tab bar (.mnav) owns the bottom edge; the stack sits above it */
+  html body .ie-th{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:12px!important;width:42px!important;height:42px!important}
+  html body #dock{right:12px!important;bottom:calc(76px + 42px + 10px + env(safe-area-inset-bottom))!important}
+  html body .sq-bar{margin-right:0;bottom:calc(76px + env(safe-area-inset-bottom))}
+  html body #main,html body main{padding-bottom:calc(76px + 64px)}
+}
+
+/* ---- same calmer look as the public site (colours unchanged, still dark + orange) ----
+   The Control Room's security policy allows no web fonts, so it uses the system UI font instead of Google fonts. */
+html body,html body :is(button,input,select,textarea){font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html body :is(h1,h2,h3,h4,.top h2){font-style:normal!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important}
+html body :is(.btn,button.btn,a.btn,#undo){border-radius:999px!important;clip-path:none!important;font-style:normal!important;font-weight:650;letter-spacing:0!important;text-transform:none!important}
+html body :is(.card,.item,.stat,.tpc){border-radius:20px!important;clip-path:none!important}
+html body :is(input,select,textarea){border-radius:14px!important}
+html body #toast{border-radius:16px!important}
+html body aside#nav a,html body aside#nav button{border-radius:14px!important;clip-path:none!important}
+html body .sq-bar{border-radius:20px!important}

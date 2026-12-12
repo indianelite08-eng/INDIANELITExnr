@@ -319,6 +319,12 @@
   loadCfg().then(function (c) { CFG = c; return loadStock(); }).then(function () {
     var c = CFG; $("fine").textContent = CFG.note || "Prices are in Indian rupees. Name and number printing is made to order. Questions? Message us on WhatsApp with your order code.";
     renderCat(); resumeBar();
+    /* live stock: every 30 s (tab visible, no sheet open) re-read the pieces left and redraw the catalogue only if a number changed */
+    setInterval(function () {
+      if (d.hidden || !ov.hidden || !CFG.items.some(function (i) { return i.pieces > 0; })) return;
+      var sig = function () { return CFG.items.map(function (i) { return i.left; }).join(","); }, before = sig();
+      loadStock().then(function () { if (ov.hidden && sig() !== before) renderCat(); });
+    }, 30000);
     var qs = new URLSearchParams(location.search), want = qs.get("item");
     if (want && CFG.open) { var it = find(want); if (it) {
       var sz0 = qs.get("size") || "";

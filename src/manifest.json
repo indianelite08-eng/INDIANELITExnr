@@ -12,7 +12,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "admin": [
    "admin.01.css",
@@ -21,6 +23,7 @@
    "admin.v93.css",
    "admin.v94.css",
    "admin.v97.css",
+   "admin.v99.css",
    "motion94.css"
   ],
   "awards": [
@@ -36,7 +39,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "community": [
    "community.01.css",
@@ -50,7 +55,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "dream": [
    "dream.01.css",
@@ -64,7 +71,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "index": [
    "index.01.css",
@@ -106,7 +115,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -120,7 +131,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "register": [
    "register.01.css",
@@ -135,7 +148,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "results": [
    "results.01.css",
@@ -149,7 +164,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "rules": [
    "site.css",
@@ -163,7 +180,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "squads": [
    "site.css",
@@ -177,7 +196,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "terms": [
    "terms.01.css",
@@ -191,7 +212,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "tournaments": [
    "tournaments.01.css",
@@ -206,7 +229,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "gallery": [
    "site.css",
@@ -220,7 +245,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "player": [
    "player.01.css",
@@ -234,7 +261,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ],
   "shop": [
    "site.css",
@@ -248,7 +277,9 @@
    "nofloat.css",
    "black.css",
    "motion94.css",
-   "esports96.css"
+   "esports96.css",
+   "v99.css",
+   "v1.css"
   ]
  },
  "js": [
@@ -291,6 +322,11 @@
   "miniplayer.js",
   "qrcode.js",
   "shop.js",
-  "admin.jersey.js"
+  "admin.jersey.js",
+  "admin.songs.js",
+  "admin.notify.js",
+  "v99.js",
+  "v1.js",
+  "push.js"
  ]
 }

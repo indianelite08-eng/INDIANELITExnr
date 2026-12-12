@@ -456,8 +456,14 @@
 
   /* The team playlist (/playlist.json, edited by the owner) feeds the queue: any YouTube track not offered to this visitor before is added.
      Tracks the visitor removed do not come back. Tracks that are only an audio "src" link are left to the Elite Player page. */
+  function teamJson(){
+    var SBU="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";
+    var a=fetch("/playlist.json",{credentials:"same-origin",cache:"no-cache"}).then(function(r){return r.ok?r.json():{tracks:[]}}).catch(function(){return{tracks:[]}});
+    var b=fetch(SBU+"/rest/v1/site_data?key=eq.ie_playlist&select=value",{headers:{apikey:KY,Authorization:"Bearer "+KY}}).then(function(r){return r.ok?r.json():[]}).then(function(x){var v=x&&x[0]&&JSON.parse(x[0].value);return v&&Array.isArray(v.tracks)?v:{tracks:[]}}).catch(function(){return{tracks:[]}});
+    return Promise.all([a,b]).then(function(r){var seen={},out=[];((r[1].tracks||[]).concat(r[0].tracks||[])).forEach(function(t){var k=t&&(t.yt||t.src);if(!k||seen[k])return;seen[k]=1;out.push(t)});return{tracks:out}});
+  }
   function seedTeam() {
-    fetch("/playlist.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    teamJson().then(function (j) {
       if (!j || !Array.isArray(j.tracks)) return;
       var added = 0;
       j.tracks.forEach(function (t) {

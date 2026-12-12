@@ -695,7 +695,13 @@
 
   /* ---------- boot ---------- */
   readColors(); size(); syncButtons(); syncRate(); syncSleep(); applyVol(); rebuildList(null); renderMeta(); renderQueue();
-  fetch("/playlist.json", { credentials: "same-origin", cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { tracks: [] }; }).catch(function () { return { tracks: [] }; }).then(function (j) {
+  function teamJson(){
+  var SBU="https://zmtpzdnwzqoswwvgbdbu.supabase.co",KY="sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";
+  var a=fetch("/playlist.json",{credentials:"same-origin",cache:"no-cache"}).then(function(r){return r.ok?r.json():{tracks:[]}}).catch(function(){return{tracks:[]}});
+  var b=fetch(SBU+"/rest/v1/site_data?key=eq.ie_playlist&select=value",{headers:{apikey:KY,Authorization:"Bearer "+KY}}).then(function(r){return r.ok?r.json():[]}).then(function(x){var v=x&&x[0]&&JSON.parse(x[0].value);return v&&Array.isArray(v.tracks)?v:{tracks:[]}}).catch(function(){return{tracks:[]}});
+  return Promise.all([a,b]).then(function(r){var seen={},out=[];((r[1].tracks||[]).concat(r[0].tracks||[])).forEach(function(t){var k=t&&(t.yt||t.src);if(!k||seen[k])return;seen[k]=1;out.push(t)});return{tracks:out}});
+}
+teamJson().then(function (j) {
     team = ((j && j.tracks) || []).slice(0, 300).map(function (t) { return normTrack(t, false); }).filter(Boolean);
     rebuildList(null);
     if (st.i) { var at = S.list.findIndex(function (t) { return t.id === st.i; }); if (at >= 0) { S.tab = S.list[at].mine ? "mine" : "team"; [].slice.call($("#mp-tabs").children).forEach(function (x) { if (x.tagName === "BUTTON") x.classList.toggle("on", x.getAttribute("data-t") === S.tab); }); select(at, false); } }

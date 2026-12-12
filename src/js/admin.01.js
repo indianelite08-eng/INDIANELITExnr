@@ -103,7 +103,7 @@ var NAV=[["Overview",[["dash","Dashboard"],["ana","Analytics"],["c-fb","Feedback
 ["Tournaments",[["desk","Desk · verify & rooms"],["tour","Tournaments"],["reg","Registrations (full list)"],["tm","Groups, room ID & results"],["aw","Trophies & awards"]]],
 ["Growth",[["media","Gallery & sponsors"],["subs","Signups"]]],
 ["Team",[["sqd","Squads & roles"],["hr","Staff"],["apps","Tryout applications"],["news","News & fan polls"]]],
-["Live & shop",[["str","Streams & live"],["jersey","Jersey shop & orders"],["shop","Merch store"]]],
+["Live & shop",[["str","Streams & live"],["jersey","Jersey shop & orders"],["songs","Team songs"],["notify","Notifications"],["shop","Merch store"]]],
 ["Website content",[["hb","Banner & slides"],["he","Page text"],["x-dream","Our dream page"],["x-close","Closing message"],["x-social","Social & links"],["c-contacts","WhatsApp & contacts"],["c-promo","Strip, pop-up, countdown"]]],
 ["Settings",[["c-pages","Show / hide sections"],["c-status","Status & registration"],["c-seo","Search & sharing"],["bkp","Backups"],["c-backup","Export & import (content)"],["pub","Publish & sync"],["fix","Health & security"]]],
 ["Account",[["acct","Account"]]]];
@@ -164,7 +164,7 @@ function chart(s){var W=700,Hh=190,pad=26,n=s.length,mx=Math.max(1,Math.max.appl
 function pDash(){var el=$("p-dash"),T_=D.ie_tourneys,live=T_.filter(function(t){return t.s==="live"}).length,ended=T_.filter(function(t){return t.s==="past"}).length,
  links=T_.filter(function(t){return t.yt}).length+D.ie_streams.filter(function(t){return t.url}).length+(D.ie_live?1:0);
  el.innerHTML='<div class="stats" id="d-st"><div class="stat"><b>'+T_.length+'</b><span>Tournaments</span></div><div class="stat"><b>'+live+'</b><span>Live now</span></div><div class="stat"><b>'+ended+'</b><span>Ended</span></div><div class="stat"><b>'+links+'</b><span>Video links</span></div><div class="stat"><b id="d-v">…</b><span>Visitors (7 days)</span></div><div class="stat"><b id="d-l">…</b><span>On site now</span></div><div class="stat"><b id="d-a">…</b><span>Applications</span></div></div>'+
- (function(){var Q=[["tm","🏆","Groups, rooms & results"],["tour","🎮","Tournaments"],["reg","📝","Registrations"],["sqd","👥","Squads & roles"],["hb","🖼️","Banner & slides"],["str","📡","Streams & live"],["jersey","👕","Jersey orders"],["pub","🚀","Publish & sync"]];var sq=sqList(),op=0,hid=0;sq.forEach(function(S){if(!S.live)hid++;(S.slots||[]).forEach(function(x){if(x.t==="o")op++})});var up=T_.filter(function(t){return t.s==="up"}).length;
+ (function(){var Q=[["tm","🏆","Groups, rooms & results"],["tour","🎮","Tournaments"],["reg","📝","Registrations"],["sqd","👥","Squads & roles"],["hb","🖼️","Banner & slides"],["str","📡","Streams & live"],["jersey","👕","Jersey orders"],["songs","🎵","Team songs"],["notify","🔔","Notifications"],["pub","🚀","Publish & sync"]];var sq=sqList(),op=0,hid=0;sq.forEach(function(S){if(!S.live)hid++;(S.slots||[]).forEach(function(x){if(x.t==="o")op++})});var up=T_.filter(function(t){return t.s==="up"}).length;
  return'<div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="qa-grid">'+Q.map(function(x){return'<button class="qa" type="button" data-p="'+x[0]+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>'}).join("")+'</div></div>'+
  '<div class="card"><h3 style="margin-bottom:10px">Website status</h3><div class="sq-stats"><span><b>'+live+'</b> tournaments live</span><span><b>'+up+'</b> upcoming</span><span><b>'+(sq.length-hid)+'</b> squads shown'+(hid?' ('+hid+' hidden)':'')+'</span><span><b>'+op+'</b> open slots</span></div></div>'})()+
  '<div class="card hero"><h3>One-click clean up</h3><p class="muted" style="margin:8px 0 14px">Tournament finished or stream over? These change the website for every visitor.</p><div class="acts"><button class="btn r" data-act="qa-yt" type="button">Remove ALL live YouTube / Kick links</button><button class="btn" data-act="qa-end" type="button">End every live tournament</button></div></div>'+
@@ -757,7 +757,7 @@ function ccRun(){var o=$("cc-live");if(!o)return;var R=[];function row(ok,t,d){R
   o.innerHTML=R.join("")})}
 
 var PANES={cc:pCC,sqd:pSqd,tm:pTm,fix:pFix,aw:pAw,x:pX,hb:pBanner,he:pText,hr:pRoles,dash:pDash,ana:pAna,tour:pTour,str:pStr,shop:pShop,ctl:pCtl,menu:pMenu,reg:pReg,apps:pApps,pub:pPub,acct:pAcct,news:pNews,all:pAll};
-window.__hq={$:$,esc:esc,jf:jf,api:api,token:token,save:save,toast:toast,go:function(p){go(p)},D:D,PANES:PANES,SB_URL:SB_URL,KEY:SB_KEY};
+window.__hq={fn:fn,$:$,esc:esc,jf:jf,api:api,token:token,save:save,toast:toast,go:function(p){go(p)},D:D,PANES:PANES,SB_URL:SB_URL,KEY:SB_KEY};
 function render(force){var k=VP[cur]?VP[cur][0]:cur,f=PANES[k];if(!f)return;if(k==="fix"||k==="ana"||k==="menu"||k==="reg"||k==="apps"||k==="pub"||k==="he"){if(!force&&loaded[k])return;if(force&&(k==="fix"||k==="ana"||k==="apps"||k==="pub"||k==="he"))return}loaded[k]=1;f();applyGrp()}
 
 /* ============ ACTIONS ============ */

@@ -1021,3 +1021,47 @@ begin
   insert into public.site_data (key, value) values ('ie_mig_v98', 'done') on conflict (key) do nothing;
 end $$;
 
+
+-- ---------------------------------------------------------------------
+-- v1: push notifications (Room ID alerts). Safe to re-run.
+-- Visitors never touch the table: they subscribe through push_subscribe (needs the team's registration ID + last 4 digits of the
+-- WhatsApp number, same check as the Room ID lookup). Only the owner can list or drop subscriptions.
+-- ---------------------------------------------------------------------
+create table if not exists public.push_subs (
+  endpoint text primary key, p256dh text not null, auth text not null, reg_id text, created_at timestamptz not null default now());
+alter table public.push_subs enable row level security;
+revoke all on public.push_subs from anon, authenticated;
+
+create or replace function public.push_subscribe(p_endpoint text, p_p256dh text, p_auth text, p_id text, p_wa text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare d text; ok boolean;
+begin
+  d := right(regexp_replace(coalesce(p_wa,''),'\D','','g'),4);
+  if length(d) < 4 or length(coalesce(p_id,'')) < 6 or p_endpoint !~ '^https://' or length(p_endpoint) > 600
+     or length(coalesce(p_p256dh,'')) not between 40 and 200 or length(coalesce(p_auth,'')) not between 8 and 60 then return false; end if;
+  select exists (select 1 from public.entries e
+    where e.payload->>'type'='tournament_registration' and upper(e.payload->>'reg_id')=upper(trim(p_id))
+      and right(regexp_replace(coalesce(e.payload->>'whatsapp',''),'\D','','g'),4)=d) into ok;
+  if not ok then return false; end if;
+  insert into public.push_subs(endpoint,p256dh,auth,reg_id) values (p_endpoint,p_p256dh,p_auth,upper(trim(p_id)))
+  on conflict (endpoint) do update set p256dh=excluded.p256dh, auth=excluded.auth, reg_id=excluded.reg_id;
+  return true;
+end $$;
+grant execute on function public.push_subscribe(text,text,text,text,text) to anon, authenticated;
+
+create or replace function public.push_list() returns table(endpoint text, p256dh text, auth text, reg_id text)
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_owner() then raise exception 'not_owner' using errcode = '42501'; end if;
+  return query select s.endpoint, s.p256dh, s.auth, s.reg_id from public.push_subs s;
+end $$;
+grant execute on function public.push_list() to authenticated;
+
+create or replace function public.push_drop(p_endpoints text[]) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if not public.is_owner() then raise exception 'not_owner' using errcode = '42501'; end if;
+  delete from public.push_subs where endpoint = any(p_endpoints); get diagnostics n = row_count; return n;
+end $$;
+grant execute on function public.push_drop(text[]) to authenticated;
