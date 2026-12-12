@@ -129,3 +129,5 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .qrw img{width:min(250px,100%);height:auto;border-radius:12px}
 .qrw:has(img){background:#0f0f10;padding:8px}
 .fd{margin-left:auto;font-size:.74rem;font-weight:700;color:#7ee2a8;background:rgba(126,226,168,.12);padding:3px 9px;border-radius:999px;align-self:center}
+
+.lt{margin:4px 0 0;font:800 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}

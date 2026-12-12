@@ -59,14 +59,36 @@ begin
   if j is null or jsonb_typeof(j) <> 'object' or jsonb_typeof(j->'items') is distinct from 'array' then
     j := jsonb_build_object('open', true, 'print_price', 0, 'ship', jsonb_build_object('flat', 0, 'free_over', 0),
       'items', jsonb_build_array(
-        jsonb_build_object('id','jersey-white','name','First Jersey (White)','price',600,'active',true,'custom',true,'sizes',jsonb_build_array('S','M','L','XL','XXL')),
-        jsonb_build_object('id','jersey-black','name','Second Jersey (Black)','price',600,'active',true,'custom',true,'sizes',jsonb_build_array('S','M','L','XL','XXL'))));
+        jsonb_build_object('id','jersey-white','name','First Jersey (White)','price',600,'active',true,'custom',true,'limited',true,'pieces',100,'sizes',jsonb_build_array('S','M','L','XL','XXL')),
+        jsonb_build_object('id','jersey-black','name','Second Jersey (Black)','price',600,'active',true,'custom',true,'limited',true,'pieces',100,'sizes',jsonb_build_array('S','M','L','XL','XXL'))));
   end if;
   return j;
 end $$;
 
 create or replace function public.shop_digits(p text) returns text language sql immutable as $$
   select right(regexp_replace(coalesce(p, ''), '\D', '', 'g'), 10) $$;
+
+-- v98: limited edition jerseys. A jersey with "pieces" > 0 in the catalogue can only be sold until its pieces run out.
+-- Counted: paid / confirmed / shipped / delivered orders, plus unpaid orders placed in the last 24 hours (they hold the piece). Cancelled and refunded orders free it.
+create or replace function public.shop_used(p_id text) returns int
+language sql stable security definer set search_path = public as $$
+  select coalesce(sum((i->>'qty')::int), 0)::int
+  from public.shop_orders o, jsonb_array_elements(o.items) i
+  where i->>'id' = p_id
+    and (o.status in ('paid_submitted','confirmed','shipped','delivered')
+         or (o.status = 'pending' and o.created_at > now() - interval '24 hours')) $$;
+
+create or replace function public.shop_stock() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare cat jsonb := public.shop_catalog(); x jsonb; r jsonb := '{}'::jsonb; pc int;
+begin
+  for x in select * from jsonb_array_elements(cat->'items') loop
+    pc := coalesce((x->>'pieces')::int, 0);
+    if pc > 0 then r := r || jsonb_build_object(x->>'id', greatest(0, pc - public.shop_used(x->>'id'))); end if;
+  end loop;
+  return r;
+end $$;
+grant execute on function public.shop_stock() to anon, authenticated;
 
 create or replace function public.shop_place_order(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -83,8 +105,9 @@ declare
   l jsonb; prod jsonb; lines jsonb := '[]'::jsonb;
   qty int; unit int; sub int := 0; ship int := 0; total int;
   pn text; pnum text; sz text; flat int; freeo int; pp int;
-  v_code text; tries int := 0;
+  v_code text; tries int := 0; pcs int; used int; inord int;
 begin
+  perform pg_advisory_xact_lock(hashtext('shop_stock'));
   if coalesce((cat->>'open')::boolean, true) = false then raise exception 'shop_closed'; end if;
   if char_length(nm) < 2 or char_length(nm) > 60 then raise exception 'bad_name'; end if;
   if ph !~ '^[6-9][0-9]{9}$' then raise exception 'bad_phone'; end if;
@@ -102,6 +125,12 @@ begin
     if prod is null then raise exception 'bad_items'; end if;
     qty := coalesce((l->>'qty')::int, 0);
     if qty < 1 or qty > 10 then raise exception 'bad_items'; end if;
+    pcs := coalesce((prod->>'pieces')::int, 0);
+    if pcs > 0 then
+      select coalesce(sum((x->>'qty')::int), 0) into inord from jsonb_array_elements(lines) x where x->>'id' = prod->>'id';
+      used := public.shop_used(prod->>'id');
+      if used + inord + qty > pcs then raise exception 'no_stock'; end if;
+    end if;
     sz := btrim(coalesce(l->>'size', ''));
     if jsonb_typeof(prod->'sizes') = 'array' and jsonb_array_length(prod->'sizes') > 0 then
       if not (prod->'sizes') ? sz then raise exception 'bad_size'; end if;
@@ -191,3 +220,19 @@ begin
   end if;
   insert into public.site_data (key, value) values ('ie_mig_v93', 'done') on conflict (key) do nothing;
 end $$;
+
+-- v98: mark the two existing jerseys as limited edition (100 pieces each). Runs ONCE (marker ie_mig_v98). Change the numbers any time in Control Room > Jersey shop.
+do $$
+declare v text; j jsonb;
+begin
+  if exists (select 1 from public.site_data where key = 'ie_mig_v98') then return; end if;
+  select value into v from public.site_data where key = 'ie_shop';
+  begin j := v::jsonb; exception when others then j := null; end;
+  if j is not null and jsonb_typeof(j) = 'object' and jsonb_typeof(j->'items') = 'array' then
+    j := jsonb_set(j, '{items}', (select coalesce(jsonb_agg(
+           case when e ? 'pieces' then e else e || '{"limited":true,"pieces":100}'::jsonb end), '[]'::jsonb) from jsonb_array_elements(j->'items') e), true);
+    update public.site_data set value = j::text where key = 'ie_shop';
+  end if;
+  insert into public.site_data (key, value) values ('ie_mig_v98', 'done') on conflict (key) do nothing;
+end $$;
+

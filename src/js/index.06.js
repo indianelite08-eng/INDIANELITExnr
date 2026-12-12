@@ -80,9 +80,14 @@ document.querySelectorAll("[data-role]").forEach(function(a){a.addEventListener(
 // jersey order
 (function(){var sz="",q=1,P=600,bs=[].slice.call(document.querySelectorAll("#sz button")),qv=$("qv");
 bs.forEach(function(b){b.onclick=function(){sz=b.textContent;bs.forEach(function(x){x.classList.toggle("on",x===b)})}});
+var ST=null;function cid(){return /second|black/i.test(window.ieKitName||"")?"jersey-black":"jersey-white"}
+function left(){return ST&&typeof ST[cid()]==="number"?ST[cid()]:null}
+function lim(){var l=left(),e=$("ltd");if(!e)return;if(l==null){e.hidden=true;return}e.hidden=false;e.textContent=l<=0?"Limited edition · Sold out":"Limited edition · only "+l+" pieces left";if(l>0&&q>l)q=l;up()}
 function up(){qv.textContent=q;$("buyb").textContent="Order with UPI · ₹"+(P*q)}
-$("qm").onclick=function(){if(q>1){q--;up()}};$("qp").onclick=function(){if(q<10){q++;up()}};
-$("buyb").onclick=function(){if(!sz){toast("Please pick a size first.");return}
+$("qm").onclick=function(){if(q>1){q--;up()}};$("qp").onclick=function(){var l=left();if(q<(l==null?10:Math.min(10,l))){q++;up()}else if(l!=null&&q>=l)toast("Only "+l+" pieces left of this limited edition.")};
+try{fetch("https://zmtpzdnwzqoswwvgbdbu.supabase.co/rest/v1/rpc/shop_stock",{method:"POST",cache:"no-store",headers:{apikey:"sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5",Authorization:"Bearer sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():null}).then(function(m){if(m&&typeof m==="object"){ST=m;lim()}}).catch(function(){})}catch(e){}
+var ks=$("kitsw");if(ks)ks.addEventListener("click",function(){setTimeout(lim,60)});
+$("buyb").onclick=function(){if(!sz){toast("Please pick a size first.");return}var l0=left();if(l0!=null&&l0<1){toast("This limited edition is sold out.");return}
  var nm=$("jn").value.trim(),it=/second|black/i.test(window.ieKitName||"")?"jersey-black":"jersey-white";
  location.href="/shop.html?item="+it+"&size="+encodeURIComponent(sz)+"&qty="+q+"&checkout=1"+(nm?"&name="+encodeURIComponent(nm.slice(0,12)):"")}})();
 // form

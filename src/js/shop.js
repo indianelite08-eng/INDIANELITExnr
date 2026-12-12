@@ -16,8 +16,8 @@
   var DEFAULT = {
     open: true, print_price: 0, ship: { flat: 0, free_over: 0 }, upi: "7827488064-u0ff@axl", upn: "Indian Elite", wa: "919064977097", note: "",
     items: [
-      { id: "jersey-white", name: "First Jersey (White)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", tone: "dark", img: "/img/p-95231e6217.webp", img2: "/img/p-f6f89a46dc.webp", desc: "Official tricolour jersey. Breathable match-day fabric." },
-      { id: "jersey-black", name: "Second Jersey (Black)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", tone: "light", img: "/img/p-9a139f6735.webp", img2: "/img/p-c6bbff9bc3.webp", desc: "The black away kit with the tricolour trim." }
+      { id: "jersey-white", name: "First Jersey (White)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", limited: true, pieces: 100, tone: "dark", img: "/img/p-95231e6217.webp", img2: "/img/p-f6f89a46dc.webp", desc: "Official tricolour jersey. Breathable match-day fabric." },
+      { id: "jersey-black", name: "Second Jersey (Black)", price: 600, active: true, custom: true, sizes: SIZES, soldout: [], mrp: 0, tag: "", limited: true, pieces: 100, tone: "light", img: "/img/p-9a139f6735.webp", img2: "/img/p-c6bbff9bc3.webp", desc: "The black away kit with the tricolour trim." }
     ]
   };
   var QR_IMG = "/img/upi-qr.jpg";
@@ -43,7 +43,7 @@
   var ERR = {
     shop_closed: "The shop is closed for new orders right now.", bad_name: "Enter your full name.", bad_phone: "Enter a valid 10-digit Indian mobile number.",
     bad_email: "That email does not look right. Leave it empty or fix it.", bad_address: "Enter your full address, city and state.", bad_pin: "Enter a valid 6-digit PIN code.",
-    bad_items: "Something in your cart is no longer available. Remove it and try again.", bad_size: "Choose a valid size.", sold_out: "That size just sold out. Choose another size.",
+    bad_items: "Something in your cart is no longer available. Remove it and try again.", bad_size: "Choose a valid size.", sold_out: "That size just sold out. Choose another size.", no_stock: "Limited edition: not enough pieces left. Lower the quantity or choose another jersey.",
     bad_print: "Name can use letters, numbers, space and dot (12 max). Number can be 0 to 99.", too_many: "Too many orders from this number in the last hour. Try again later.",
     bad_utr: "Enter the UTR / reference number from your UPI app (8 to 22 letters or digits).", utr_used: "That payment reference is already used on another order. Check it and try again.",
     not_found: "We could not find an order with that code and phone number.", locked: "This order can no longer be changed.", try_again: "Please try again."
@@ -69,7 +69,7 @@
       o.items.push({ id: String(x.id).slice(0, 40), name: String(x.name || "Jersey").slice(0, 80), price: Math.max(0, Math.round(+x.price || 0)), mrp: Math.max(0, Math.round(+x.mrp || 0)),
         custom: x.custom !== false, sizes: Array.isArray(x.sizes) ? x.sizes.map(String).slice(0, 12) : [], soldout: Array.isArray(x.soldout) ? x.soldout.map(String) : [],
         tone: x.tone === "light" ? "light" : (x.tone === "dark" ? "dark" : (/black/i.test(x.id + x.name) ? "light" : "dark")),
-        img: safeImg(x.img), img2: safeImg(x.img2), desc: String(x.desc || "").slice(0, 240), tag: String(x.tag || "").slice(0, 20), active: true });
+        img: safeImg(x.img), img2: safeImg(x.img2), desc: String(x.desc || "").slice(0, 240), tag: String(x.tag || "").slice(0, 20), limited: x.limited === true, pieces: Math.max(0, Math.round(+x.pieces || 0)), left: null, active: true });
     });
     return o;
   }
@@ -80,21 +80,33 @@
       .catch(function () { return DEFAULT; });
   }
 
+  /* ---------- limited pieces ---------- */
+  /* pieces left per limited jersey, counted in the database (supabase shop_stock). null = unlimited / unknown. */
+  function loadStock() {
+    return fetch(SB + "/rest/v1/rpc/shop_stock", { method: "POST", cache: "no-store", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (m) { CFG.items.forEach(function (it) { it.left = (it.pieces > 0 && m && typeof m[it.id] === "number") ? Math.max(0, m[it.id]) : (it.pieces > 0 ? it.pieces : null); }); })
+      .catch(function () { CFG.items.forEach(function (it) { it.left = it.pieces > 0 ? it.pieces : null; }); });
+  }
+  function inCart(id) { var n = 0; cart.forEach(function (l) { if (l.id === id) n += l.qty; }); return n; }
+  function maxQty(it) { return it.left == null ? 10 : Math.max(0, Math.min(10, it.left - inCart(it.id))); }
+  function leftTxt(it) { return it.left == null ? "" : (it.left <= 0 ? "Sold out" : "Only " + it.left + " left"); }
+
   /* ---------- catalogue view ---------- */
   function renderCat() {
     $("closed").hidden = CFG.open;
     var box = $("cat"); box.textContent = "";
     if (!CFG.items.length) { var m = d.createElement("div"); m.className = "msg"; m.textContent = "No jerseys are on sale right now. Please check back soon."; box.appendChild(m); }
     CFG.items.forEach(function (it) {
-      var out = it.sizes.length && it.sizes.every(function (s) { return it.soldout.indexOf(s) >= 0; });
+      var out = (it.sizes.length && it.sizes.every(function (s) { return it.soldout.indexOf(s) >= 0; })) || (it.left != null && it.left <= 0);
       var c = d.createElement("article"); c.className = "jc" + (out ? " off" : "");
       var im = d.createElement("button"); im.type = "button"; im.className = "jim"; im.setAttribute("aria-label", "Choose size for " + it.name);
       if (it.img) im.insertAdjacentHTML("beforeend", '<img class="fr" src="' + esc(it.img) + '" alt="' + esc(it.name) + ' front" loading="lazy" decoding="async">');
       if (it.img2) im.insertAdjacentHTML("beforeend", '<img class="bk" src="' + esc(it.img2) + '" alt="" loading="lazy" decoding="async">');
-      if (it.tag || out) im.insertAdjacentHTML("beforeend", '<span class="tg">' + esc(out ? "Sold out" : it.tag) + "</span>");
+      if (it.tag || out || it.limited) im.insertAdjacentHTML("beforeend", '<span class="tg">' + esc(out ? "Sold out" : (it.limited ? "Limited edition" : it.tag)) + "</span>");
       var b = d.createElement("div"); b.className = "jb";
       b.insertAdjacentHTML("beforeend", "<h3>" + esc(it.name) + "</h3>" + (it.desc ? "<p>" + esc(it.desc) + "</p>" : "") +
-        '<div class="pr"><b>' + inr(it.price) + "</b>" + (it.mrp > it.price ? "<s>" + inr(it.mrp) + "</s>" : "") + '<span class="fd">Free delivery</span></div>');
+        '<div class="pr"><b>' + inr(it.price) + "</b>" + (it.mrp > it.price ? "<s>" + inr(it.mrp) + "</s>" : "") + '<span class="fd">Free delivery</span></div>' + (it.limited || it.left != null ? '<p class="lt">' + (it.limited ? "Limited edition" : "") + (it.limited && it.left != null ? " · " : "") + esc(leftTxt(it)) + "</p>" : ""));
       var btn = d.createElement("button"); btn.type = "button"; btn.className = "b"; btn.textContent = out ? "Sold out" : "Choose size"; btn.disabled = out || !CFG.open;
       b.appendChild(btn); c.appendChild(im); c.appendChild(b); box.appendChild(c);
       var open = function () { if (!out && CFG.open) productSheet(it); };
@@ -128,9 +140,9 @@
   /* ---------- product sheet ---------- */
   function productSheet(it) {
     var qs0 = new URLSearchParams(location.search), q0 = +qs0.get("qty") || 1, s0 = qs0.get("size") || "", n0 = (qs0.get("name") || "").toUpperCase().replace(/[^A-Z0-9 .]/g, "").slice(0, 12);
-    var st = { size: it.sizes.length === 1 ? it.sizes[0] : (it.sizes.indexOf(s0) >= 0 && it.soldout.indexOf(s0) < 0 ? s0 : ""), qty: Math.max(1, Math.min(10, q0)), pname: it.custom ? n0 : "", pnum: "" };
+    var st = { size: it.sizes.length === 1 ? it.sizes[0] : (it.sizes.indexOf(s0) >= 0 && it.soldout.indexOf(s0) < 0 ? s0 : ""), qty: Math.max(1, Math.min(Math.max(1, maxQty(it)), q0)), pname: it.custom ? n0 : "", pnum: "" };
     var pp = +CFG.print_price || 0;
-    var html = '<h2 id="sh-t">' + esc(it.name) + "</h2><p class=\"sub\">" + inr(it.price) + " each · Free delivery" + (it.custom && pp ? " · name and number +" + inr(pp) : "") + "</p>" +
+    var html = '<h2 id="sh-t">' + esc(it.name) + "</h2><p class=\"sub\">" + inr(it.price) + " each · Free delivery" + (it.custom && pp ? " · name and number +" + inr(pp) : "") + "</p>" + (it.limited || it.left != null ? '<p class="lt">' + (it.limited ? "Limited edition" : "") + (it.limited && it.left != null ? " · " : "") + esc(leftTxt(it)) + "</p>" : "") +
       '<div class="pv"><div class="pvi">' + (it.img2 || it.img ? '<img src="' + esc(it.img2 || it.img) + '" alt="">' : "") +
       '<div class="pvp" id="pvp" style="color:' + (it.tone === "light" ? "#f4f4f4" : "#16181f") + '"><span id="pvn"></span><em id="pvm"></em></div></div>' +
       "<div>" + (it.sizes.length ? '<span class="lbl" id="szl">Size</span><div class="chips" role="group" aria-labelledby="szl" id="szc"></div>' : "") +
@@ -153,13 +165,15 @@
     }
     if (szc) szc.addEventListener("click", function (e) { var b = e.target.closest("button[data-s]"); if (!b || b.disabled) return; st.size = b.dataset.s; $("pe").textContent = ""; paint(); });
     $("qm").addEventListener("click", function () { if (st.qty > 1) { st.qty--; paint(); } });
-    $("qp").addEventListener("click", function () { if (st.qty < 10) { st.qty++; paint(); } });
+    $("qp").addEventListener("click", function () { if (st.qty < maxQty(it)) { st.qty++; paint(); } else if (it.left != null && st.qty >= it.left) { $("pe").textContent = "Only " + it.left + " pieces left of this limited edition."; } });
     if ($("pn")) {
       $("pn").addEventListener("input", function () { this.value = this.value.replace(/[^A-Za-z0-9 .]/g, "").toUpperCase(); st.pname = this.value.trim(); paint(); });
       $("pm").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 2); st.pnum = this.value; paint(); });
     }
     $("add").addEventListener("click", function () {
       if (it.sizes.length && !st.size) { $("pe").textContent = "Please choose a size first."; return; }
+      if (maxQty(it) < 1) { $("pe").textContent = "No pieces left of this limited edition."; return; }
+      if (st.qty > maxQty(it)) st.qty = maxQty(it);
       var key = function (l) { return [l.id, l.size, l.pname, l.pnum].join("|"); }, nl = { id: it.id, size: st.size, qty: st.qty, pname: st.pname, pnum: st.pnum }, hit = null;
       cart.forEach(function (l) { if (key(l) === key(nl)) hit = l; });
       if (hit) hit.qty = Math.min(10, hit.qty + nl.qty); else cart.push(nl);
@@ -302,8 +316,8 @@
   /* ---------- boot ---------- */
   cart = (lsGet(LS_CART, []) || []).filter(function (l) { return l && typeof l.id === "string" && l.qty > 0 && l.qty <= 10; }).map(function (l) { return { id: l.id, size: String(l.size || ""), qty: l.qty | 0, pname: String(l.pname || ""), pnum: String(l.pnum || "") }; });
   ORD = lsGet(LS_ORD, null); if (ORD && (!ORD.code || Date.now() - (ORD.at || 0) > 3 * 864e5)) { ORD = null; lsSet(LS_ORD, null); }
-  loadCfg().then(function (c) {
-    CFG = c; $("fine").textContent = CFG.note || "Prices are in Indian rupees. Name and number printing is made to order. Questions? Message us on WhatsApp with your order code.";
+  loadCfg().then(function (c) { CFG = c; return loadStock(); }).then(function () {
+    var c = CFG; $("fine").textContent = CFG.note || "Prices are in Indian rupees. Name and number printing is made to order. Questions? Message us on WhatsApp with your order code.";
     renderCat(); resumeBar();
     var qs = new URLSearchParams(location.search), want = qs.get("item");
     if (want && CFG.open) { var it = find(want); if (it) {

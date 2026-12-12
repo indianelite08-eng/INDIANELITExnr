@@ -37,8 +37,8 @@
       var j = null; try { j = a && a[0] && JSON.parse(a[0].value); } catch (e) {}
       CFG = Object.assign({}, DEF, j || {}); CFG.ship = Object.assign({ flat: 0, free_over: 0 }, CFG.ship || {});
       if (!Array.isArray(CFG.items) || !CFG.items.length) CFG.items = [
-        { id: 'jersey-white', name: 'First Jersey (White)', price: 600, active: true, custom: true, sizes: ['S', 'M', 'L', 'XL', 'XXL'], soldout: [], tone: 'dark', img: '/img/p-95231e6217.webp', img2: '/img/p-f6f89a46dc.webp', desc: 'Official tricolour jersey. Breathable match-day fabric.' },
-        { id: 'jersey-black', name: 'Second Jersey (Black)', price: 600, active: true, custom: true, sizes: ['S', 'M', 'L', 'XL', 'XXL'], soldout: [], tone: 'light', img: '/img/p-9a139f6735.webp', img2: '/img/p-c6bbff9bc3.webp', desc: 'The black away kit with the tricolour trim.' }];
+        { id: 'jersey-white', name: 'First Jersey (White)', price: 600, active: true, custom: true, limited: true, pieces: 100, sizes: ['S', 'M', 'L', 'XL', 'XXL'], soldout: [], tone: 'dark', img: '/img/p-95231e6217.webp', img2: '/img/p-f6f89a46dc.webp', desc: 'Official tricolour jersey. Breathable match-day fabric.' },
+        { id: 'jersey-black', name: 'Second Jersey (Black)', price: 600, active: true, custom: true, limited: true, pieces: 100, sizes: ['S', 'M', 'L', 'XL', 'XXL'], soldout: [], tone: 'light', img: '/img/p-9a139f6735.webp', img2: '/img/p-c6bbff9bc3.webp', desc: 'The black away kit with the tricolour trim.' }];
     });
   }
   function loadOrders() { return jf('shop_orders?select=*&order=created_at.desc&limit=400').then(function (r) { ORD = r || []; }); }
@@ -114,13 +114,20 @@
     h += '<div class="row" style="margin-top:12px"><button class="btn" data-jy="savecfg" type="button">Save shop</button><span class="muted sm-t">Live for visitors the moment you save. No deploy needed.</span></div>';
     $('jy-body').innerHTML = h;
   }
+  function piecesNote(it) {
+    var n = +it.pieces || 0; if (!n) return 'No limit. Buyers see no “pieces left” count.';
+    var used = 0; try { (typeof ORD !== 'undefined' && ORD || []).forEach(function (o) { if (['paid_submitted', 'confirmed', 'shipped', 'delivered'].indexOf(o.status) < 0) return; (o.items || []).forEach(function (l) { if (l.id === it.id) used += +l.qty || 0; }); }); } catch (e) {}
+    return 'Sold or paid so far: ' + used + ' · about ' + Math.max(0, n - used) + ' left. When the pieces run out the jersey shows “Sold out” and the database refuses more orders. Cancel or refund an order to free its pieces.';
+  }
   function itemRow(it, i) {
     var sizes = (it.sizes || []).join(', ');
     return '<div class="card" style="margin-top:12px;background:rgba(255,255,255,.03)" data-i="' + i + '"><div class="grid" style="gap:12px">' +
       '<div><label>Name</label><input data-k="name" value="' + esc(it.name) + '" maxlength="80"></div><div><label>Price (₹)</label><input data-k="price" type="number" min="0" value="' + (+it.price || 0) + '"></div>' +
       '<div><label>Old price to strike out (optional)</label><input data-k="mrp" type="number" min="0" value="' + (+it.mrp || 0) + '"></div><div><label>Badge (optional)</label><input data-k="tag" maxlength="20" value="' + esc(it.tag || '') + '" placeholder="New"></div>' +
       '<div><label>Sizes (comma separated)</label><input data-k="sizes" value="' + esc(sizes) + '" placeholder="S, M, L, XL, XXL"><div class="muted sm-t">Leave empty for one-size items.</div></div>' +
-      '<div><label>Sold-out sizes</label><input data-k="soldout" value="' + esc((it.soldout || []).join(', ')) + '" placeholder="XL, XXL"></div></div>' +
+      '<div><label>Sold-out sizes</label><input data-k="soldout" value="' + esc((it.soldout || []).join(', ')) + '" placeholder="XL, XXL"></div>' +
+      '<div><label>Limited edition</label><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-k="limited"' + (it.limited ? ' checked' : '') + ' style="width:auto"> Show the “Limited edition” badge</label></div>' +
+      '<div><label>Limited pieces (total made, 0 = no limit)</label><input data-k="pieces" type="number" min="0" value="' + (+it.pieces || 0) + '"><div class="muted sm-t">' + piecesNote(it) + '</div></div></div>' +
       '<div style="margin-top:12px"><label>Description</label><input data-k="desc" maxlength="240" value="' + esc(it.desc || '') + '"></div>' +
       '<div class="grid" style="gap:12px;margin-top:12px"><div><label>Front photo</label><div class="row" style="gap:8px"><input data-k="img" value="' + esc(it.img || '') + '" placeholder="https://… or /img/…"><label class="btn o sm" style="margin:0;cursor:pointer">Upload<input type="file" accept="image/*" data-up="img" hidden></label></div></div>' +
       '<div><label>Back photo</label><div class="row" style="gap:8px"><input data-k="img2" value="' + esc(it.img2 || '') + '" placeholder="https://… or /img/…"><label class="btn o sm" style="margin:0;cursor:pointer">Upload<input type="file" accept="image/*" data-up="img2" hidden></label></div></div></div>' +
@@ -136,7 +143,7 @@
       var list = function (s) { return String(s).split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).slice(0, 12); };
       var i = +r.getAttribute('data-i'), old = CFG.items[i] || {}, name = v('name') || 'Jersey';
       out.push({ id: old.id || slug(name) + '-' + Math.random().toString(36).slice(2, 5), name: name, price: Math.max(0, Math.round(+v('price') || 0)), mrp: Math.max(0, Math.round(+v('mrp') || 0)), tag: v('tag'),
-        sizes: list(v('sizes')), soldout: list(v('soldout')), desc: v('desc'), img: v('img'), img2: v('img2'), custom: !!v('custom'), active: !!v('active'), tone: v('tone') === 'light' ? 'light' : 'dark' });
+        sizes: list(v('sizes')), soldout: list(v('soldout')), desc: v('desc'), img: v('img'), img2: v('img2'), custom: !!v('custom'), active: !!v('active'), limited: !!v('limited') || (+v('pieces') > 0), pieces: Math.max(0, Math.round(+v('pieces') || 0)), tone: v('tone') === 'light' ? 'light' : 'dark' });
     });
     return out;
   }

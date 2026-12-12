@@ -215,3 +215,6 @@ main>section:not(#a):not(:target){content-visibility:auto;contain-intrinsic-size
 html:root[data-accent="lastwave"][data-theme],html:root:root[data-accent="lastwave"]{--bt:#012226;--acr:198,241,0;--ac:#c6f100;--ac2:#e3ff6b;--ach:#c6f100;--ac2h:#e3ff6b;--ie-or:#c6f100;--ie-or2:#e3ff6b;--ie-grad:linear-gradient(120deg,#c6f100,#e3ff6b);--gt-rgb:198,241,0;--gt2-rgb:1,86,96;--gt3-rgb:227,255,107;--gt-bg1:#061515;--gt-bg2:#030b0b;--gt-acc:#c6f100;--gt-acc2:#e3ff6b}
 html[data-accent="lastwave"] body{background-color:#030b0b}
 html[data-accent="lastwave"] .ie-reg,html[data-accent="lastwave"] header.bh .ie-reg,html[data-accent="lastwave"] #hd .ie-reg{color:#012226!important;text-shadow:none}
+
+.ltd{margin:2px 0 10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,106,0,.14);color:var(--ac,#ff8f1f);font:800 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.ltd[hidden]{display:none}

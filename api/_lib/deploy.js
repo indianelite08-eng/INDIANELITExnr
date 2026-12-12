@@ -20,7 +20,20 @@ export const handler = async (event) => {
   if (!(await isOwner(event.headers.authorization || event.headers.Authorization))) return json(403, { error: 'Owner login required.' });
   if (event.httpMethod === 'POST') {
     const hook = hookUrl();
-    if (!hook) return json(503, { error: 'Publishing is not connected yet. Add a Deploy Hook URL as BUILD_HOOK_URL in your host settings (steps are in the Publish tab). Content edits are already live without it.', how: HOW });
+    if (!hook && process.env.VERCEL_TOKEN && process.env.VERCEL_PROJECT_ID) {
+      // No Deploy Hook: redeploy the latest production deployment with the Vercel API instead.
+      const vt = process.env.VERCEL_TOKEN, vp = process.env.VERCEL_PROJECT_ID, team = process.env.VERCEL_TEAM_ID ? `&teamId=${encodeURIComponent(process.env.VERCEL_TEAM_ID)}` : '';
+      try {
+        const l = await fetch(`https://api.vercel.com/v6/deployments?projectId=${encodeURIComponent(vp)}&target=production&limit=1${team}`, { headers: { Authorization: `Bearer ${vt}` } });
+        if (!l.ok) return json(502, { error: 'Vercel API ' + l.status + '. Check VERCEL_TOKEN and VERCEL_PROJECT_ID.', how: HOW });
+        const last = ((await l.json()).deployments || [])[0];
+        if (!last) return json(502, { error: 'No earlier deployment found to rebuild. Deploy once from Vercel first.', how: HOW });
+        const r = await fetch(`https://api.vercel.com/v13/deployments?forceNew=1${team}`, { method: 'POST', headers: { Authorization: `Bearer ${vt}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ name: last.name, deploymentId: last.uid, target: 'production' }) });
+        return r.ok ? json(200, { ok: true, message: 'Rebuild started on Vercel. Code and design changes are live in about a minute.' })
+          : json(502, { error: 'Vercel refused the rebuild (' + r.status + '). Check that VERCEL_TOKEN can deploy this project.', how: HOW });
+      } catch (e) { return json(502, { error: 'Could not reach Vercel. Try again in a moment.' }); }
+    }
+    if (!hook) return json(503, { error: 'Publishing is not connected yet. Add a Deploy Hook URL as BUILD_HOOK_URL (or VERCEL_TOKEN + VERCEL_PROJECT_ID) in your host settings (steps are in the Publish tab). Content edits are already live without it.', how: HOW });
     if (!/^https:\/\//i.test(hook)) return json(503, { error: 'BUILD_HOOK_URL must start with https:// . Paste the full Deploy Hook URL.', how: HOW });
     let r;
     try { r = await fetch(hook, { method: 'POST' }); } catch (e) { return json(502, { error: 'Could not reach the deploy hook. Check the URL and try again.' }); }
