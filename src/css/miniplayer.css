@@ -164,3 +164,11 @@ html[data-accent="lastwave"] .lwp-bg::after{background:linear-gradient(180deg,rg
 
 /* active tabs / pills: dark text on lime */
 html[data-accent="lastwave"] .lw-tabs>button.on,html[data-accent="lastwave"] .lw-tabs>a.on,html[data-accent="lastwave"] .lw-tabs>.ch.on{color:#012226!important;text-shadow:none!important}
+
+/* up-next line under the song title (expanded card) */
+.lwp-mt small.lwp-up{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--ac2)}
+.lwp-mt small.lwp-up:empty{display:none}
+/* the colour change follows the song smoothly */
+.lwp-play,.lwp-playm,.lwp-addb{transition:background .4s,transform .3s var(--sp),filter .2s,border-radius .45s var(--sp)}
+
+.lwp-playm,.lwp-play,.lwp-addb{color:var(--mp-on,#012226)}

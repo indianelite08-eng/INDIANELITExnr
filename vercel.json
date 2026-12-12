@@ -232,7 +232,7 @@
       "permanent": true
     }
   ],
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && node --test tests/static.test.mjs tests/push.test.mjs",
   "installCommand": "npm install",
   "framework": null
 }

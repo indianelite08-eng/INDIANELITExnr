@@ -57,7 +57,7 @@
     '<section class="mp-now" aria-label="Now playing">' +
     '<div class="mp-stage"><div class="mp-art"><img alt="" id="mp-cover" width="640" height="640" decoding="async"></div>' +
     '<div class="mp-yt" id="mp-ytbox" hidden><div id="mp-yt"></div></div></div>' +
-    '<div class="mp-meta"><h2 id="mp-title" aria-live="polite">Nothing playing</h2><p id="mp-artist"></p></div>' +
+    '<div class="mp-meta"><h2 id="mp-title" aria-live="polite">Nothing playing</h2><p id="mp-artist"></p><p id="mp-next"></p></div>' +
     '<div class="mp-seek"><canvas id="mp-wave" tabindex="0" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>' +
     '<div class="mp-times"><span id="mp-t0">0:00</span><span id="mp-t1">0:00</span></div></div>' +
     '<div class="mp-ctl">' +
@@ -70,6 +70,7 @@
     '<div class="mp-vol"><button type="button" class="mp-b sm" id="mp-mu" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>' +
     '<input type="range" id="mp-vl" min="0" max="100" step="1" aria-label="Volume"></div>' +
     '<div class="mp-extra"><button type="button" class="mp-pill" id="mp-sp" aria-label="Playback speed: 1x" title="Playback speed">1\u00d7</button>' +
+    '<button type="button" class="mp-pill" id="mp-lk" aria-pressed="false">Like</button><button type="button" class="mp-pill" id="mp-share">Share</button>' +
     '<button type="button" class="mp-pill" id="mp-sl" aria-label="Sleep timer: off" title="Sleep timer">Sleep: off</button></div>' +
     '<p class="mp-note" id="mp-msg" role="status"></p>' +
     '<p class="mp-keys"><kbd>Space</kbd> play \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> seek 5s \u00b7 <kbd>\u2191</kbd><kbd>\u2193</kbd> volume \u00b7 <kbd>N</kbd> next \u00b7 <kbd>P</kbd> previous \u00b7 <kbd>M</kbd> mute \u00b7 <kbd>S</kbd> shuffle \u00b7 <kbd>R</kbd> repeat</p>' +
@@ -77,7 +78,7 @@
     '<section class="mp-side" aria-label="Playlist">' +
     '<form class="mp-search" id="mp-search" role="search" autocomplete="off"><input id="mp-sq" type="search" placeholder="Search any song on YouTube\u2026" aria-label="Search songs" maxlength="100" enterkeyhint="search"><button type="submit" class="btn" id="mp-sgo">Search</button></form>' +
     '<div class="mp-sr" id="mp-sr" hidden></div>' +
-    '<div class="tabs" id="mp-tabs"><button type="button" class="on" data-t="team">Team playlist <em id="mp-n0">0</em></button><button type="button" data-t="mine">My tracks <em id="mp-n1">0</em></button></div>' +
+    '<div class="tabs" id="mp-tabs"><button type="button" class="on" data-t="team">Team playlist <em id="mp-n0">0</em></button><button type="button" data-t="mine">My tracks <em id="mp-n1">0</em></button><button type="button" data-t="fav">Liked <em id="mp-n2">0</em></button></div>' +
     '<ol class="mp-q" id="mp-q"></ol>' +
     '<button type="button" class="mp-clear" id="mp-clr" hidden>Remove all my tracks</button>' +
     '<div class="mp-drop" id="mp-drop"><b>Play files from your device</b><span>Drop audio files anywhere on this page, or choose them. They stay in this browser and are never uploaded.</span>' +
@@ -266,17 +267,19 @@
     cover.onerror = function () { cover.onerror = null; cover.src = LOGO; };
     var art = d.getElementById("lw-art");
     if (art) { var u = t && t.cover ? t.cover : ""; u = u && /^https:\/\/[^\s"'()]+$|^\/[A-Za-z0-9._\-\/]+$/.test(u) ? 'url("' + u + '")' : ""; if (u) art.style.setProperty("--lw-cover", u); else art.style.removeProperty("--lw-cover"); }
+    upNext();
     d.title = (t ? t.title + " · " : "") + "Elite Player · Indian Elite";
   }
   function renderQueue() {
-    var list = S.tab === "team" ? team : mine;
+    var list = S.tab === "team" ? team : S.tab === "fav" ? S.list.filter(isFav) : mine;
+    $("#mp-n2").textContent = S.list.filter(isFav).length; upNext();
     qEl.textContent = "";
     $("#mp-clr").hidden = !(S.tab === "mine" && mine.length > 1);
     $("#mp-n0").textContent = team.length; $("#mp-n1").textContent = mine.length;
     if (!list.length) {
       var li = el("li", "mp-empty");
-      li.appendChild(el("b", "", S.tab === "team" ? "No team tracks yet" : "You have not added any tracks"));
-      li.appendChild(el("span", "", S.tab === "team" ? "The team playlist is managed by Indian Elite. Meanwhile, play your own files or links from below." : "Choose audio files from your device, or paste a YouTube or https audio link below."));
+      li.appendChild(el("b", "", S.tab === "fav" ? "Tap the heart on a track to keep it here" : S.tab === "team" ? "No team tracks yet" : "You have not added any tracks"));
+      if (S.tab !== "fav") li.appendChild(el("span", "", S.tab === "team" ? "The team playlist is managed by Indian Elite. Meanwhile, play your own files or links from below." : "Choose audio files from your device, or paste a YouTube or https audio link below."));
       qEl.appendChild(li); return;
     }
     list.forEach(function (t, n) {
@@ -287,6 +290,8 @@
       var eq = el("span", "mp-eq"); eq.setAttribute("aria-hidden", "true"); eq.innerHTML = "<i></i><i></i><i></i>";
       var tx = el("span", "mp-tx"); tx.appendChild(el("b", "", t.title)); tx.appendChild(el("small", "", t.artist || (t.yt ? "YouTube" : t.local ? "On this device" : "Audio")));
       b.appendChild(im); b.appendChild(eq); b.appendChild(tx); li.appendChild(b);
+      var hb = el("button", "mp-fav", isFav(t) ? "\u2665" : "\u2661"); hb.type = "button"; hb.setAttribute("aria-label", "Like " + t.title); hb.setAttribute("aria-pressed", String(isFav(t)));
+      hb.addEventListener("click", function (e) { e.stopPropagation(); like(t); }); li.appendChild(hb);
       if (t.mine) {
         var rm = el("button", "mp-rm"); rm.type = "button"; rm.setAttribute("aria-label", "Remove " + t.title); rm.title = "Remove"; rm.textContent = "\u00d7"; rm.setAttribute("data-rm", t.id); li.appendChild(rm);
       }
@@ -709,6 +714,34 @@ teamJson().then(function (j) {
     renderMeta(); renderQueue();
     try { adoptIsland(); } catch (e) {}
     handReady = true;
+  });
+  /* ---------- likes, up next, share ---------- */
+  function likes() { var a = lsGet("ie_likes", []); return Array.isArray(a) ? a : []; }
+  function isFav(t) { return likes().indexOf(t.id) >= 0; }
+  function like(t) {
+    if (!t) return;
+    var a = likes(), i = a.indexOf(t.id);
+    if (i < 0) a.push(t.id); else a.splice(i, 1);
+    lsSet("ie_likes", a); renderQueue(); say(i < 0 ? "Added to Liked" : "Removed from Liked");
+  }
+  function upNext() {
+    var n = $("#mp-next"), lk = $("#mp-lk"), t = cur(); if (!n || !lk) return;
+    var at = S.order.indexOf(S.i), x = S.repeat === 2 ? t : S.list[S.order[at + 1]] || (S.repeat === 1 ? S.list[S.order[0]] : null);
+    n.textContent = t && x ? "Up next: " + x.title : "";
+    var on = !!t && isFav(t); lk.textContent = on ? "Liked" : "Like"; lk.setAttribute("aria-pressed", String(on));
+  }
+  $("#mp-lk").addEventListener("click", function () { like(cur()); });
+  ["#mp-sh", "#mp-rp"].forEach(function (q) { $(q).addEventListener("click", upNext); });
+  $("#mp-share").addEventListener("click", function () {
+    var t = cur(); if (!t) return say("Pick a track first");
+    var url = t.yt ? "https://youtu.be/" + t.yt : location.origin + "/player.html";
+    var text = t.title + " \u00b7 Indian Elite";
+    if (navigator.share) navigator.share({ title: text, url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { say("Link copied"); }, function () { say("Could not copy the link"); });
+    else say(url, true);
+  });
+  d.addEventListener("keydown", function (e) {
+    if ((e.key === "l" || e.key === "L") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName)) like(cur());
   });
   window.ieMusic = { play: play, pause: pause, next: function () { step(1); }, prev: prev };
 })();

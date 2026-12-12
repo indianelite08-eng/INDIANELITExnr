@@ -93,7 +93,8 @@
     return (roomInfo.groups || []).filter(function (g) { return g.released && g.rooms && g.rooms.length }).map(function (g) {
       return '<div class="oi-room"><small>' + esc(g.grp) + (g.starts_at ? ' · ' + esc(g.starts_at) : '') + '</small>' + g.rooms.map(function (r) {
         return '<div class="oi-rm"><span>M' + esc(r.match) + (r.map ? ' · ' + esc(r.map) : '') + '</span><code>' + esc(r.room_id) + '</code><button type="button" class="oi-btn sm" data-oi="copy" data-v="' + esc(r.room_id) + '">Copy ID</button>' +
-          (r.room_pw ? '<code>' + esc(r.room_pw) + '</code><button type="button" class="oi-btn sm" data-oi="copy" data-v="' + esc(r.room_pw) + '">Copy pw</button>' : '') + '</div>';
+          (r.room_pw ? '<code>' + esc(r.room_pw) + '</code><button type="button" class="oi-btn sm" data-oi="copy" data-v="' + esc(r.room_pw) + '">Copy pw</button>' : '') +
+          '<a class="oi-btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Indian Elite room, match ' + r.match + (r.map ? ' (' + r.map + ')' : '') + '\nID: ' + r.room_id + (r.room_pw ? '\nPassword: ' + r.room_pw : '')) + '">Send on WhatsApp</a></div>';
       }).join('') + '</div>';
     }).join('');
   }

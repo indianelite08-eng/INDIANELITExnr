@@ -131,3 +131,14 @@ html.v92 .mp-b:active,html.v92 .mp-pill:active{scale:.97}
 .mp-sra:disabled{color:var(--ac2);cursor:default}
 .mp-srn{margin:6px 4px;font-size:14px;line-height:1.5;color:#c9ccd5}
 .mp-srn.err{color:#ffb4a8}.mp-srn.busy{opacity:.8}
+
+/* record deck: the cover is a disc that turns while the song plays */
+.mp-stage:not(.is-yt){width:min(88%,380px);border-radius:50%;background:#000;box-shadow:0 0 0 10px #0d0d11,0 0 0 11px rgba(var(--acr),.55),0 34px 70px -20px rgba(var(--acr),.6);margin-block:12px 22px}
+.mp-stage:not(.is-yt) .mp-art{animation:mpSpin 14s linear infinite paused;border-radius:50%;overflow:hidden}
+.mp.playing .mp-stage:not(.is-yt) .mp-art{animation-play-state:running}
+.mp.playing .mp-stage:not(.is-yt) .mp-art img{animation:none}
+.mp-stage:not(.is-yt) .mp-art::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#050505 0 4%,var(--ac) 4.3% 6%,transparent 6.3% 58%,rgba(0,0,0,.35) 59%,transparent 60%),repeating-radial-gradient(circle,transparent 0 5px,rgba(0,0,0,.16) 6px)}
+#mp-next{font-size:.82rem;opacity:.7;margin:4px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-height:1.3em}
+.mp-fav{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.25rem;cursor:pointer}
+.mp-fav[aria-pressed=true],#mp-lk[aria-pressed=true]{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){.mp-stage .mp-art{animation:none!important}}

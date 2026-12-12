@@ -20,3 +20,73 @@
 html.ie-lite .v1-one *,html.ie-lite .v1-one{transition:none!important}
 @media (prefers-reduced-motion:reduce){.v1-one .oi-pill,.v1-one .oi-txt{transition:none!important}}
 @media print{.ie-isl.v1-one{display:none!important}}
+
+/* ===== Elite Island = Dynamic Island parity (same chrome as the Origin Island, finer morph, gestures; see the end of js/v1.js) ===== */
+.lwp-mini{border-color:rgba(255,255,255,.16);will-change:width,height;
+ transition:width .56s var(--sp),height .64s var(--sp),border-radius .5s var(--sp),transform .35s var(--sp),box-shadow .4s,border-color .2s}
+.lwp-mini:not(.x):hover{border-color:rgba(var(--acr,252,132,12),.7)}
+.lwp-mini:not(.x):active{transform:scale(.95)}
+.lwp-mini.x{border-color:rgba(255,255,255,.18);box-shadow:0 22px 60px -12px rgba(0,0,0,.85),0 0 34px -10px rgba(var(--acr),.5)}
+.lwp-mini.drag{transition:width .56s var(--sp),height .64s var(--sp),border-radius .5s var(--sp),box-shadow .4s;transform:translateY(var(--dy,0px)) scale(var(--ds,1))}
+.lwp-ic{touch-action:none;-webkit-user-select:none;user-select:none}
+.lwp-ix{touch-action:pan-y}
+.lwp-ms,.lwp-ms *{touch-action:pan-y}
+/* new track: the same little bounce the Origin Island gives a new alert */
+@keyframes lwpPing{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+html.lw-motion .lwp-mini.ping:not(.x){animation:lwpPing .9s cubic-bezier(.34,1.56,.64,1)}
+/* live activity ring: a soft breathing edge while the music plays */
+@keyframes lwpRing{0%,100%{opacity:.15}50%{opacity:.75}}
+html.lw-motion:not(.ie-lite) .lwp.is-play .lwp-mini:not(.x)::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(var(--acr),.9);pointer-events:none;animation:lwpRing 2.6s ease-in-out infinite}
+/* lite mode keeps the same morph, just without the blur layers and the breathing ring */
+html.ie-lite .lwp-ix,html.ie-lite .lwp-mini.x .lwp-ix,html.ie-lite .lwp-mini.x .lwp-ic{filter:none!important}
+
+/* ===== music + alert: leading dot + short trailing label beside the music bars ===== */
+.oi-ab{display:none}
+.v1-one[data-one="alert"] .oi-pill{gap:6px;padding:0 13px 0 11px;max-width:128px;overflow:hidden}
+.v1-one[data-one="alert"] .oi-txt{max-width:0;opacity:0;overflow:hidden}
+.v1-one[data-one="alert"] .oi-ab{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;animation:lwpIn .5s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)) both}
+.v1-one[data-one="alert"] .oi-dot{width:10px;height:10px}
+.v1-one[data-one="alert"] .oi-pill[data-k=room] .oi-dot{box-shadow:0 0 0 3px rgba(48,209,88,.22)}
+.v1-one[data-one="alert"] .oi-pill:hover,.v1-one[data-one="alert"] .oi-pill:focus-visible{max-width:min(78vw,340px)}
+.v1-one[data-one="alert"] .oi-pill:hover .oi-ab,.v1-one[data-one="alert"] .oi-pill:focus-visible .oi-ab{display:none}
+.v1-one[data-one="alert"] .oi-pill:hover .oi-txt,.v1-one[data-one="alert"] .oi-pill:focus-visible .oi-txt{max-width:260px;opacity:1}
+/* ===== Origin Island: drag up to close (same feel as the music card) ===== */
+.oi-panel.oi-fit{touch-action:none}
+.oi.on .oi-panel.drag{transition:none;transform:translateY(var(--dy,0px)) scale(var(--ds,1))}
+
+/* ===== One shared island panel =====
+   The status panel now opens from the SAME spot, with the SAME black shape, size, border, shadow, radius and spring as the music card.
+   While it is open the capsule steps out of the way, so Status <-> Music reads as one island changing shape (the older shape shrinks while the new one grows from it). */
+.ie-isl .oi-panel{top:0;margin-top:0;z-index:5;width:min(calc(100vw - 24px),372px);border-radius:34px;border-color:rgba(255,255,255,.18);
+ box-shadow:0 22px 60px -12px rgba(0,0,0,.85),0 0 34px -10px rgba(var(--acr,252,132,12),.5);padding:16px 16px 14px;
+ transform-origin:50% 0;transform:scale(.4,.16);opacity:0;
+ transition:transform .6s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),opacity .2s ease}
+header .ie-isl .oi-panel{top:5px}
+.ie-isl .oi.on .oi-panel{transform:none;opacity:1}
+.ie-isl .oi-panel>*{opacity:0;filter:blur(8px);transform:scale(.94);transform-origin:50% 0;transition:opacity .15s ease,filter .15s ease,transform .2s ease}
+.ie-isl .oi.on .oi-panel>*{opacity:1;filter:none;transform:none;transition:opacity .35s ease .12s,filter .35s ease .12s,transform .55s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)) .08s}
+/* the capsule fades out under the growing shape, and comes back when it closes */
+.ie-isl .oi-pill{transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,border-color .2s,max-width .5s cubic-bezier(.34,1.3,.64,1),padding .4s ease}
+.ie-isl .oi.on .oi-pill{opacity:0;pointer-events:none;transform:scale(.8)}
+.ie-isl:has(.oi.on) .lwp-mini:not(.x){opacity:0;transform:scale(.8);pointer-events:none}
+.ie-isl .lwp-mini{transition:width .56s var(--sp,var(--lw-ease)),height .64s var(--sp,var(--lw-ease)),border-radius .5s var(--sp,var(--lw-ease)),transform .35s var(--sp,var(--lw-ease)),box-shadow .4s,border-color .2s,opacity .2s ease}
+/* lite mode / low-end: same shape-morph, only the cheap properties (no blur, no ring); real "reduce motion" still switches everything off */
+html.ie-lite .ie-isl .oi-panel{transition:transform .42s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),opacity .18s ease!important}
+html.ie-lite .ie-isl .oi-panel>*{filter:none!important;transform:none!important;transition:opacity .2s ease!important}
+html.ie-lite .v1-one .lwp-mini{transition:width .45s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),height .5s var(--lw-ease,cubic-bezier(.34,1.45,.64,1)),border-radius .4s ease,opacity .2s ease!important}
+@media (prefers-reduced-motion:reduce){
+ .ie-isl .oi-panel,.ie-isl .oi-panel>*,.ie-isl .lwp-mini{transition:none!important}
+}
+
+/* touch phones: the Origin Island panel closes like the music card (swipe up / tap outside), so the round close button steps aside and a grab bar shows.
+   It stays for keyboard, mouse and screen readers (visually hidden on touch, still focusable by assistive tech). */
+@media (hover:none) and (pointer:coarse){
+ .ie-isl .oi-h [data-oi="close"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+ .ie-isl .oi-panel::before{content:"";position:sticky;display:block;top:-6px;width:38px;height:4px;margin:-8px auto 8px;border-radius:2px;background:rgba(255,255,255,.28)}
+}
+
+/* one surface (js/v1.js skinInit): the parts go clear and the shape behind them does the morphing */
+.ie-isl.one-skin{isolation:isolate}
+.ie-skin{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;background:#050507;border:1px solid rgba(255,255,255,.16);box-sizing:border-box;box-shadow:0 14px 40px -12px rgba(0,0,0,.8)}
+.ie-isl.one-skin .oi-pill,.ie-isl.one-skin .lwp-mini,.ie-isl.one-skin .oi-panel{background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.ie-isl.one-skin .lwp-mini::before{display:none}

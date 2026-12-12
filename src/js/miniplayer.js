@@ -290,6 +290,11 @@
       else { img.hidden = true; img.removeAttribute("data-id"); }
     });
     $(".lwp-ico").classList.toggle("has", !!t);
+    var up = $(".lwp-up");
+    if (!up) { up = d.createElement("small"); up.className = "lwp-up"; $(".lwp-mt").appendChild(up); }
+    var nx = S.q.length > 1 ? S.q[(S.i + 1) % S.q.length] : null;
+    up.textContent = t && S.q.length ? (S.i + 1) + " of " + S.q.length + (nx ? " · Next: " + (nx.t || "Track " + (((S.i + 1) % S.q.length) + 1)) : "") : "";
+    tint(t && t.id);
     $(".lwp-bg").style.backgroundImage = t ? "url(" + thumb(t.id, "hqdefault") + ")" : "";
     mini.classList.toggle("x", exp); syncHost();
     $(".lwp-ic").setAttribute("aria-expanded", exp ? "true" : "false");
@@ -303,6 +308,50 @@
     paintQueue();
     drawAll();
   }
+  /* ---------- artwork colour: the glow, play button and wave take the colour of the song's thumbnail (Apple Music style) ---------- */
+  var tintCache = {}, tintId = null;
+  var tw = 0, curA = null, curB = null;
+  function parseCol(v) { try { var e = d.createElement("i"); e.style.color = (v || "").trim(); if (!e.style.color) return null; d.body.appendChild(e); var m = getComputedStyle(e).color.match(/\d+(\.\d+)?/g); e.remove(); return m ? [+m[0], +m[1], +m[2]] : null; } catch (er) { return null; } }
+  function setCols(a, b) { var lum = (.2126 * (a[0] + b[0]) + .7152 * (a[1] + b[1]) + .0722 * (a[2] + b[2])) / 510; root.style.setProperty("--mp-on", lum > .4 ? "#051014" : "#fff"); var ra = a.map(Math.round); root.style.setProperty("--ac", "rgb(" + ra + ")"); root.style.setProperty("--ac2", "rgb(" + b.map(Math.round) + ")"); root.style.setProperty("--acr", ra.join(",")); }
+  function applyTint(c) {
+    cancelAnimationFrame(tw);
+    if (!c) { curA = curB = null; ["--ac", "--ac2", "--acr"].forEach(function (k) { root.style.removeProperty(k); }); readCols(); drawAll(); return; }
+    var cs = getComputedStyle(root), fa = curA || parseCol(cs.getPropertyValue("--ac")) || c.a, fb = curB || parseCol(cs.getPropertyValue("--ac2")) || c.b;
+    if (!motion() || R.classList.contains("ie-lite")) { setCols(c.a, c.b); curA = c.a; curB = c.b; readCols(); drawAll(); return; }
+    var t0 = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - k, 3);
+      setCols([0, 1, 2].map(function (n) { return fa[n] + (c.a[n] - fa[n]) * e; }), [0, 1, 2].map(function (n) { return fb[n] + (c.b[n] - fb[n]) * e; }));
+      readCols();
+      if (k < 1) tw = requestAnimationFrame(step); else { curA = c.a; curB = c.b; drawAll(); }
+    })(t0);
+  }
+  function tint(id) {
+    if (id === tintId) return; tintId = id;
+    try { var cn = navigator.connection; if (!id || (cn && cn.saveData) || localStorage.getItem("ie_tint") === "0") { applyTint(null); return; } } catch (e) {}
+    if (tintCache[id]) { applyTint(tintCache[id]); return; }
+    var im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = function () {
+      try {
+        var cv = d.createElement("canvas"); cv.width = 24; cv.height = 14; var cx = cv.getContext("2d", { willReadFrequently: true });
+        cx.drawImage(im, 0, 8, im.width, im.height - 16, 0, 0, 24, 14); // skip the letterbox bars of YouTube thumbnails
+        var px = cx.getImageData(0, 0, 24, 14).data, R0 = 0, G0 = 0, B0 = 0, W = 0;
+        for (var i = 0; i < px.length; i += 4) {
+          var r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0, w = sat * sat * (mx / 255) + .001;
+          R0 += r * w; G0 += g * w; B0 += b * w; W += w;
+        }
+        var r2 = R0 / W, g2 = G0 / W, b2 = B0 / W, h = rgb2hsl(r2, g2, b2);
+        if (h[1] < .18) { tintCache[id] = null; if (tintId === id) applyTint(null); return; } // grey / black-and-white art: keep the site accent
+        var c1 = hsl2rgb(h[0], Math.min(1, Math.max(.6, h[1])), .62), c2 = hsl2rgb(h[0], Math.min(1, Math.max(.55, h[1])), .78);
+        var out = { a: c1, b: c2 };
+        tintCache[id] = out; if (tintId === id) applyTint(out);
+      } catch (e) { /* canvas tainted or blocked: the site accent stays */ }
+    };
+    im.onerror = function () {};
+    im.src = thumb(id);
+  }
+  function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s2 = 0, dd = mx - mn; if (dd) { s2 = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h /= 6; } return [h, s2, l]; }
+  function hsl2rgb(h, s2, l) { function f(n) { var k = (n + h * 12) % 12, a = s2 * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); } return [f(0), f(8), f(4)]; }
   function paintQueue() {
     var ol = $(".lwp-q");
     $(".lwp-qn").textContent = S.q.length ? S.q.length + " track" + (S.q.length === 1 ? "" : "s") : "";
@@ -315,7 +364,7 @@
 
   /* ---------- wavy seek (the LastWave signature) ---------- */
   var phase = 0, amp = 0, col = ["#c6f100", "#e3ff6b"], raf = 0, lastFrame = 0;
-  function readCols() { try { var cs = getComputedStyle(R); col = [(cs.getPropertyValue("--ac") || col[0]).trim(), (cs.getPropertyValue("--ac2") || col[1]).trim()]; } catch (e) {} }
+  function readCols() { try { var cs = getComputedStyle(root); col = [(cs.getPropertyValue("--ac") || col[0]).trim(), (cs.getPropertyValue("--ac2") || col[1]).trim()]; } catch (e) {} }
   function fit(cv) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h) return false;
@@ -360,13 +409,18 @@
     raf = 0;
     if (d.hidden) return;
     var playing = isPlaying(), tgt = playing ? 3.4 : 0, anim = motion();
-    if (!anim && t - lastFrame < 250) { raf = requestAnimationFrame(frame); return; } // animations off: still wavy, but redraw only 4x/second
+    /* lite mode / low-end phones: the wave still moves, but drawn at ~12 frames a second (the eye reads it as smooth, the CPU stays cool).
+       Only a real "reduce motion" setting or the visitor's own animations-off switch keeps it still (redrawn 4x/second). */
+    var cheap = !anim && !reducedPref() && R.classList.contains("ie-lite") || anim && R.classList.contains("ie-lite");
+    var step = cheap ? 80 : anim ? 0 : 250;
+    if (step && t - lastFrame < step) { raf = requestAnimationFrame(frame); return; }
     lastFrame = t;
-    if (anim) { amp += (tgt - amp) * .12; phase += .13 * (.4 + amp / 3.4); } else amp = tgt;
+    if (anim || cheap) { var k = cheap ? .32 : .12; amp += (tgt - amp) * k; phase += (cheap ? .34 : .13) * (.4 + amp / 3.4); } else amp = tgt;
     poll(); drawAll();
     if (playing || amp > .05 || scrub) raf = requestAnimationFrame(frame);
     else { amp = 0; drawAll(); }
   }
+  function reducedPref() { try { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return true; return (JSON.parse(localStorage.getItem("ie_ctl") || "{}").anim === "off"); } catch (e) { return false; } }
   function tickStart() { if (!raf && !d.hidden) raf = requestAnimationFrame(frame); }
   function tickLoop() { clearInterval(iv); iv = setInterval(function () { if (isPlaying()) { poll(); if (d.hidden) drawAll(); } }, 1000); }
 
@@ -485,7 +539,10 @@
     R.classList.add("lwp-on");
     if (!window.ieAccent) $(".lwp-th").hidden = true; // colour themes not loaded on this page
     readCols(); paint(); tickLoop(); seedTeam();
-    if (S.q.length && S.play) ensureYT(); // lazy: only visitors who already used the player pay for the YouTube script
+    /* lazy: only visitors who already used the player pay for the YouTube script. On lite mode / Data Saver / slow networks it waits for the first tap
+       (the resume tap, which starts the song anyway), so a visitor who never touches the player downloads nothing from YouTube. */
+    var cn = navigator.connection || {}, lazy = R.classList.contains("ie-lite") || cn.saveData || /(^|-)[23]g$/.test(cn.effectiveType || "");
+    if (S.q.length && S.play && !lazy) ensureYT();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot); else boot();
 

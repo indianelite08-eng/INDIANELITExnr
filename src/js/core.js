@@ -71,6 +71,11 @@ window.ieMoreItems=[
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();dpr=e;window.ieCanInstall=1;document.dispatchEvent(new Event("ie-install"))});
 window.ieInstall=function(){if(dpr){dpr.prompt();dpr=null}else toast("On iPhone: tap Share, then Add to Home Screen")};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)window.ieCanInstall=1;
+(function(){try{var n=+localStorage.getItem("ie_visits")||0;if(!sessionStorage.getItem("ie_seen")){sessionStorage.setItem("ie_seen","1");localStorage.setItem("ie_visits",++n)}
+ if(n<2||localStorage.getItem("ie_noinstall"))return;
+ addEventListener("beforeinstallprompt",function(){if(document.getElementById("ie-inst"))return;var box=document.createElement("div");box.id="ie-inst";box.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;max-width:360px;margin:auto;display:flex;gap:8px;padding:10px;border-radius:16px;background:#111;color:#fff;border:1px solid #333";
+  [["Install the Indian Elite app",function(){window.ieInstall()}],["Not now",function(){localStorage.setItem("ie_noinstall","1")}]].forEach(function(x,i){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.style.cssText="min-height:44px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;"+(i?"background:none;color:#bbb":"flex:1;background:#fff;color:#111;font-weight:700");b.onclick=function(){x[1]();box.remove()};box.appendChild(b)});
+  document.body.appendChild(box)})}catch(e){}})();
 // modal helper
 function md(h){var o=E("div",{class:"ie-md"},'<div class="ie-mb">'+h+'</div>');o.onclick=function(e){if(e.target===o)o.remove()};d.body.appendChild(o);return o}
 addEventListener("keydown",function(e){if(e.key==="Escape"){d.querySelectorAll(".ie-md").forEach(function(x){x.remove()});tg(0)}});
