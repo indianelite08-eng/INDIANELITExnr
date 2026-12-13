@@ -36,3 +36,4 @@ html body>main>*:nth-child(2){animation-delay:.06s}html body>main>*:nth-child(3)
 
 /* one look only: colour switches are hidden */
 .ie-th,#ie-th,#thb,.lwp-th,[data-ie-theme],#tp,.tp-open{display:none!important}
+.ie-lm-d[hidden],.ie-lm-sc[hidden]{display:none!important}
