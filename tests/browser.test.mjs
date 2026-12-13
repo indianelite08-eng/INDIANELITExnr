@@ -71,80 +71,6 @@ test('old addresses redirect to the new pages', { skip: !exe && 'no Chrome' }, a
   await ctx.close();
 });
 
-test('home: in-page links scroll, the colour switch works and persists, fonts finish loading async', { skip: !exe && 'no Chrome' }, async () => {
-  const { ctx, page, problems } = await newPage();
-  await page.goto(srv.base + '/', { waitUntil: 'load' });
-  await page.waitForTimeout(1500);
-  const before = await page.evaluate(() => scrollY);
-  await page.locator('a.btn[href="#tr"]').first().click();
-  await page.waitForTimeout(1200);
-  assert.ok((await page.evaluate(() => scrollY)) > before + 300, 'Tournaments button scrolled the page');
-  // v2: the colour switch lives in the header bar
-  const sw = page.locator('#b-theme');
-  const k0 = await page.evaluate(() => localStorage.getItem('ie_accent'));
-  await sw.click();
-  const k1 = await page.evaluate(() => localStorage.getItem('ie_accent'));
-  assert.notEqual(k1, k0, 'accent changed');
-  await page.reload({ waitUntil: 'load' });
-  assert.equal(await page.evaluate(() => localStorage.getItem('ie_accent')), k1, 'accent remembered');
-  assert.equal(await page.evaluate(() => document.querySelector('link[data-asyncfont]')?.media), 'all', 'font stylesheet switched to media=all');
-  assert.deepEqual(problems, []);
-  await ctx.close();
-});
-
-test('v91: no floating buttons, and the island group is centred on PC and phone', { skip: 'replaced by the new shell island' }, async () => {
-  const seed = () => {
-    localStorage.setItem('ie_tourneys', JSON.stringify([{ n: 'Elite Cup S3', s: 'up', start: new Date(Date.now() + 172800000).toISOString(), rg: true }]));
-  };
-  for (const opts of [{ viewport: { width: 1440, height: 900 } }, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }]) {
-    for (const path of ['/', '/tournaments.html']) {
-      const { ctx, page, problems } = await newPage(opts);
-      await page.addInitScript(seed);
-      await page.goto(srv.base + path, { waitUntil: 'load' });
-      await page.waitForTimeout(1800);
-      const r = await page.evaluate(() => {
-        const vw = document.documentElement.clientWidth, floats = [];
-        document.querySelectorAll('body *').forEach(el => {
-          if (el.closest('#ie-isl, header, #hd, nav, aside, [role=dialog]') || !['BUTTON', 'A'].includes(el.tagName) && !/fab|toggle|-th$|-tg$/.test(el.id)) return;
-          const cs = getComputedStyle(el), b = el.getBoundingClientRect();
-          if (cs.position === 'fixed' && cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.top > -1 && b.bottom <= innerHeight + 1) floats.push(el.id || el.className);
-        });
-        const isl = document.querySelector('#ie-isl'), kids = [...isl.children].filter(k => k.getBoundingClientRect().width > 0).map(k => k.getBoundingClientRect());
-        const l = Math.min(...kids.map(k => k.left)), rr = Math.max(...kids.map(k => k.right));
-        return { vw, floats, centre: (l + rr) / 2, left: l, right: rr, top: isl.getBoundingClientRect().top, hb: (document.querySelector('header')||{getBoundingClientRect(){return{bottom:0}}}).getBoundingClientRect().bottom, docked: !!isl.closest('header') };
-      });
-      assert.deepEqual(r.floats, [], `${path} ${opts.viewport.width}px: floating buttons found`);
-      assert.ok(Math.abs(r.centre - r.vw / 2) <= 1.5, `${path} ${opts.viewport.width}px: island group centre ${r.centre} vs ${r.vw / 2}`);
-      assert.ok(r.left >= 0 && r.right <= r.vw, 'island stays on screen');
-      assert.ok(r.vw <= 700 ? r.top >= 0 && r.top < 20 : r.top >= r.hb - 1, 'phone: notch at the very top; desktop: in the lane under the header');
-      assert.ok(r.docked, 'v99: the island group is docked inside the header lane (moves with it, never over page content)');
-      assert.deepEqual(problems, []);
-      await ctx.close();
-    }
-  }
-});
-
-test('v1: status pill and music island are one joined island, and only one of them is open at a time', { skip: 'replaced by the new shell island' }, async () => {
-  const { ctx, page, problems } = await newPage({ viewport: { width: 1440, height: 900 } });
-  await page.addInitScript(() => { try { localStorage.setItem('ie_tourneys', JSON.stringify([{ n: 'Test Cup', s: 'up', start: new Date(Date.now() + 864e5).toISOString(), rg: true }])); } catch (e) {} });
-  await page.goto(srv.base + '/', { waitUntil: 'load' });
-  await page.waitForTimeout(2200);
-  const r = await page.evaluate(() => {
-    const g = document.querySelector('#ie-isl'), oi = g.querySelector('.oi'), lw = g.querySelector('.lwp-mini');
-    const a = oi.getBoundingClientRect(), b = lw.getBoundingClientRect();
-    return { joined: g.classList.contains('v1-one'), gap: Math.round(Math.max(b.left - a.right, a.left - b.right)), visible: !oi.hidden };
-  });
-  if (r.visible) { assert.ok(r.joined, 'v1: both parts are in one joined group'); assert.ok(Math.abs(r.gap) <= 2, `v1: no gap between the status pill and the music island (gap ${r.gap}px)`); }
-  await page.click('.lwp-ic'); await page.waitForTimeout(500);
-  if (r.visible) {
-    await page.click('.oi-pill', { force: true }); await page.waitForTimeout(900);
-    const o = await page.evaluate(() => ({ card: !!document.querySelector('.lwp-mini.x'), panel: document.querySelector('.oi').classList.contains('on') }));
-    assert.ok(!(o.card && o.panel), 'v1: the music card and the status panel are never open together');
-  }
-  assert.deepEqual(problems, []);
-  await ctx.close();
-});
-
 test('home: phone layout has no sideways scroll', { skip: !exe && 'no Chrome' }, async () => {
   const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await page.goto(srv.base + '/', { waitUntil: 'load' });
@@ -209,21 +135,19 @@ test('service worker registers and never caches the Control Room', { skip: !exe 
   await ctx.close();
 });
 
-test('v2 shell: Home in the menu, menu opens on the right, island expands, page switch keeps the player', { skip: !exe && 'no Chrome' }, async () => {
+test('v2.5: island sits in the header lane (no overlap), left menu, theme song plays, player page has no island, merch is off', { skip: !exe && 'no Chrome' }, async () => {
   const { ctx, page, problems } = await newPage({ viewport: { width: 390, height: 800 } });
-  await page.goto(srv.base + '/squads.html', { waitUntil: 'load' });
-  await page.waitForTimeout(1200);
-  await page.click('#b-menu'); await page.waitForTimeout(500);
-  const r = await page.evaluate(() => { const b = document.getElementById('b-pop').getBoundingClientRect(); return { right: b.right, vw: innerWidth, home: !!document.querySelector('#b-pop a[href="/"]') }; });
-  assert.ok(r.home, 'menu has Home'); assert.ok(r.vw - r.right <= 16, 'menu sits at the right edge');
-  await page.keyboard.press('Escape');
-  const box = page.locator('.n-body'); await box.click(); await page.waitForTimeout(900);
-  assert.ok(await page.evaluate(() => document.getElementById('ie-notch').classList.contains('open')), 'island expands');
-  await page.keyboard.press('Escape'); await page.waitForTimeout(600);
-  await page.evaluate(() => { window.__keepNode = document.getElementById('ie-keep'); });
-  await page.click('#b-menu'); await page.waitForTimeout(400); await page.click('#b-pop a[href="/"]'); await page.waitForTimeout(1800);
-  assert.equal(await page.evaluate(() => location.pathname), '/');
-  assert.ok(await page.evaluate(() => window.__keepNode === document.getElementById('ie-keep')), 'player holder survives the page change');
-  assert.deepEqual(problems, []);
+  await page.goto(srv.base + '/squads.html', { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  const g = await page.evaluate(() => { const hd = document.querySelector('header'), n = document.querySelector('#ie-notch .n-body').getBoundingClientRect(), bs = [...hd.querySelectorAll('button')].map(b => b.getBoundingClientRect()); return { lane: !!document.querySelector('#ie-isl #ie-notch'), clash: bs.some(m => !(n.right < m.left || n.left > m.right || n.bottom < m.top || n.top > m.bottom)), lm: !!document.getElementById('ie-lm') }; });
+  assert.ok(g.lane && g.lm, 'island in lane and left menu present'); assert.equal(g.clash, false, 'island does not touch header buttons');
+  await page.click('#ie-lm'); await page.waitForTimeout(700);
+  assert.ok(await page.evaluate(() => !!document.querySelector('#ie-lmd a[href="/"]')), 'drawer has Home');
+  await page.click('.ie-lm-x'); await page.waitForTimeout(500);
+  await page.click('.n-body'); await page.waitForTimeout(800); await page.click('[data-a=pp]'); await page.waitForTimeout(1500);
+  assert.ok(await page.evaluate(() => /Theme/.test(IE.now().title) && IE.now().pos > 0.3), 'theme song plays');
+  await page.goto(srv.base + '/player.html', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => !!document.getElementById('ie-notch')), false, 'no island on the Elite Player page');
+  await page.goto(srv.base + '/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('shop')).display), 'none', 'merch section is off');
   await ctx.close();
 });

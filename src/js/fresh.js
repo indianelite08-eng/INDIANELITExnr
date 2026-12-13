@@ -1,13 +1,16 @@
 /* Indian Elite - release watcher. Each build writes /version.json and stamps the same id into every page (<meta name="ie-v">)
    and into sw.js. If this open page is older than the live site, a small "Reload" bar appears; nothing reloads by itself,
-   so music and forms are never interrupted. Checks: shortly after load, when the tab becomes visible, and every 5 minutes. */
+   so music and forms are never interrupted (v2.0: reloads by itself unless a song is playing). Checks: shortly after load, when the tab becomes visible, and every 5 minutes. */
 (function () {
   "use strict";
   var m = document.querySelector('meta[name="ie-v"]');
   if (!m || !m.content) return;
   var cur = m.content, shown = false, last = 0;
 
-  function announce() {
+  function playing() { try { var o = JSON.parse(localStorage.getItem("ie_lwp") || "{}"); return !!o.play; } catch (e) { return false; } }
+  function announce(nv) {
+    /* v2.0: the page reloads itself when a new version is live; if a song is playing it waits and asks instead, so music is never cut off */
+    try { if (!playing() && sessionStorage.getItem("ie_rl") !== String(nv)) { sessionStorage.setItem("ie_rl", String(nv)); location.reload(); return; } } catch (e) {}
     if (shown || document.getElementById("ie-upd")) return;
     shown = true;
     var b = document.createElement("div");
@@ -28,7 +31,7 @@
     last = now;
     fetch("/version.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.v && j.v !== cur) announce(); })
+      .then(function (j) { if (j && j.v && j.v !== cur) announce(j.v); })
       .catch(function () {});
     try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) {}
   }

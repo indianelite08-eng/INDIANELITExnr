@@ -1,0 +1,38 @@
+/* v2.0 fixes: left menu drawer, dropdown on the right, island lane on phones, motion everywhere */
+:root{--sp:cubic-bezier(.32,1.28,.4,1)}
+/* left menu */
+html body .ie-lm{order:-1!important;margin:0 8px 0 0!important;flex:none;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .2s,transform .35s var(--sp);position:relative;z-index:3}
+html body .ie-lm:hover{background:rgba(255,255,255,.15);transform:scale(1.06)}html body .ie-lm:active{transform:scale(.92)}
+.ie-lm-sc{position:fixed;inset:0;z-index:20000;background:rgba(2,3,6,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+/* page menu: the v2.4 dropdown look (glass panel under the header), laid out in one horizontal row */
+.ie-lm-d{position:fixed;left:8px;right:8px;top:70px;z-index:20001;display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px 52px 8px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:24px;background:rgba(14,16,26,.97);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55);transform-origin:28px 0;opacity:0;transform:scale(.92) translateY(-10px);transition:opacity .2s,transform .35s var(--sp)}
+.ie-lm-d::-webkit-scrollbar{display:none}
+.ie-lm-open .ie-lm-sc{opacity:1}.ie-lm-open .ie-lm-d{opacity:1;transform:none}
+.ie-lm-x{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px;min-height:0;padding:0}
+.ie-lm-d a{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:84px;padding:14px 10px 12px;border-radius:16px;color:#e8eaf2;text-decoration:none;font:600 13px/1.1 var(--bf,system-ui);text-align:center;white-space:nowrap;transition:background .15s,transform .3s var(--sp);animation:lmTile .45s var(--sp) both;animation-delay:calc(var(--i)*28ms + 60ms)}
+.ie-lm-d a span{font-size:22px;line-height:1}
+.ie-lm-d a:hover,.ie-lm-d a:focus-visible{background:rgba(255,255,255,.1);outline:0;transform:translateY(-3px)}
+.ie-lm-d a.on{background:rgba(255,153,51,.18);color:#ffd9ae}
+@keyframes lmTile{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+html.ie-lm-open .ie-isl{opacity:0;pointer-events:none}
+@media(min-width:900px){.ie-lm-d{left:12px;right:auto;max-width:calc(100vw - 24px);padding-right:52px}}
+/* the More dropdown always opens at the right edge */
+html body #mx{left:auto!important;right:8px!important;transform-origin:calc(100% - 24px) 0}
+@media(min-width:761px){html body #mx{right:max(12px,calc((100vw - 1180px)/2))!important}}
+/* island sits in the lane under the header on phones too (no overlap with logo or buttons) */
+/* capsule motion */
+.ie-isl .lwp-mini,.ie-isl .oi{animation:islIn .8s var(--sp) both}
+.ie-isl .lwp-mini.x,.ie-isl .lwp-mini.pk{animation:islJelly .65s var(--sp)}
+@keyframes islIn{from{opacity:0;transform:translateY(-16px) scale(.7);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes islJelly{0%{transform:scale(.88,.8)}38%{transform:scale(1.07,.97)}68%{transform:scale(.98,1.02)}100%{transform:none}}
+/* page motion */
+@keyframes pgRise{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+html body>main>*,html body>.w>*,html body>section{animation:pgRise .6s cubic-bezier(.2,.7,.2,1) both}
+html body>main>*:nth-child(2){animation-delay:.06s}html body>main>*:nth-child(3){animation-delay:.12s}html body>main>*:nth-child(4){animation-delay:.18s}html body>main>*:nth-child(n+5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.ie-isl .lwp-mini,.ie-isl .oi,html body>main>*,html body>section,.ie-lm-d a{animation:none!important}.ie-lm-d{transition:none!important}}
+
+/* merch is switched off for now: the jersey store (shop.html) stays */
+#shop,a[href="#shop"],html body #shop{display:none!important}
+
+/* one look only: colour switches are hidden */
+.ie-th,#ie-th,#thb,.lwp-th,[data-ie-theme],#tp,.tp-open{display:none!important}

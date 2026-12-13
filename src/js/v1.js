@@ -64,7 +64,8 @@
     try { var q = location.search.match(/[?&]skin=([01])/); if (q) localStorage.setItem("ie_skin", q[1]); if (localStorage.getItem("ie_skin") === "0") return; } catch (e) { }
     var sk = d.createElement("div"), cur = null, raf = 0, until = 0; sk.className = "ie-skin"; sk.setAttribute("aria-hidden", "true");
     g.insertBefore(sk, g.firstChild); g.classList.add("one-skin");
-    var still = matchMedia("(prefers-reduced-motion:reduce)").matches || d.documentElement.classList.contains("ie-lite");
+    var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var vel = [0, 0, 0, 0, 0];
     function box() {
       var u = null, r0 = 0;
       [].forEach.call(g.querySelectorAll(".oi-pill,.lwp-mini,.oi.on .oi-panel"), function (n) {
@@ -81,7 +82,8 @@
       var t = box(), far = 0; raf = 0;
       sk.style.opacity = t ? "1" : "0";
       if (t) {
-        cur = cur && !still ? cur.map(function (v, i) { var n = v + (t[i] - v) * .26; far = Math.max(far, Math.abs(t[i] - n)); return n; }) : t;
+        if (!cur || still) cur = t.slice();
+        else cur = cur.map(function (v, i) { vel[i] = (vel[i] + (t[i] - v) * .13) * .74; var n = v + vel[i]; far = Math.max(far, Math.abs(t[i] - n), Math.abs(vel[i])); return i > 1 ? Math.max(0, n) : n; });
         sk.style.transform = "translate(" + cur[0] + "px," + cur[1] + "px)"; sk.style.width = cur[2] + "px"; sk.style.height = cur[3] + "px"; sk.style.borderRadius = cur[4] + "px";
       }
       if (far > .4 || Date.now() < until) raf = requestAnimationFrame(frame);

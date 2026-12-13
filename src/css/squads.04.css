@@ -43,3 +43,7 @@ h2.rt{margin:38px 0 12px;font-size:1.4rem}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding:18px}.hero svg{display:none}.g{grid-template-columns:repeat(2,1fr)}.pc{padding:13px}.sq .ct{margin-left:0;width:100%}}
 html.ie-lite .pc,html.ie-lite .ch{transition:none}
 @media(prefers-reduced-motion:reduce){.pc,.sk{transition:none;animation:none}}
+
+.ch.on{background:#ff8a10!important;color:#140a00!important}
+.st{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st>div{min-width:0}

@@ -51,16 +51,7 @@ export const handler = async (event) => {
   if (q.length < 2) return json(400, { error: 'Type at least 2 letters to search.' });
   const key = (process.env.YOUTUBE_API_KEY || '').trim(), inv = (process.env.INVIDIOUS_URL || '').trim();
   try {
-    let items;
-    if (key) items = await viaGoogle(q, key);
-    else {
-      const tries = [() => viaWeb(q)];
-      if (inv) tries.push(() => viaInvidious(q, inv));
-      ['https://inv.nadeko.net', 'https://yewtu.be', 'https://invidious.nerdvpn.de'].forEach((b) => tries.push(() => viaInvidious(q, b)));
-      tries.push(async () => { const r = await fetch('https://pipedapi.kavin.rocks/search?filter=videos&q=' + encodeURIComponent(q)); if (!r.ok) throw new Error('piped'); return ((await r.json()).items || []).map((x) => { const m = /v=([\w-]{11})/.exec(x.url || ''); return m && { id: m[1], title: clean(x.title), channel: clean(x.uploaderName), thumb: thumb(m[1]), dur: x.duration || 0 }; }).filter(Boolean).slice(0, 12); });
-      for (const t of tries) { try { items = await t(); if (items && items.length) break; } catch (e) { } }
-      if (!items || !items.length) throw new Error('no source');
-    }
+    const items = key ? await viaGoogle(q, key) : inv ? await viaInvidious(q, inv) : await viaWeb(q);
     return json(200, { items }, 'public, s-maxage=86400, stale-while-revalidate=604800');
   } catch (e) {
     console.error('yt-search', e && e.message);

@@ -22,6 +22,9 @@
   if (!Array.isArray(S.seen)) S.seen = [];
   S.q = S.q.filter(function (t) { return t && /^[\w-]{11}$/.test(t.id); }).slice(0, 300);
   if (!S.q.length && DEFAULT_IDS.length) S.q = DEFAULT_IDS.map(function (id) { return { id: id, t: "", a: "" }; });
+  /* the website theme song is always the first track */
+  var THEME = "IE_THEME_01";
+  if (!S.q.some(function (t) { return t.id === THEME; })) { S.q.unshift({ id: THEME, t: "Born to Dominate · Indian Elite Theme", a: "Indian Elite" }); S.i = S.q.length > 1 ? S.i + 1 : 0; }
   if (S.i >= S.q.length || S.i < 0) S.i = 0;
   S.rp = S.rp === 0 || S.rp === 2 ? S.rp : 1;
   S.v = Math.max(0, Math.min(100, +S.v || 80));
@@ -35,7 +38,7 @@
   function $(s, r) { return (r || root).querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
-  function thumb(id, q) { return "https://i.ytimg.com/vi/" + id + "/" + (q || "mqdefault") + ".jpg"; }
+  function thumb(id, q) { if (id === "IE_THEME_01") return "/icon-192.png"; return "https://i.ytimg.com/vi/" + id + "/" + (q || "mqdefault") + ".jpg"; }
   function motion() { return R.classList.contains("lw-motion"); } // set by lastwave.js: honours reduce-motion and the site's animations-off switch
   var IC = {
     play: '<path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/>',
@@ -95,6 +98,33 @@
   var mw = $(".lwp-mw"), sw = $(".lwp-sw"), range = $(".lwp-range"), mrange = $(".lwp-mr"), volIn = $(".lwp-vol");
 
   /* ---------- YouTube ---------- */
+  var ytReal = null, realReady = false, au = null, shim = null;
+  /* the theme song is a local mp3; this small stand-in answers the same calls as the YouTube player, so every island button works on it */
+  function themeShim() {
+    if (shim) return shim;
+    au = new Audio("/audio/theme.mp3"); au.preload = "none";
+    function fire(n) { try { onState({ data: n }); } catch (e) {} }
+    au.addEventListener("playing", function () { fire(1); });
+    au.addEventListener("pause", function () { if (!au.ended) fire(2); });
+    au.addEventListener("ended", function () { fire(0); });
+    au.addEventListener("waiting", function () { fire(3); });
+    au.addEventListener("error", function () { try { onErr({ data: 100 }); } catch (e) {} });
+    function from(o) { var st = (o && o.startSeconds) || 0; au.volume = S.v / 100; if (st) au.addEventListener("loadedmetadata", function f() { au.removeEventListener("loadedmetadata", f); try { au.currentTime = st; } catch (e) {} }); }
+    shim = {
+      loadVideoById: function (o) { from(o); au.currentTime = 0; au.play().catch(function () { fire(2); }); },
+      cueVideoById: function (o) { from(o); try { au.currentTime = 0; } catch (e) {} fire(5); },
+      playVideo: function () { au.play().catch(function () {}); }, pauseVideo: function () { au.pause(); }, stopVideo: function () { au.pause(); },
+      seekTo: function (x) { try { au.currentTime = x; } catch (e) {} }, getCurrentTime: function () { return au.currentTime || 0; }, getDuration: function () { return au.duration || 60; },
+      getVideoData: function () { return { title: "Born to Dominate · Indian Elite Theme", author: "Indian Elite", video_id: THEME }; },
+      setVolume: function (v) { au.volume = Math.max(0, Math.min(1, v / 100)); }, getVolume: function () { return au.volume * 100; }, setPlaybackRate: function (x) { au.playbackRate = x; },
+      mute: function () { au.muted = true; }, unMute: function () { au.muted = false; }, getPlayerState: function () { return lastState; }
+    };
+    return shim;
+  }
+  function useEngine(isT) {
+    if (isT) { if (yt !== shim) { if (yt) { ytReal = yt; try { ytReal.pauseVideo(); } catch (e) {} } themeShim(); yt = shim; ytReady = true; } }
+    else if (shim && yt === shim) { try { au.pause(); } catch (e) {} yt = ytReal; ytReady = !!(ytReal && realReady); }
+  }
   var scrubF = 0, peekId = null, yt = null, ytReady = false, ytLoading = false, importing = null, dur = 0, cur = 0, scrub = false, lastState = -1, errRun = 0;
   function ensureYT(cb) {
     if (ytReady) { cb && cb(); return; }
@@ -102,14 +132,14 @@
     if (ytLoading) return;
     ytLoading = true;
     function make() {
-      yt = new window.YT.Player("lwp-yt", {
+      yt = ytReal = new window.YT.Player("lwp-yt", {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
         playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
         events: {
           onReady: function () {
-            ytReady = true; try { yt.setVolume(S.v); } catch (e) {}
+            realReady = true; ytReady = true; try { ytReal.setVolume(S.v); } catch (e) {}
             var q2 = ensureYT.q || []; ensureYT.q = [];
-            if (S.q[S.i]) { try { yt.cueVideoById({ videoId: S.q[S.i].id, startSeconds: S.pos || 0 }); } catch (e) {} }
+            if (S.q[S.i] && S.q[S.i].id !== THEME) { try { ytReal.cueVideoById({ videoId: S.q[S.i].id, startSeconds: S.pos || 0 }); } catch (e) {} }
             q2.forEach(function (f) { f(); });
             paint();
           },
@@ -173,7 +203,7 @@
   }
   function cueIndex(i, start, play) {
     if (!S.q[i]) return;
-    S.i = i; S.pos = start || 0; cur = S.pos; dur = 0; paint(); save();
+    S.i = i; S.pos = start || 0; cur = S.pos; dur = 0; useEngine(S.q[i].id === THEME); paint(); save();
     if (!ytReady) { ensureYT(function () { cueIndex(i, start, play); }); return; }
     var o = { videoId: S.q[i].id, startSeconds: S.pos };
     try { play ? yt.loadVideoById(o) : yt.cueVideoById(o); } catch (e) {}
@@ -181,6 +211,7 @@
   }
   function go(play) {
     if (!S.q.length) { setUI("full"); $(".lwp-in").focus(); return; }
+    if (S.q[S.i] && S.q[S.i].id === THEME && yt !== shim) { cueIndex(S.i, S.pos, play); return; }
     if (!ytReady) { ensureYT(function () { cueIndex(S.i, S.pos, play); }); return; }
     if (play) { if (lastState === -1 || lastState === 5) cueIndex(S.i, S.pos, true); else try { yt.playVideo(); } catch (e) {} }
     else try { yt.pauseVideo(); } catch (e) {}
