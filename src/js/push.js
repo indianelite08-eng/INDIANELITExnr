@@ -30,10 +30,10 @@
       .catch(function (e) { b.disabled = false; b.textContent = e && e.message === "denied" ? "Alerts blocked in browser settings" : "Could not turn on. Try again"; });
   }
   function inject() {
-    var f = d.querySelector(".oi-panel .oi-f"); if (!f || f.querySelector(".v1-push") || !mine()) return;
+    var f = d.querySelector("#ie-notch .n-f"); if (!f || f.querySelector(".v1-push") || !mine()) return;
     getKey().then(function (k) {
       if (!k || f.querySelector(".v1-push")) return;
-      var b = d.createElement("button"); b.type = "button"; b.className = "oi-btn v1-push"; b.textContent = "Get Room ID alerts";
+      var b = d.createElement("button"); b.type = "button"; b.className = "n-btn sm v1-push"; b.textContent = "Get Room ID alerts";
       b.addEventListener("click", function () { subscribe(b); });
       f.insertBefore(b, f.firstChild);
       navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (s) { if (s && Notification.permission === "granted") on(b); }).catch(function () { });
@@ -41,7 +41,7 @@
   }
   var t = 0;
   function watch() {
-    var g = d.getElementById("ie-isl"); if (!g) { if (++t < 60) setTimeout(watch, 200); return; }
+    var g = d.getElementById("ie-notch"); if (!g) { if (++t < 60) setTimeout(watch, 200); return; }
     try { new MutationObserver(function () { inject(); }).observe(g, { childList: true, subtree: true }); } catch (e) { }
     inject();
   }

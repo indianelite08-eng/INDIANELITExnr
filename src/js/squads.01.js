@@ -1,42 +1,52 @@
-var SB='https://zmtpzdnwzqoswwvgbdbu.supabase.co',KEY='sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5',$=function(i){return document.getElementById(i)};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var ROLES=[['IGL','🧠','In-game leader. Calls drops, rotations and zone plays.'],['Rusher','⚡','Opens fights and sets the pace for the squad.'],['Sniper','🎯','Holds long angles and picks off key players.'],['Support','🛡️','Heals, throws utility and keeps the squad alive.'],['Nader','💣','Breaks enemy cover with grenades.'],['Flanker','🌀','Cuts angles from the side and punishes late rotations.'],['Substitute','🔁','Ready to step in. Trains with the main squad.']];
-function rk(r){r=String(r||'').toUpperCase();return/SUB/.test(r)?'Substitute':/IGL|CAPT|LEAD/.test(r)?'IGL':/SNIP/.test(r)?'Sniper':/NAD|GREN/.test(r)?'Nader':/FLANK/.test(r)?'Flanker':/RUSH/.test(r)?'Rusher':/SUPP|HEAL|MEDIC/.test(r)?'Support':'Player'}
-function ico(k){for(var i=0;i<ROLES.length;i++)if(ROLES[i][0]===k)return ROLES[i][1];return'🔥'}
-var SQ=[],sel='all',role='all',q='';
-function sqn(n){n=String(n==null?'':n).trim();return /^\d+$/.test(n)?'Squad '+n:n}
-var CK='ie_pl_squads',RAW='',STAMP='';
-function parse(v){try{var d=JSON.parse(v);return d&&typeof d==='object'?d:null}catch(e){return null}}
-function cached(){try{return localStorage.getItem(CK)}catch(e){return null}}
-/* always ask the database, never an HTTP-cached copy; the saved copy is only used for the first paint or when offline */
-function live(){return fetch(SB+'/rest/v1/site_data?key=eq.ie_pl_squads&select=value,updated_at',{cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){if(!d||!d[0]||!parse(d[0].value))throw new Error('empty');try{localStorage.setItem(CK,d[0].value)}catch(e){}return{raw:d[0].value,at:d[0].updated_at||''}})}
-function photo(u){if(!STAMP||!/^https:\/\//.test(u))return u;return u+(u.indexOf('?')<0?'?':'&')+'v='+STAMP}
-function apply(raw,at,note){var d=parse(raw);if(!d)return false;RAW=raw;STAMP=at?String(new Date(at).getTime()||''):'';
- SQ=Object.keys(d).map(function(k){return d[k]}).filter(function(S){return S&&typeof S==='object'&&S.live!==false}).sort(function(a,b){var x=a.o==null?1e9:+a.o,y=b.o==null?1e9:+b.o;return x-y||String(a.n).localeCompare(String(b.n),undefined,{numeric:true})});draw();stamp(at,note);return true}
-function stamp(at,note){var e=$('upd');if(!e){e=document.createElement('p');e.id='upd';e.setAttribute('role','status');e.style.cssText='margin:10px 0 0;font-size:13px;opacity:.7';$('out').parentNode.insertBefore(e,$('out'))}
- e.textContent=note||(at?'Live from the team desk. Last updated '+new Date(at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.':'')}
-var busy=0;
-function refresh(first){if(busy)return;busy=1;return live().then(function(r){busy=0;if(r.raw!==RAW||first)apply(r.raw,r.at)}).catch(function(){busy=0;if(!RAW){var c=cached();if(c&&apply(c,'', 'Showing the last saved copy. Could not reach the live list.'))return;$('out').innerHTML='<div class="msg">Could not load squads. Check your internet and refresh.</div>'}else stamp('','Showing the last loaded list. Could not reach the live list.')})}
-function chips(id,list,cv,fn){$(id).innerHTML=list.map(function(x){return'<button type="button" class="ch'+(x[0]===cv?' on':'')+'" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('');$(id).onclick=function(e){var b=e.target.closest('button');if(b)fn(b.dataset.v)}}
-function fill(S){return(S.slots||[]).filter(function(x){return x&&x.t==='p'&&x.h}).length}
-function draw(){var pl=0,op=0,h='',shown=0;
- SQ.forEach(function(S){var f=fill(S);pl+=f;op+=(S.slots||[]).filter(function(x){return x&&x.t==='o'}).length});
- $('a1').textContent=SQ.length;$('a2').textContent=pl;$('a3').textContent=op;
- chips('sqc',[['all','All squads']].concat(SQ.map(function(S){return[S.id,sqn(S.n)]})),sel,function(v){sel=v;draw()});
- var present={};SQ.forEach(function(S){(S.slots||[]).forEach(function(x){if(x&&x.h||x&&x.t==='o')present[rk(x.r)]=1})});
- chips('rc',[['all','All roles']].concat(ROLES.map(function(r){return r[0]}).filter(function(k){return present[k]}).map(function(k){return[k,ico(k)+' '+k]})),role,function(v){role=v;draw()});
- SQ.forEach(function(S){if(sel!=='all'&&S.id!==sel)return;var cards='',n=0;
-  (S.slots||[]).forEach(function(x){if(!x||x.t==='t')return;var k=rk(x.r);if(role!=='all'&&k!==role)return;
-   if(x.t==='o'){if(q)return;cards+='<article class="pc op" data-k="'+k+'"><span class="rb">'+ico(k)+' '+esc(x.r||'Any role')+'</span><div class="av">+</div><h3>Open slot</h3><div class="nm">'+esc(x.r||'Any role')+'</div><a class="b" href="/#j">Apply now</a></article>';n++;return}
-   if(!x.h)return;if(q&&(x.h+' '+(x.nm||'')+' '+(x.r||'')).toLowerCase().indexOf(q)<0)return;
-   cards+='<article class="pc" data-k="'+k+'"><span class="rb">'+ico(k)+' '+esc(x.r||k)+'</span><div class="av">'+(/^(https:\/\/|data:image\/)/.test(x.ph||'')?'<img src="'+esc(photo(x.ph))+'" alt="" loading="lazy" decoding="async">':esc(String(x.h).replace(/^IE[.\s_-]*/i,'').charAt(0).toUpperCase()||'?'))+(k==='IGL'?'<span class="cap" title="Leader">👑</span>':'')+'</div><h3>'+esc(x.h)+'</h3><div class="nm">'+esc(x.nm||'')+'</div>'+(x.ds?'<div class="ds">'+esc(x.ds)+'</div>':'')+'</article>';n++});
-  if(!n)return;shown++;
-  var tot=(S.slots||[]).filter(function(x){return x&&x.t!=='t'}).length,pc=tot?Math.round(fill(S)/tot*100):0;h+='<div class="sq"><span class="ring" style="--p:'+pc+'"><i>'+pc+'%</i></span><h2>'+esc(sqn(S.n))+'</h2>'+(S.pill?'<span class="pl">'+esc(S.pill)+'</span>':'')+'<span class="ct">'+fill(S)+' of '+(S.slots||[]).filter(function(x){return x&&x.t!=='t'}).length+' filled</span></div><div class="g">'+cards+'</div>'});
- $('out').innerHTML=h||'<div class="msg">No players match. Try another squad, role or search.</div>'}
-$('q').oninput=function(){q=this.value.toLowerCase().trim();draw()};
-$('rl').innerHTML=ROLES.map(function(r){return'<div><b>'+r[1]+' '+r[0]+'</b>'+r[2]+'</div>'}).join('');
-var c0=cached();if(c0)apply(c0,'','Checking for the latest list…');
-refresh(true);
-setInterval(function(){if(!document.hidden)refresh()},45000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
-addEventListener('online',function(){refresh()});
+/* Squads — one renderer for the Squads page and the home section. Data: Supabase site_data key ie_pl_squads (edited in the Control Room). */
+(function () {
+  var box = document.getElementById('sqd'); if (!box) return;
+  var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5', CK = 'ie_pl_squads', SQ = [], sel = 'all', q = '', ready = false;
+  var page = /squads/.test(location.pathname);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function name(s) { return /^\d+$/.test(String(s.n).trim()) ? 'Squad ' + s.n : String(s.n || 'Squad'); }
+  function clean(h) { return String(h || '').replace(/^IE[.\s_-]*/i, ''); }
+  function slots(s) { return (s.slots || []).filter(Boolean).filter(function (x) { return x.t !== 't' && (x.t === 'o' || x.h); }); }
+  function match(x) { return !q || (x.t !== 'o' && (String(x.h) + ' ' + (x.nm || '') + ' ' + (x.r || '')).toLowerCase().indexOf(q) >= 0); }
+  function card(x, i) {
+    var d = ' style="--i:' + Math.min(i, 12) + '"';
+    if (x.t === 'o') return '<li class="sq-c open"' + d + '><a href="/register.html" aria-label="Apply for the open ' + esc(x.r || 'player') + ' slot"><i class="sq-av">+</i><b>Open slot</b><small>' + esc(x.r || 'Player') + '</small><em>Apply now</em></a></li>';
+    var ph = /^(https:\/\/|data:image\/)/.test(x.ph || '');
+    return '<li class="sq-c"' + d + '><i class="sq-av">' + (ph ? '<img src="' + esc(x.ph) + '" alt="" loading="lazy" decoding="async">' : esc(clean(x.h).charAt(0).toUpperCase())) + '</i><span class="sq-r">' + esc(x.r || 'Player') + '</span><b>' + esc(x.h) + '</b><small>' + esc(x.nm || 'Indian Elite') + '</small></li>';
+  }
+  function frame() {
+    box.className = 'sq' + (page ? ' sq-page' : '');
+    box.innerHTML = '<header class="sq-h"><p class="sq-k">The roster</p>' + (page ? '<h1>Meet the squads</h1>' : '<h2>Our squads</h2>') + '<p class="sq-s" id="sq-s">Loading squads…</p>' +
+      '<div class="sq-bar"><label class="sq-f"><span class="sr">Search players</span><input type="search" placeholder="Search a player or role" autocomplete="off"></label>' + (page ? '' : '<a class="sq-all" href="/squads.html">All squads</a>') + '</div><div class="sq-t" role="tablist" aria-label="Squads"></div></header><div class="sq-l" aria-live="polite"><div class="sq-sk"></div><div class="sq-sk"></div><div class="sq-sk"></div></div>';
+  }
+  function draw() {
+    var tabs = box.querySelector('.sq-t'), list = box.querySelector('.sq-l'), sum = box.querySelector('#sq-s');
+    var all = SQ.map(function (s) { var a = slots(s); return { s: s, a: a, p: a.filter(function (x) { return x.t !== 'o'; }).length, o: a.filter(function (x) { return x.t === 'o'; }).length }; }).filter(function (x) { return x.a.length; });
+    var pl = all.reduce(function (n, x) { return n + x.p; }, 0), op = all.reduce(function (n, x) { return n + x.o; }, 0);
+    sum.textContent = all.length + (all.length === 1 ? ' squad' : ' squads') + ' · ' + pl + (pl === 1 ? ' player' : ' players') + (op ? ' · ' + op + ' open ' + (op === 1 ? 'slot' : 'slots') : '');
+    tabs.innerHTML = [{ id: 'all', n: 'All squads' }].concat(all.map(function (x) { return x.s; })).map(function (s) { var on = String(s.id) === sel; return '<button type="button" role="tab" data-v="' + esc(s.id) + '" aria-selected="' + on + '">' + esc(s.id === 'all' ? s.n : name(s)) + '</button>'; }).join('');
+    var out = all.filter(function (x) { return sel === 'all' || String(x.s.id) === sel; }).map(function (x) {
+      var cards = x.a.filter(match).map(card).join(''); if (!cards) return '';
+      var tot = x.a.length, pct = tot ? Math.round(x.p / tot * 100) : 0;
+      return '<section class="sq-g"><div class="sq-gh"><h3>' + esc(name(x.s)) + '</h3>' + (x.s.pill ? '<em>' + esc(x.s.pill) + '</em>' : '') + '<span class="sq-n">' + x.p + ' of ' + tot + ' filled</span><i class="sq-p" aria-hidden="true"><b style="width:' + pct + '%"></b></i></div><ul class="sq-u">' + cards + '</ul></section>';
+    }).join('');
+    list.innerHTML = out || '<p class="sq-e">' + (q ? 'No player or role matches “' + esc(q) + '”.' : 'No squads to show yet.') + '</p>';
+  }
+  function apply(raw) {
+    try {
+      var d = JSON.parse(raw);
+      SQ = Object.keys(d).map(function (k) { var s = d[k]; if (s && s.id == null) s.id = k; return s; }).filter(function (s) { return s && s.live !== false; }).sort(function (a, b) { return (a.o == null ? 1e9 : a.o) - (b.o == null ? 1e9 : b.o); });
+      if (sel !== 'all' && !SQ.some(function (s) { return String(s.id) === sel; })) sel = 'all';
+      ready = true; draw(); return true;
+    } catch (e) { return false; }
+  }
+  frame();
+  box.addEventListener('click', function (e) { var b = e.target.closest('.sq-t button'); if (b) { sel = b.getAttribute('data-v'); draw(); } });
+  box.querySelector('input').addEventListener('input', function () { q = this.value.trim().toLowerCase(); draw(); });
+  var old; try { old = localStorage.getItem(CK); } catch (e) { }
+  if (old) apply(old);
+  fetch(SB + '/rest/v1/site_data?key=eq.ie_pl_squads&select=value', { cache: 'no-store', headers: { apikey: KEY } }).then(function (r) { return r.json(); }).then(function (r) { if (r && r[0] && apply(r[0].value)) { try { localStorage.setItem(CK, r[0].value); } catch (e) { } } else if (!ready) throw 0; })
+    .catch(function () { if (!ready) box.querySelector('.sq-l').innerHTML = '<p class="sq-e">Could not load squads. Check your internet and try again.</p>'; });
+  /* the page refreshes the roster by itself while it is open */
+  setInterval(function () { if (document.hidden) return; fetch(SB + '/rest/v1/site_data?key=eq.ie_pl_squads&select=value', { cache: 'no-store', headers: { apikey: KEY } }).then(function (r) { return r.json(); }).then(function (r) { if (r && r[0] && r[0].value !== old) { old = r[0].value; apply(old); } }).catch(function () { }); }, 45000);
+})();

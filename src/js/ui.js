@@ -135,3 +135,5 @@ function field(){
 
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* keep the music playing while moving around: with a song on, pages open in a frame above this one, so this page (and its player) never unloads */

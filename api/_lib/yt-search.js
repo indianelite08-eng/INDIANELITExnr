@@ -30,14 +30,37 @@ async function viaInvidious(q, base) {
   if (!r.ok) throw new Error('inv ' + r.status);
   return (await r.json()).filter(x => ID.test(x.videoId || '')).slice(0, 12).map(x => ({ id: x.videoId, title: clean(x.title), channel: clean(x.author), thumb: thumb(x.videoId), dur: +x.lengthSeconds || 0 }));
 }
+// No key needed: reads YouTube's public results page. Unofficial, so it can stop working if YouTube changes or blocks it.
+async function viaWeb(q) {
+  const r = await fetch('https://www.youtube.com/results?hl=en&gl=IN&sp=EgIQAQ%253D%253D&search_query=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en', Cookie: 'CONSENT=YES+1' } });
+  const m = r.ok && /ytInitialData\s*=\s*(\{.+?\});\s*<\/script>/s.exec(await r.text());
+  if (!m) throw new Error('web ' + r.status);
+  const out = [];
+  const text = (t) => (t && (t.simpleText || (t.runs || []).map((x) => x.text).join(''))) || '';
+  (function walk(n) {
+    if (!n || typeof n !== 'object' || out.length >= 12) return;
+    const v = n.videoRenderer;
+    if (v && ID.test(v.videoId || '')) out.push({ id: v.videoId, title: clean(text(v.title)), channel: clean(text(v.ownerText)), thumb: thumb(v.videoId), dur: text(v.lengthText).split(':').reduce((a, b) => a * 60 + (+b || 0), 0) });
+    else Object.values(n).forEach(walk);
+  })(JSON.parse(m[1]));
+  return out;
+}
 export const handler = async (event) => {
   if (event.httpMethod !== 'GET') return json(405, { error: 'GET only' });
   const q = String((event.queryStringParameters || {}).q || '').replace(/\s+/g, ' ').trim().slice(0, 100);
   if (q.length < 2) return json(400, { error: 'Type at least 2 letters to search.' });
   const key = (process.env.YOUTUBE_API_KEY || '').trim(), inv = (process.env.INVIDIOUS_URL || '').trim();
-  if (!key && !inv) return json(503, { error: 'Song search is not set up yet. The owner needs to add a YouTube API key (README: Song search).', setup: true });
   try {
-    const items = key ? await viaGoogle(q, key) : await viaInvidious(q, inv);
+    let items;
+    if (key) items = await viaGoogle(q, key);
+    else {
+      const tries = [() => viaWeb(q)];
+      if (inv) tries.push(() => viaInvidious(q, inv));
+      ['https://inv.nadeko.net', 'https://yewtu.be', 'https://invidious.nerdvpn.de'].forEach((b) => tries.push(() => viaInvidious(q, b)));
+      tries.push(async () => { const r = await fetch('https://pipedapi.kavin.rocks/search?filter=videos&q=' + encodeURIComponent(q)); if (!r.ok) throw new Error('piped'); return ((await r.json()).items || []).map((x) => { const m = /v=([\w-]{11})/.exec(x.url || ''); return m && { id: m[1], title: clean(x.title), channel: clean(x.uploaderName), thumb: thumb(m[1]), dur: x.duration || 0 }; }).filter(Boolean).slice(0, 12); });
+      for (const t of tries) { try { items = await t(); if (items && items.length) break; } catch (e) { } }
+      if (!items || !items.length) throw new Error('no source');
+    }
     return json(200, { items }, 'public, s-maxage=86400, stale-while-revalidate=604800');
   } catch (e) {
     console.error('yt-search', e && e.message);

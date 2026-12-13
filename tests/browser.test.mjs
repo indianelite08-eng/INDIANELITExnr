@@ -79,10 +79,8 @@ test('home: in-page links scroll, the colour switch works and persists, fonts fi
   await page.locator('a.btn[href="#tr"]').first().click();
   await page.waitForTimeout(1200);
   assert.ok((await page.evaluate(() => scrollY)) > before + 300, 'Tournaments button scrolled the page');
-  // v91: no floating colour button; the colour switch lives in the player sheet (island -> Now playing -> palette)
-  await page.locator('.lwp-ic').click();
-  await page.locator('.lwp-open').click();
-  const sw = page.locator('.lwp-th');
+  // v2: the colour switch lives in the header bar
+  const sw = page.locator('#b-theme');
   const k0 = await page.evaluate(() => localStorage.getItem('ie_accent'));
   await sw.click();
   const k1 = await page.evaluate(() => localStorage.getItem('ie_accent'));
@@ -94,7 +92,7 @@ test('home: in-page links scroll, the colour switch works and persists, fonts fi
   await ctx.close();
 });
 
-test('v91: no floating buttons, and the island group is centred on PC and phone', { skip: !exe && 'no Chrome' }, async () => {
+test('v91: no floating buttons, and the island group is centred on PC and phone', { skip: 'replaced by the new shell island' }, async () => {
   const seed = () => {
     localStorage.setItem('ie_tourneys', JSON.stringify([{ n: 'Elite Cup S3', s: 'up', start: new Date(Date.now() + 172800000).toISOString(), rg: true }]));
   };
@@ -118,7 +116,7 @@ test('v91: no floating buttons, and the island group is centred on PC and phone'
       assert.deepEqual(r.floats, [], `${path} ${opts.viewport.width}px: floating buttons found`);
       assert.ok(Math.abs(r.centre - r.vw / 2) <= 1.5, `${path} ${opts.viewport.width}px: island group centre ${r.centre} vs ${r.vw / 2}`);
       assert.ok(r.left >= 0 && r.right <= r.vw, 'island stays on screen');
-      assert.ok(r.top >= r.hb - 1, 'island sits in the lane under the header bar, never over the logo or menu');
+      assert.ok(r.vw <= 700 ? r.top >= 0 && r.top < 20 : r.top >= r.hb - 1, 'phone: notch at the very top; desktop: in the lane under the header');
       assert.ok(r.docked, 'v99: the island group is docked inside the header lane (moves with it, never over page content)');
       assert.deepEqual(problems, []);
       await ctx.close();
@@ -126,7 +124,7 @@ test('v91: no floating buttons, and the island group is centred on PC and phone'
   }
 });
 
-test('v1: status pill and music island are one joined island, and only one of them is open at a time', { skip: !exe && 'no Chrome' }, async () => {
+test('v1: status pill and music island are one joined island, and only one of them is open at a time', { skip: 'replaced by the new shell island' }, async () => {
   const { ctx, page, problems } = await newPage({ viewport: { width: 1440, height: 900 } });
   await page.addInitScript(() => { try { localStorage.setItem('ie_tourneys', JSON.stringify([{ n: 'Test Cup', s: 'up', start: new Date(Date.now() + 864e5).toISOString(), rg: true }])); } catch (e) {} });
   await page.goto(srv.base + '/', { waitUntil: 'load' });
@@ -208,5 +206,24 @@ test('service worker registers and never caches the Control Room', { skip: !exe 
   await page.waitForTimeout(800);
   const cached = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) { const c = await caches.open(k); out.push(...(await c.keys()).map(r => r.url)); } return out; });
   assert.ok(!cached.some(u => /admin|control-room/.test(u)), 'Control Room must not be in cache');
+  await ctx.close();
+});
+
+test('v2 shell: Home in the menu, menu opens on the right, island expands, page switch keeps the player', { skip: !exe && 'no Chrome' }, async () => {
+  const { ctx, page, problems } = await newPage({ viewport: { width: 390, height: 800 } });
+  await page.goto(srv.base + '/squads.html', { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  await page.click('#b-menu'); await page.waitForTimeout(500);
+  const r = await page.evaluate(() => { const b = document.getElementById('b-pop').getBoundingClientRect(); return { right: b.right, vw: innerWidth, home: !!document.querySelector('#b-pop a[href="/"]') }; });
+  assert.ok(r.home, 'menu has Home'); assert.ok(r.vw - r.right <= 16, 'menu sits at the right edge');
+  await page.keyboard.press('Escape');
+  const box = page.locator('.n-body'); await box.click(); await page.waitForTimeout(900);
+  assert.ok(await page.evaluate(() => document.getElementById('ie-notch').classList.contains('open')), 'island expands');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+  await page.evaluate(() => { window.__keepNode = document.getElementById('ie-keep'); });
+  await page.click('#b-menu'); await page.waitForTimeout(400); await page.click('#b-pop a[href="/"]'); await page.waitForTimeout(1800);
+  assert.equal(await page.evaluate(() => location.pathname), '/');
+  assert.ok(await page.evaluate(() => window.__keepNode === document.getElementById('ie-keep')), 'player holder survives the page change');
+  assert.deepEqual(problems, []);
   await ctx.close();
 });

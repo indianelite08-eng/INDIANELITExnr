@@ -139,7 +139,7 @@ function build(){
    pop.appendChild(row(it.i,it.t,it.k,it.f,it.keep));count++});
   (x.menuLinks||[]).forEach(function(l){if(l&&l.t&&/^(\/|https:\/\/)/.test(l.u||"")){var a=E("a","ie-pr","<i>🔗</i><span>"+esc(l.t)+"</span>");a.href=l.u;if(/^https/.test(l.u)){a.target="_blank";a.rel="noopener"}pop.appendChild(a)}});
   var rec=recent();if(rec.length){pop.appendChild(E("div","ie-ph","Recently visited"));rec.forEach(function(r){var a=E("a","ie-pr","<i>🕘</i><span>"+esc(r.t)+"</span>");a.href=r.u;pop.appendChild(a)})}
-  if(window.ieCanInstall&&hide.indexOf("install")<0)pop.appendChild(row("📲","Install app","",function(){window.ieInstall()}));
+  pop.appendChild(row("🏠","Home","",function(){var a=document.createElement("a");a.href="/";document.body.appendChild(a);a.click();a.remove()}));if(window.ieCanInstall&&hide.indexOf("install")<0)pop.appendChild(row("📲","Install app","",function(){window.ieInstall()}));
   var so=socials();if(so.length){pop.appendChild(E("div","ie-ph","Follow us"));pop.appendChild(E("div","ie-psoc",socHTML(so,"ie-sa")))}
  }
  function open(){paint();pop.hidden=false;if(btn)btn.setAttribute("aria-expanded","true");requestAnimationFrame(function(){pop.classList.add("on")})}

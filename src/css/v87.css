@@ -78,12 +78,6 @@ html.ie-lite .oi *,html.ie-lite .oi{transition:none!important;animation:none!imp
 .su-ok{margin:0;font-weight:700;color:#7ee2a0}
 
 /* v91: ONE centred island group for the status pill and the music island (PC and phone). It sits just under the header so it never covers the logo or the menu. */
-.ie-isl{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:9998;display:flex;justify-content:center;align-items:flex-start;gap:8px;padding:0 12px;pointer-events:none}
-.ie-isl>*{pointer-events:auto}
 /* while the peek title, the expanded card or the full player is showing, the status pill steps aside so the player stays exactly centred */
-.ie-isl.mx>.oi{opacity:0;max-width:0;overflow:hidden;pointer-events:none;margin-right:-8px}
 /* a menu is open: the island waits behind it */
-.ie-isl{transition:opacity .2s ease}
-html:has(#mx.on) .ie-isl,html:has(#nl.open) .ie-isl,body.menu-open .ie-isl{opacity:0}
-html:has(#mx.on) .ie-isl>*,html:has(#nl.open) .ie-isl>*,body.menu-open .ie-isl>*{pointer-events:none}
 @media print{.ie-isl{display:none!important}}

@@ -30,6 +30,16 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+### v2.0 - shell (one island, songs across pages, new squads)
+Run `npm run build`, deploy. No SQL changes.
+- New `src/js/pre.js` + `src/js/shell.js` + `src/css/shell.css` on every public page: header with Home, Elite Island (music + live status), page switching without reload (songs keep playing), shared song engine used by the Elite Player page.
+- Song search needs no key: `/api/yt-search` uses `YOUTUBE_API_KEY` if set, otherwise YouTube's public results page, then Invidious/Piped mirrors. Browsers never call the mirrors (CSP).
+- Squads rebuilt (`src/js/squads.01.js`, `src/css/squads.css`). Phones load 560px copies of big images.
+- Removed: old island/music island/gesture/joined-island scripts and styles (island.js, miniplayer.js, v1.js, v99.js and their CSS), the iframe page opener in ui.js, the old squads styles.
+- Elite HQ (Control Room): new design and motion layer `admin.v100.css` + `admin.v100.js` (status chip, sidebar collapse, count-up numbers, quick actions, staggered entrances, new toast/inputs/buttons).
+- Theme song: original 60s instrumental `site/audio/theme.mp3` (menu → Theme song, or island → Play theme song). It is first in the queue and plays through the same island.
+- Songs from your own device still play only on the Elite Player page.
+
 ### v1 - one island (on top of v99)
 Run `npm run build`, deploy. No SQL changes. New files: `src/js/v1.js`, `src/css/v1.css` (loaded after v99; island.js and miniplayer.js are untouched).
 - **One capsule:** the status pill (live / next tournament / Room ID / your team) and the music island are joined into a single island in the header lane: same height, no gap, one soft seam.

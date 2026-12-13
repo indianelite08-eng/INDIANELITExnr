@@ -133,7 +133,13 @@
     s.onerror = function () { yt.loading = false; failed("YouTube could not be loaded. Check your connection."); };
     d.head.appendChild(s);
   }
+  function ensureAdapter() {
+    if (!(window.IE && IE.adapter) || yt.p) return !!yt.p;
+    yt.p = IE.adapter({ state: ytState, error: ytError, track: function (c) { if (c.id === "IE_THEME_01") { try { audio.pause(); } catch (e) {} return; } var t = findYt(c.id) || addYt({ id: c.id, title: c.t, channel: c.a }, false); if (t && !(cur() && cur().yt === c.id)) select(S.list.indexOf(t), true); } });
+    yt.ready = true; return true;
+  }
   function mountYT(id, autoplay) {
+    if (ensureAdapter()) { if (kind === "y") ytLoad(id, autoplay); return; }
     loadYT(function () {
       if (kind !== "y") return;
       if (!yt.p) {
@@ -219,7 +225,7 @@
     var wasYT = kind === "y";
     if (t.yt) {
       kind = "y"; audio.pause(); audio.removeAttribute("src"); audio.load();
-      stage.classList.add("is-yt"); ytBox.hidden = false;
+      if (window.IE && IE.adapter) { stage.classList.remove("is-yt"); ytBox.hidden = true; } else { stage.classList.add("is-yt"); ytBox.hidden = false; }
       mountYT(t.yt, autoplay);
     } else {
       kind = "a"; stage.classList.remove("is-yt"); ytBox.hidden = true;
@@ -531,15 +537,13 @@
     var id = ytId(q);
     if (id) { addYt({ id: id, title: "YouTube video", channel: "" }, true); $("#mp-sq").value = ""; return; }
     if (srBusy) return; srBusy = 1; $("#mp-sgo").disabled = true; srNote("Searching…", "busy");
-    fetch("/api/yt-search?q=" + encodeURIComponent(q), { cache: "no-store" })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (o) {
-        if (!o.ok) { srNote(o.j && o.j.error || "Search is unavailable right now. Paste a YouTube link instead.", "err"); return; }
-        var items = (o.j.items || []).filter(function (r) { return r && /^[A-Za-z0-9_-]{11}$/.test(r.id || ""); });
+    (window.IE && IE.search ? IE.search(q) : Promise.reject(new Error("Search is unavailable. Paste a YouTube link instead.")))
+      .then(function (items) {
+        items = (items || []).filter(function (r) { return r && /^[A-Za-z0-9_-]{11}$/.test(r.id || ""); });
         if (!items.length) { srNote("No playable songs found for “" + q + "”. Try the artist and song name.", ""); return; }
         srShow(items, q);
       })
-      .catch(function () { srNote("Could not reach search. Check your internet, or paste a YouTube link.", "err"); })
+      .catch(function (er) { srNote((er && er.message) || "Could not reach search. Check your internet, or paste a YouTube link.", "err"); })
       .then(function () { srBusy = 0; $("#mp-sgo").disabled = false; });
   });
 
@@ -663,35 +667,23 @@
   var LS_ISL = "ie_lwp", handReady = false;
   function islRead() { var o = lsGet(LS_ISL, null); return o && typeof o === "object" ? o : null; }
   function handoff() {
-    if (!handReady || !S.list.length) return;
-    var o = islRead() || {}, q = [], seen = {};
+    if (!handReady || !S.list.length || !(window.IE && IE.setQueue)) return;
+    var q = [], seen = {};
     S.list.forEach(function (t) { if (t.yt && !seen[t.yt] && q.length < 300) { seen[t.yt] = 1; q.push({ id: t.yt, t: t.title, a: t.artist }); } });
-    var c = cur(), ci = -1;
-    if (c && c.yt) ci = q.findIndex(function (x) { return x.id === c.yt; });
-    o.q = q;
-    if (ci >= 0) { o.i = ci; o.pos = Math.floor(engTime()); o.play = !!S.playing; }
-    else { o.play = false; if (!(o.i >= 0 && o.i < q.length)) o.i = 0; } // a file from this device cannot play on other pages
-    o.v = Math.round(S.vol * 100);
-    lsSet(LS_ISL, o);
+    var c = cur(); IE.setQueue(q, c && c.yt ? c.yt : undefined);
   }
   function adoptIsland() {
+    ensureAdapter();
     var o = islRead(); if (!o || !Array.isArray(o.q) || !o.q.length) return;
     var keep = cur() && cur().id, added = 0;
     o.q.forEach(function (x) {
-      if (!x || !/^[\w-]{11}$/.test(x.id) || findYt(x.id) || mine.length >= MAXMINE) return;
+      if (!x || x.id === "IE_THEME_01" || !/^[\w-]{11}$/.test(x.id) || findYt(x.id) || mine.length >= MAXMINE) return;
       var t = normTrack({ id: uid(), title: x.t || "YouTube track", artist: x.a || "", yt: x.id }, true); if (t) { mine.push(t); added++; }
     });
     if (added) { persistMine(); rebuildList(keep); }
-    var c = o.q[o.i];
-    if (o.play && c) {
-      var t = findYt(c.id);
-      if (t) {
-        S.tab = t.mine ? "mine" : "team";
-        [].slice.call($("#mp-tabs").children).forEach(function (x) { if (x.tagName === "BUTTON") x.classList.toggle("on", x.getAttribute("data-t") === S.tab); });
-        startAt = +o.pos || 0; select(S.list.indexOf(t), true); say("Continuing from the Elite Island. Press play if it does not start.");
-      }
-      o.play = false; lsSet(LS_ISL, o);
-    }
+    ensureAdapter();
+    var nw = window.IE && IE.now ? IE.now() : null;
+    if (nw && nw.has && nw.playing) { var t = findYt(nw.id); if (t) { S.tab = t.mine ? "mine" : "team"; [].slice.call($("#mp-tabs").children).forEach(function (x) { if (x.tagName === "BUTTON") x.classList.toggle("on", x.getAttribute("data-t") === S.tab); }); select(S.list.indexOf(t), true); } }
     renderQueue();
   }
   addEventListener("pagehide", handoff);
