@@ -31,7 +31,7 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 
 ## 4. Version history
 ### v2.5 (built on v1.9)
-- Only changes on top of 1.9: theme song (`site/audio/theme.mp3`, first track in the island), the Elite Island from v2.4 (in the header lane, never overlaps; hidden on the Elite Player page, which plays through the same engine), left page menu with Home, shown as a horizontal dropdown row like the v2.4 menu (More dropdown stays on the right), motion always on (lite mode and the animations switch are gone), pages reload by themselves on a new release unless a song is playing, one colour look only, merch turned off (jersey store at /shop.html stays).
+- Only changes on top of 1.9: theme song (`site/audio/theme.mp3`, first track in the island), the Elite Island from v2.4 (in the header lane, never overlaps; hidden on the Elite Player page, which plays through the same engine), left page menu with Home, shown as a horizontal dropdown row like the v2.4 menu (the right three-line menu shows every group as a horizontal row, fully visible above the tab bar), motion always on (lite mode and the animations switch are gone), pages reload by themselves on a new release unless a song is playing, one colour look only, merch turned off (jersey store at /shop.html stays).
 ### v1 - one island (on top of v99)
 Run `npm run build`, deploy. No SQL changes. New files: `src/js/v1.js`, `src/css/v1.css` (loaded after v99; island.js and miniplayer.js are untouched).
 - **One capsule:** the status pill (live / next tournament / Room ID / your team) and the music island are joined into a single island in the header lane: same height, no gap, one soft seam.

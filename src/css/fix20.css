@@ -37,3 +37,17 @@ html body>main>*:nth-child(2){animation-delay:.06s}html body>main>*:nth-child(3)
 /* one look only: colour switches are hidden */
 .ie-th,#ie-th,#thb,.lwp-th,[data-ie-theme],#tp,.tp-open{display:none!important}
 .ie-lm-d[hidden],.ie-lm-sc[hidden]{display:none!important}
+
+/* right three-line menu: v2.4 glass dropdown look, every group shown as a horizontal row, nothing hidden behind the tab bar */
+html body #nl{left:8px!important;right:8px!important;width:auto!important;height:auto!important;max-height:none!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden;padding:10px 10px 14px!important;border-radius:24px!important;background:rgba(14,16,26,.97)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)!important;transform-origin:calc(100% - 28px) 0}
+html body #nl .mgrp{margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important}
+html body #nl .mgrp h5{margin:6px 6px 6px!important;padding:0!important;cursor:default;pointer-events:none;font-size:11px!important;letter-spacing:.16em}
+html body #nl .mgrp h5 s{display:none!important}
+html body #nl .mgrp .mlist,html body #nl .mgrp.shut .mlist{display:flex!important;flex-wrap:nowrap!important;gap:8px;height:auto!important;max-height:none!important;opacity:1!important;visibility:visible!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 8px!important;scroll-snap-type:x proximity;scrollbar-width:none;transform:none!important}
+html body #nl .mlist::-webkit-scrollbar{display:none}
+html body #nl .mlist .mo{flex:0 0 auto!important;width:auto!important;min-width:148px;max-width:210px;scroll-snap-align:start;margin:0!important;padding:12px 14px!important;border-radius:16px!important;background:rgba(255,255,255,.06)!important;transition:background .15s,transform .3s var(--sp)}
+html body #nl .mlist .mo:hover,html body #nl .mlist .mo:focus-visible{background:rgba(255,255,255,.12)!important;transform:translateY(-3px)}
+html body #nl .mlist .mo.cur{background:rgba(255,153,51,.2)!important}
+html body #nl .mlist .mo small{display:block;white-space:normal;line-height:1.25;margin-top:4px}
+@media(min-width:900px){html body #nl{left:auto!important;right:12px!important;width:min(760px,calc(100vw - 24px))!important;bottom:auto!important;max-height:calc(100vh - 100px)!important}}
+html body #nl.open,html body #nl{translate:none!important;margin:0!important}html body #nl.open{transform:none!important;opacity:1!important}
