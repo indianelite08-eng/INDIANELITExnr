@@ -473,25 +473,72 @@ document.addEventListener("click",function(e){
  setTimeout(function(){r.classList.remove("ie-pt-out")},2500)
 },false)})();
 
-/* v2.0 · left menu: a page drawer on the left of every header (Home first). The "More" dropdown stays on the right. */
+/* v2.6 · the ONE site menu. Replaces the old dropdown menus and the three-line menu: one button in the header opens one panel, every group is a horizontal row. */
 (function () {
   var d = document; if (/admin|control-room/.test(location.pathname)) return;
-  var LINKS = [["Home", "/", "⌂"], ["Tournaments", "/tournaments.html", "🏆"], ["Squads", "/squads.html", "👥"], ["Results", "/results.html", "📊"], ["Trophy room", "/awards.html", "🥇"], ["Highlights", "/gallery.html", "🎬"], ["Jersey store", "/shop.html", "👕"], ["Fan zone", "/community.html", "💬"], ["Elite Player", "/player.html", "♪"], ["Our dream", "/dream.html", "✦"], ["Rules & FAQ", "/rules.html", "?"], ["Register", "/register.html", "✍"]];
-  function key(p) { return (p.replace(/\/index\.html$/, "/").replace(/\.html$/, "")) || "/"; }
+  var GROUPS = [["Compete", [["/tournaments.html", "Tournaments", "Events, schedule, groups, points table"], ["/register.html", "Register team", "Enter a tournament"], ["/register.html#status", "My registration", "Approval, group and room"], ["/results.html", "Results", "Winners and final tables"], ["/gallery.html", "Highlights", "Clips, photos and winners"], ["/#lv", "Live & replays", "Streams and replays"]]], ["Team", [["/squads.html", "Squads", "Rosters and player cards"], ["/#f", "Founders", "The people behind it"], ["/#b", "About us", "Who we are"], ["/dream.html", "Our dream", "Where we are headed"], ["/awards.html", "Trophy room", "Awards and certificates"], ["/community.html", "Fan zone", "News and fan polls"]]], ["Play", [["/#mp", "Maps", "All Free Fire maps"], ["/#qz", "Role finder", "Which role are you?"], ["/#gp", "Game plan", "Role tips and callouts"], ["/player.html", "Elite Player", "Music with a wavy seekbar"], ["/rules.html", "Rules & FAQ", "Fair play and answers"]]], ["Shop", [["/shop.html", "Jersey shop", "Pay with UPI, track orders"], ["/#k", "Official kit", "Jerseys and AR try-on"]]], ["Join", [["/#j", "Join tryouts", "Apply to play"], ["/#fq", "Tryout steps", "Before you apply"], ["/#spn", "Partner with us", "Sponsors and collabs"], ["/#support", "Support", "Get technical help"]]]];
+  function key(p) { return (p.split("#")[0].replace(/\/index\.html$/, "/").replace(/\.html$/, "")) || "/"; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function build() {
-    if (d.getElementById("ie-lm")) return; var hd = d.querySelector("header"); if (!hd) return;
-    var b = d.createElement("button"); b.type = "button"; b.id = "ie-lm"; b.className = "ie-lm"; b.setAttribute("aria-label", "Open page menu"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "ie-lmd");
+    if (d.getElementById("ie-lm")) return; var hd = d.querySelector("header .hd") || d.querySelector("header"); if (!hd) return;
+    var b = d.createElement("button"); b.type = "button"; b.id = "ie-lm"; b.className = "ie-lm"; b.setAttribute("aria-label", "Open menu"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "ie-lmd");
     b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" opacity=".55"/></svg>';
     hd.insertBefore(b, hd.firstChild);
     var sc = d.createElement("div"); sc.className = "ie-lm-sc"; sc.hidden = true;
-    var dr = d.createElement("nav"); dr.id = "ie-lmd"; dr.className = "ie-lm-d"; dr.setAttribute("aria-label", "Pages"); dr.hidden = true;
-    var cur = key(location.pathname);
-    dr.innerHTML = '<button type="button" class="ie-lm-x" aria-label="Close menu">✕</button>' + LINKS.map(function (l, i) { return '<a href="' + l[1] + '"' + (key(l[1]) === cur ? ' class="on" aria-current="page"' : '') + ' style="--i:' + i + '"><span aria-hidden="true">' + l[2] + '</span>' + l[0] + '</a>'; }).join("");
+    var dr = d.createElement("nav"); dr.id = "ie-lmd"; dr.className = "ie-lm-d"; dr.setAttribute("aria-label", "Site menu"); dr.hidden = true;
+    var cur = key(location.pathname), n = 0;
+    dr.innerHTML = '<div class="lm-top"><a class="lm-home' + (cur === "/" ? " on" : "") + '" href="/">⌂ Home</a><span>Menu</span><button type="button" class="ie-lm-x" aria-label="Close menu">✕</button></div>' +
+      GROUPS.map(function (g, gi) { return '<section class="lm-g" aria-label="' + esc(g[0]) + '"><h5><em>0' + (gi + 1) + '</em>' + esc(g[0]) + '</h5><div class="lm-row">' + g[1].map(function (l) { var on = key(l[0]) === cur && l[0].indexOf("#") < 0; return '<a href="' + l[0] + '"' + (on ? ' class="on" aria-current="page"' : "") + ' style="--i:' + (n++) + '"><b>' + esc(l[1]) + '</b><small>' + esc(l[2]) + '</small></a>'; }).join("") + '</div></section>'; }).join("");
     d.body.appendChild(sc); d.body.appendChild(dr);
-    function tog(o) { if (o) { var hh = d.querySelector("header"); dr.style.top = Math.round((hh ? hh.getBoundingClientRect().bottom : 60) + 8) + "px"; sc.hidden = dr.hidden = false; void dr.offsetWidth; } d.documentElement.classList.toggle("ie-lm-open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); if (!o) setTimeout(function () { if (!d.documentElement.classList.contains("ie-lm-open")) sc.hidden = dr.hidden = true; }, 360); else dr.querySelector("a").focus(); }
-    b.addEventListener("click", function (e) { e.stopPropagation(); tog(true); });
+    function tog(o) { if (o) { var hh = d.querySelector("header"); dr.style.setProperty("--top", Math.round((hh ? hh.getBoundingClientRect().bottom : 60) + 8) + "px"); sc.hidden = dr.hidden = false; void dr.offsetWidth; } d.documentElement.classList.toggle("ie-lm-open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); if (!o) setTimeout(function () { if (!d.documentElement.classList.contains("ie-lm-open")) sc.hidden = dr.hidden = true; }, 360); else dr.querySelector(".lm-home").focus(); }
+    b.addEventListener("click", function (e) { e.stopPropagation(); tog(!d.documentElement.classList.contains("ie-lm-open")); });
     sc.addEventListener("click", function () { tog(false); }); dr.querySelector(".ie-lm-x").addEventListener("click", function () { tog(false); b.focus(); });
+    dr.addEventListener("click", function (e) { if (e.target.closest("a")) tog(false); });
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.documentElement.classList.contains("ie-lm-open")) { tog(false); b.focus(); } });
   }
   if (d.body) build(); else d.addEventListener("DOMContentLoaded", build);
+})();
+
+/* v2.9 · site basics: one footer with the right year and clickable contacts on every page, auto-links for phone numbers and emails, online/offline messages. */
+(function () {
+  var d = document; if (/admin|control-room/.test(location.pathname)) return;
+  var Y = new Date().getFullYear(), TEL = "+919064977097", MAIL = "indianelite08@gmail.com";
+  function home() { return /^\/(index\.html)?$/.test(location.pathname); }
+  function footer() {
+    if (home()) {
+      var cp = d.querySelector(".cp span"); if (cp && !/©\s*\d{4}/.test(cp.textContent)) cp.innerHTML = cp.innerHTML.replace("© Indian Elite", "© " + Y + " Indian Elite");
+      [].forEach.call(d.querySelectorAll("a[data-lgl]"), function (a) { if (a.getAttribute("href") === "#") a.setAttribute("href", "/" + a.getAttribute("data-lgl") + ".html"); });
+      setTimeout(function () { [].forEach.call(d.querySelectorAll('a[data-dc],a[data-kc]'), function (a) { var h = a.getAttribute("href"); if (!h || h === "#") a.hidden = true; }); }, 3500);
+      return;
+    }
+    if (d.getElementById("ie-ft")) return;
+    [].forEach.call(d.querySelectorAll("footer"), function (f) { if (/Back to the website/i.test(f.textContent) || !f.textContent.trim()) f.remove(); });
+    if (d.querySelector("footer")) return;
+    var f = d.createElement("footer"); f.id = "ie-ft"; f.className = "ie-ft";
+    f.innerHTML = '<div class="ie-ft-in"><a class="ie-ft-br" href="/" aria-label="Indian Elite home"><img src="/icon-96.png" width="32" height="32" alt="" loading="lazy">INDIAN<b>ELITE</b></a>' +
+      '<nav class="ie-ft-n" aria-label="Footer"><a href="/">Home</a><a href="/tournaments.html">Tournaments</a><a href="/squads.html">Squads</a><a href="/results.html">Results</a><a href="/shop.html">Jersey store</a><a href="/rules.html">Rules</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>' +
+      '<p class="ie-ft-c"><a href="tel:' + TEL + '">+91 90649 77097</a><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="https://www.instagram.com/indianelite.in/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@indianelite_in" target="_blank" rel="noopener">YouTube</a></p>' +
+      '<p class="ie-ft-cp">© ' + Y + ' Indian Elite Esports. All rights reserved. Not affiliated with Garena or Free Fire.</p></div>';
+    d.body.appendChild(f);
+  }
+  var PH = /(\+91[\s-]?\d{5}[\s-]?\d{5})|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
+  function autolink(root) {
+    var w = d.createTreeWalker(root || d.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; if (!p || !PH.test(n.nodeValue)) { PH.lastIndex = 0; return NodeFilter.FILTER_REJECT; } PH.lastIndex = 0; return p.closest("a,button,input,textarea,script,style,select,option,[contenteditable],.ie-isl,#ie-lmd,code") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.slice(0, 60).forEach(function (t) {
+      var s = t.nodeValue, f = d.createDocumentFragment(), last = 0, m; PH.lastIndex = 0;
+      while ((m = PH.exec(s))) { f.appendChild(d.createTextNode(s.slice(last, m.index))); var a = d.createElement("a"); a.textContent = m[0]; a.href = m[1] ? "tel:" + m[1].replace(/[\s-]/g, "") : "mailto:" + m[2]; f.appendChild(a); last = m.index + m[0].length; }
+      f.appendChild(d.createTextNode(s.slice(last))); t.parentNode.replaceChild(f, t);
+    });
+  }
+  var tt = 0;
+  function say(msg, bad) {
+    var t = d.getElementById("ie-net"); if (!t) { t = d.createElement("div"); t.id = "ie-net"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); d.body.appendChild(t); }
+    t.className = "ie-net " + (bad ? "bad" : "ok") + " on"; t.textContent = msg; clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, bad ? 6000 : 2600);
+  }
+  window.ieSay = say;
+  function init() { footer(); autolink(); setTimeout(function () { autolink(); }, 2500); }
+  if (d.body) init(); else d.addEventListener("DOMContentLoaded", init);
+  window.addEventListener("offline", function () { say("You are offline. Some things may not load or save until you are back online.", true); });
+  window.addEventListener("online", function () { say("Back online.", false); });
 })();

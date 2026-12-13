@@ -4,18 +4,28 @@
 html body .ie-lm{order:-1!important;margin:0 8px 0 0!important;flex:none;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .2s,transform .35s var(--sp);position:relative;z-index:3}
 html body .ie-lm:hover{background:rgba(255,255,255,.15);transform:scale(1.06)}html body .ie-lm:active{transform:scale(.92)}
 .ie-lm-sc{position:fixed;inset:0;z-index:20000;background:rgba(2,3,6,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
-/* page menu: the v2.4 dropdown look (glass panel under the header), laid out in one horizontal row */
-.ie-lm-d{position:fixed;left:8px;right:8px;top:70px;z-index:20001;display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px 52px 8px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:24px;background:rgba(14,16,26,.97);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55);transform-origin:28px 0;opacity:0;transform:scale(.92) translateY(-10px);transition:opacity .2s,transform .35s var(--sp)}
-.ie-lm-d::-webkit-scrollbar{display:none}
+/* THE one menu (v2.6): glass panel under the header, every group a horizontal row */
+.ie-lm-d{position:fixed;left:8px;right:8px;top:var(--top,70px);z-index:20001;max-height:calc(100vh - var(--top,70px) - 90px);overflow-y:auto;overflow-x:hidden;padding:10px 10px 12px;border-radius:24px;background:rgba(14,16,26,.97);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55);transform-origin:28px 0;opacity:0;transform:scale(.94) translateY(-10px);transition:opacity .2s,transform .35s var(--sp)}
 .ie-lm-open .ie-lm-sc{opacity:1}.ie-lm-open .ie-lm-d{opacity:1;transform:none}
-.ie-lm-x{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px;min-height:0;padding:0}
-.ie-lm-d a{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:84px;padding:14px 10px 12px;border-radius:16px;color:#e8eaf2;text-decoration:none;font:600 13px/1.1 var(--bf,system-ui);text-align:center;white-space:nowrap;transition:background .15s,transform .3s var(--sp);animation:lmTile .45s var(--sp) both;animation-delay:calc(var(--i)*28ms + 60ms)}
-.ie-lm-d a span{font-size:22px;line-height:1}
-.ie-lm-d a:hover,.ie-lm-d a:focus-visible{background:rgba(255,255,255,.1);outline:0;transform:translateY(-3px)}
-.ie-lm-d a.on{background:rgba(255,153,51,.18);color:#ffd9ae}
-@keyframes lmTile{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.lm-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.lm-top span{flex:1;text-align:center;font:700 11px/1 var(--bf,system-ui);letter-spacing:.3em;text-transform:uppercase;color:#8e93a6}
+.lm-home{padding:10px 16px;border-radius:999px;background:rgba(255,153,51,.16);color:#ffd9ae;text-decoration:none;font:700 14px/1 var(--bf,system-ui)}.lm-home.on{background:var(--ac,#ff9933);color:#160c00}
+.ie-lm-x{width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px;min-height:0;padding:0}
+.lm-g{margin:8px 0 2px}
+.lm-g h5{display:flex;align-items:center;gap:8px;margin:6px 6px 8px;font:800 11px/1 var(--bf,system-ui);letter-spacing:.16em;text-transform:uppercase;color:#e8eaf2}
+.lm-g h5 em{font-style:normal;padding:3px 6px;border-radius:6px;background:var(--ac,#ff9933);color:#160c00;letter-spacing:0}
+.lm-row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lm-row::-webkit-scrollbar{display:none}
+.lm-row a{flex:0 0 auto;min-width:150px;max-width:210px;scroll-snap-align:start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;transition:background .15s,transform .3s var(--sp);animation:lmTile .45s var(--sp) both;animation-delay:calc(var(--i)*22ms + 50ms)}
+.lm-row a b{display:block;font:800 14px/1.15 var(--bf,system-ui);letter-spacing:.03em;text-transform:uppercase}
+.lm-row a small{display:block;margin-top:4px;color:#a2a7ba;font:500 12px/1.25 var(--bf,system-ui);white-space:normal}
+.lm-row a:hover,.lm-row a:focus-visible{background:rgba(255,255,255,.12);outline:0;transform:translateY(-3px)}
+.lm-row a.on{background:rgba(255,153,51,.2)}
+@keyframes lmTile{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
 html.ie-lm-open .ie-isl{opacity:0;pointer-events:none}
-@media(min-width:900px){.ie-lm-d{left:12px;right:auto;max-width:calc(100vw - 24px);padding-right:52px}}
+.ie-lm-d[hidden],.ie-lm-sc[hidden]{display:none!important}
+@media(min-width:900px){.ie-lm-d{left:12px;right:auto;width:min(780px,calc(100vw - 24px))}}
+/* the old menus are gone: dropdown groups, More dropdown and the three-line menu */
+html body .ie-dd,html body header #mb,html body header .mbtn,html body #mb,html body #pn,html body nav.pn,html body .pn,html body .ie-hb,html body #nl,html body #mx,html body #ie-more,html body .ie-morebtn,html body .ie-mm{display:none!important}
 /* the More dropdown always opens at the right edge */
 html body #mx{left:auto!important;right:8px!important;transform-origin:calc(100% - 24px) 0}
 @media(min-width:761px){html body #mx{right:max(12px,calc((100vw - 1180px)/2))!important}}
@@ -38,16 +48,32 @@ html body>main>*:nth-child(2){animation-delay:.06s}html body>main>*:nth-child(3)
 .ie-th,#ie-th,#thb,.lwp-th,[data-ie-theme],#tp,.tp-open{display:none!important}
 .ie-lm-d[hidden],.ie-lm-sc[hidden]{display:none!important}
 
-/* right three-line menu: v2.4 glass dropdown look, every group shown as a horizontal row, nothing hidden behind the tab bar */
-html body #nl{left:8px!important;right:8px!important;width:auto!important;height:auto!important;max-height:none!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden;padding:10px 10px 14px!important;border-radius:24px!important;background:rgba(14,16,26,.97)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)!important;transform-origin:calc(100% - 28px) 0}
-html body #nl .mgrp{margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important}
-html body #nl .mgrp h5{margin:6px 6px 6px!important;padding:0!important;cursor:default;pointer-events:none;font-size:11px!important;letter-spacing:.16em}
-html body #nl .mgrp h5 s{display:none!important}
-html body #nl .mgrp .mlist,html body #nl .mgrp.shut .mlist{display:flex!important;flex-wrap:nowrap!important;gap:8px;height:auto!important;max-height:none!important;opacity:1!important;visibility:visible!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 8px!important;scroll-snap-type:x proximity;scrollbar-width:none;transform:none!important}
-html body #nl .mlist::-webkit-scrollbar{display:none}
-html body #nl .mlist .mo{flex:0 0 auto!important;width:auto!important;min-width:148px;max-width:210px;scroll-snap-align:start;margin:0!important;padding:12px 14px!important;border-radius:16px!important;background:rgba(255,255,255,.06)!important;transition:background .15s,transform .3s var(--sp)}
-html body #nl .mlist .mo:hover,html body #nl .mlist .mo:focus-visible{background:rgba(255,255,255,.12)!important;transform:translateY(-3px)}
-html body #nl .mlist .mo.cur{background:rgba(255,153,51,.2)!important}
-html body #nl .mlist .mo small{display:block;white-space:normal;line-height:1.25;margin-top:4px}
-@media(min-width:900px){html body #nl{left:auto!important;right:12px!important;width:min(760px,calc(100vw - 24px))!important;bottom:auto!important;max-height:calc(100vh - 100px)!important}}
-html body #nl.open,html body #nl{translate:none!important;margin:0!important}html body #nl.open{transform:none!important;opacity:1!important}
+html body header #mb,html body header .mbtn,html body #mb{visibility:hidden!important;position:absolute!important;width:0!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;pointer-events:none!important;border:0!important}
+html:root:root body header#hd .hd #mb.mbtn,html:root:root body header#hd #mb,html:root:root body #pn.pn,html:root:root body #thb{display:none!important;width:0!important;min-width:0!important;margin:0!important}
+html body .ie-lm-d{background:#0e101a!important}
+.lm-row a small{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.lm-row a{min-width:160px;padding:10px 14px}
+.lm-g{margin:4px 0 0}.lm-g h5{margin:4px 6px 6px}.lm-row{padding-bottom:4px}
+
+/* v2.9 basics: footer, safety against sideways scrolling, tap targets, messages */
+html,body{max-width:100%;overflow-x:clip}
+img,video,svg,canvas,iframe,table{max-width:100%}
+img,video{height:auto}
+.mp-now,.mp-stage,.mp-meta,.mp-art,.mp-q{max-width:100%;box-sizing:border-box}
+pre,code{overflow-x:auto;max-width:100%}
+.ie-ft{margin-top:48px;padding:32px 16px calc(96px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08);color:#a2a7ba;font:500 14px/1.5 var(--bf,system-ui);text-align:center}
+@media(min-width:900px){.ie-ft{padding-bottom:36px}}
+.ie-ft-in{max-width:960px;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.ie-ft-br{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:800 15px/1 var(--hf,system-ui);letter-spacing:.14em}.ie-ft-br b{color:var(--ac,#ff9933)}.ie-ft-br img{border-radius:9px}
+.ie-ft-n,.ie-ft-c{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:0}
+.ie-ft a{color:#c9ccd8;text-decoration:none;padding:9px 10px;border-radius:10px;transition:background .15s,color .15s}
+.ie-ft a:hover,.ie-ft a:focus-visible{background:rgba(255,255,255,.08);color:#fff;outline:0}
+.ie-ft-c a{color:var(--ac,#ff9933)}
+.ie-ft-cp{margin:6px 0 0;font-size:12.5px;opacity:.8}
+@media(pointer:coarse){.cp a,footer a{display:inline-block;padding:8px 6px}}
+main a[href^="tel:"],main a[href^="mailto:"],.ie-ft a[href^="tel:"],.ie-ft a[href^="mailto:"]{text-underline-offset:3px}
+.ie-net{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:30000;max-width:min(92vw,420px);padding:12px 18px;border-radius:16px;background:#12151f;color:#fff;font:600 14px/1.35 var(--bf,system-ui);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,16px) scale(.96);pointer-events:none;transition:opacity .25s,transform .4s var(--sp)}
+.ie-net.on{opacity:1;transform:translate(-50%,0)}.ie-net.bad{box-shadow:0 0 0 1.5px #ff5a5a,0 18px 44px rgba(0,0,0,.55)}.ie-net.ok{box-shadow:0 0 0 1.5px #22c26b,0 18px 44px rgba(0,0,0,.55)}
+.mp,.mp.in,.mp>*,.mp-now,.mp-now>*,.mp-stage,.mp-meta{min-width:0}
+.mp-now{width:100%;max-width:100%;box-sizing:border-box}
+.mp-now .mp-stage{width:min(100%,360px);margin-left:auto;margin-right:auto}
