@@ -18,7 +18,9 @@ after(async () => { await browser?.close(); srv?.server.close(); });
 
 // Every non-local request is answered locally so tests never touch the network.
 async function newPage(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
+  const { intro, ...ctxOpts } = opts; // intro: true lets the opening wordmark play (it is switched off for every other test)
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...ctxOpts });
+  if (!intro) await ctx.addInitScript(() => { try { localStorage.setItem('ie_intro', '0'); } catch (e) {} });
   await ctx.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); });
   const posts = [];
   await ctx.route(u => !u.href.startsWith(srv.base), route => {
@@ -141,13 +143,27 @@ test('v2.5: island sits in the header lane (no overlap), left menu, theme song p
   const g = await page.evaluate(() => { const hd = document.querySelector('header'), n = document.querySelector('#ie-notch .n-body').getBoundingClientRect(), bs = [...hd.querySelectorAll('button')].map(b => b.getBoundingClientRect()); return { lane: !!document.querySelector('#ie-isl #ie-notch'), clash: bs.some(m => !(n.right < m.left || n.left > m.right || n.bottom < m.top || n.top > m.bottom)), lm: !!document.getElementById('ie-lm') }; });
   assert.ok(g.lane && g.lm, 'island in lane and left menu present'); assert.equal(g.clash, false, 'island does not touch header buttons');
   await page.click('#ie-lm'); await page.waitForTimeout(700);
-  assert.ok(await page.evaluate(() => !!document.querySelector('#ie-lmd a[href="/"]')), 'drawer has Home');
-  await page.click('.ie-lm-x'); await page.waitForTimeout(500);
+  assert.ok(await page.evaluate(() => !!document.querySelector('#m2 a[href="/"]')), 'drawer has Home');
+  await page.click('#ie-lm'); await page.waitForTimeout(500);
   await page.click('.n-body'); await page.waitForTimeout(800); await page.click('[data-a=pp]'); await page.waitForTimeout(1500);
   assert.ok(await page.evaluate(() => /Theme/.test(IE.now().title) && IE.now().pos > 0.3), 'theme song plays');
   await page.goto(srv.base + '/player.html', { waitUntil: 'load' }); await page.waitForTimeout(1200);
   assert.equal(await page.evaluate(() => !!document.getElementById('ie-notch')), false, 'no island on the Elite Player page');
   await page.goto(srv.base + '/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
   assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('shop')).display), 'none', 'merch section is off');
+  await ctx.close();
+});
+
+test('opening intro: animated INDIAN ELITE wordmark plays once per session and a tap skips it', { skip: !exe && 'no Chrome' }, async () => {
+  const { ctx, page, problems } = await newPage({ intro: true });
+  await page.goto(srv.base + '/', { waitUntil: 'commit' });
+  await page.waitForSelector('#ie-intro', { timeout: 8000 });
+  assert.equal(await page.evaluate(() => document.getElementById('ie-intro').textContent.replace(/\s+/g, '')), 'INDIANELITE', 'shows the wordmark text, not the logo image');
+  assert.equal(await page.evaluate(() => document.getElementById('ie-intro').querySelectorAll('img').length), 0, 'no logo image in the intro');
+  await page.click('#ie-intro');
+  await page.waitForFunction(() => !document.getElementById('ie-intro') && !document.documentElement.classList.contains('ie-intro-on'), null, { timeout: 8000 });
+  await page.goto(srv.base + '/squads.html', { waitUntil: 'load' }); await page.waitForTimeout(600);
+  assert.equal(await page.evaluate(() => !!document.getElementById('ie-intro')), false, 'does not play again in the same session');
+  assert.deepEqual(problems, [], 'console/page errors');
   await ctx.close();
 });

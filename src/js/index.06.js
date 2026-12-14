@@ -28,7 +28,7 @@ var ENC={it:1,salt:"AAAAAAAAAAAAAAAAAAAAAA==",iv:"AAAAAAAAAAAAAAAA",ct:"AAAAAAAA
 function $(i){return document.getElementById(i)}
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},3500)}
-(function(){var s=$("spl"),d=RM?0:750;try{if(sessionStorage.getItem("ie_spl")){d=0}else sessionStorage.setItem("ie_spl","1")}catch(e){}setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},900)},d)})();
+(function(){var s=$("spl"),d=RM?0:250;try{if(sessionStorage.getItem("ie_spl")){d=0}else sessionStorage.setItem("ie_spl","1")}catch(e){}setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},900)},d)})();
 // header + menu + active link
 var hd=$("hd"),nl=$("nl"),links=[].slice.call(nl.querySelectorAll("a"));
 $("mb").onclick=function(){nl.classList.toggle("open")};links.forEach(function(a){a.addEventListener("click",function(){nl.classList.remove("open")})});
@@ -1046,7 +1046,7 @@ function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add(
 function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){toast("Copy failed")})}catch(e){toast("Copy failed")}}
 /* 1. ticker with IST clock */
 function ticker(){var m=document.querySelector("main"),b=$("lbn");if(!m||$("ixt"))return;var d=document.createElement("div");d.className="ixt";d.id="ixt";var ph0=document.getElementById("ixt-ph");if(ph0)ph0.remove();d.setAttribute("aria-label","Team news");
- var it=["<b>New</b> IE Pros and Girls Lineup","<b>Tryouts open</b> Main Roster slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
+ var it=["<b>New</b> IE Pros roster","<b>Tryouts open</b> Main Roster slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
  var h=it.map(function(x){return"<span>"+x+"</span>"}).join("");d.innerHTML="<div>"+h+h+"</div>";m.insertBefore(d,b?b.nextSibling:m.firstChild);clk()}
 function clk(){var u=document.querySelectorAll("[data-clk]");if(!u.length)return;var t=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});[].forEach.call(u,function(e){e.textContent=t});}
 setInterval(clk,15000);

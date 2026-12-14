@@ -30,6 +30,12 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+### v5 - animated INDIAN ELITE opening (on top of v4)
+Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/css/intro.css` (added to every public page; not the Control Room or the 404 page).
+- When the site opens, an animated **INDIAN ELITE** wordmark (letters rise in one by one, a floating glass slab, orange glow, tricolour line) plays instead of the logo, then fades into the page. About 3 seconds; tap or any key skips it.
+- Plays once per browser session. If the site reloads itself for a new release, it plays again. Off for good on a device: add `?intro=0` to any address (`?intro=1` turns it back on). With "reduce motion" on, the wordmark just appears for a second.
+- New browser test checks it plays once, shows text (no logo image) and can be skipped.
+
 ### v2.9 (site clean-up)
 Better titles and descriptions on every page, a 404 description, admin favicon, one footer on every page (current year, tel and email links, privacy/terms), phone numbers and emails turn into links automatically, online/offline messages, buttons outside forms set to type=button, JPEGs recompressed, a 96px header icon, Elite Player no longer wider than a phone, old home link row removed.
 ### v2.5 (built on v1.9)

@@ -101,7 +101,7 @@ function fx(){
 
 /* ---------- the particle field: a living network that reacts to cursor / finger, click = shockwave ---------- */
 function field(){
- if(R.classList.contains("ie-lite")||(navigator.deviceMemory&&navigator.deviceMemory<=2))return;
+ if(matchMedia("(pointer:coarse)").matches||R.classList.contains("ie-lite")||(navigator.deviceMemory&&navigator.deviceMemory<=2))return;
  var cv=d.createElement("canvas");cv.id="ie-field";cv.setAttribute("aria-hidden","true");d.body.insertBefore(cv,d.body.firstChild);
  var x=cv.getContext("2d");if(!x)return;
  var coarse=matchMedia("(pointer:coarse)").matches,dpr=Math.min(devicePixelRatio||1,coarse?1.25:1.5),W=0,H=0,P=[],rings=[],mx=-1e4,my=-1e4,run=true,last=0,sy=scrollY;

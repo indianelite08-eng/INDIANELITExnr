@@ -15,7 +15,8 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css"
   ],
   "admin": [
    "admin.01.css",
@@ -43,7 +44,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "community": [
    "community.01.css",
@@ -60,7 +63,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "dream": [
    "dream.01.css",
@@ -77,7 +82,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "index": [
    "index.01.css",
@@ -123,7 +130,9 @@
    "squads-home.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -140,7 +149,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "register": [
    "register.01.css",
@@ -158,7 +169,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "results": [
    "results.01.css",
@@ -175,7 +188,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "rules": [
    "site.css",
@@ -192,7 +207,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "squads": [
    "site.css",
@@ -209,7 +226,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "terms": [
    "terms.01.css",
@@ -226,7 +245,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "tournaments": [
    "tournaments.01.css",
@@ -244,7 +265,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "gallery": [
    "site.css",
@@ -261,7 +284,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "player": [
    "player.01.css",
@@ -279,7 +304,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ],
   "shop": [
    "site.css",
@@ -296,7 +323,9 @@
    "v99.css",
    "v1.css",
    "fix20.css",
-   "elite-island.css"
+   "elite-island.css",
+   "mobile.css",
+   "intro.css"
   ]
  },
  "js": [
@@ -342,6 +371,7 @@
   "admin.notify.js",
   "v99.js",
   "push.js",
-  "elite-island.js"
+  "elite-island.js",
+  "intro.js"
  ]
 }

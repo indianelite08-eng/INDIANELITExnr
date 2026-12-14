@@ -473,28 +473,34 @@ document.addEventListener("click",function(e){
  setTimeout(function(){r.classList.remove("ie-pt-out")},2500)
 },false)})();
 
-/* v2.6 · the ONE site menu. Replaces the old dropdown menus and the three-line menu: one button in the header opens one panel, every group is a horizontal row. */
+/* Site menu: full-screen drop-down on phones, five-column drop-down on desktop. */
 (function () {
   var d = document; if (/admin|control-room/.test(location.pathname)) return;
   var GROUPS = [["Compete", [["/tournaments.html", "Tournaments", "Events, schedule, groups, points table"], ["/register.html", "Register team", "Enter a tournament"], ["/register.html#status", "My registration", "Approval, group and room"], ["/results.html", "Results", "Winners and final tables"], ["/gallery.html", "Highlights", "Clips, photos and winners"], ["/#lv", "Live & replays", "Streams and replays"]]], ["Team", [["/squads.html", "Squads", "Rosters and player cards"], ["/#f", "Founders", "The people behind it"], ["/#b", "About us", "Who we are"], ["/dream.html", "Our dream", "Where we are headed"], ["/awards.html", "Trophy room", "Awards and certificates"], ["/community.html", "Fan zone", "News and fan polls"]]], ["Play", [["/#mp", "Maps", "All Free Fire maps"], ["/#qz", "Role finder", "Which role are you?"], ["/#gp", "Game plan", "Role tips and callouts"], ["/player.html", "Elite Player", "Music with a wavy seekbar"], ["/rules.html", "Rules & FAQ", "Fair play and answers"]]], ["Shop", [["/shop.html", "Jersey shop", "Pay with UPI, track orders"], ["/#k", "Official kit", "Jerseys and AR try-on"]]], ["Join", [["/#j", "Join tryouts", "Apply to play"], ["/#fq", "Tryout steps", "Before you apply"], ["/#spn", "Partner with us", "Sponsors and collabs"], ["/#support", "Support", "Get technical help"]]]];
-  function key(p) { return (p.split("#")[0].replace(/\/index\.html$/, "/").replace(/\.html$/, "")) || "/"; }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function build() {
-    if (d.getElementById("ie-lm")) return; var hd = d.querySelector("header .hd") || d.querySelector("header"); if (!hd) return;
-    var b = d.createElement("button"); b.type = "button"; b.id = "ie-lm"; b.className = "ie-lm"; b.setAttribute("aria-label", "Open menu"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "ie-lmd");
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" opacity=".55"/></svg>';
+    var hd = d.querySelector("header .hd") || d.querySelector("header"); if (!hd || d.getElementById("m2")) return;
+    var b = d.createElement("button"); b.type = "button"; b.id = "ie-lm"; b.className = "ie-lm m2-b"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "m2"); b.textContent = "Menu";
     hd.insertBefore(b, hd.firstChild);
-    var sc = d.createElement("div"); sc.className = "ie-lm-sc"; sc.hidden = true;
-    var dr = d.createElement("nav"); dr.id = "ie-lmd"; dr.className = "ie-lm-d"; dr.setAttribute("aria-label", "Site menu"); dr.hidden = true;
-    var cur = key(location.pathname), n = 0;
-    dr.innerHTML = '<div class="lm-top"><a class="lm-home' + (cur === "/" ? " on" : "") + '" href="/">⌂ Home</a><span>Menu</span><button type="button" class="ie-lm-x" aria-label="Close menu">✕</button></div>' +
-      GROUPS.map(function (g, gi) { return '<section class="lm-g" aria-label="' + esc(g[0]) + '"><h5><em>0' + (gi + 1) + '</em>' + esc(g[0]) + '</h5><div class="lm-row">' + g[1].map(function (l) { var on = key(l[0]) === cur && l[0].indexOf("#") < 0; return '<a href="' + l[0] + '"' + (on ? ' class="on" aria-current="page"' : "") + ' style="--i:' + (n++) + '"><b>' + esc(l[1]) + '</b><small>' + esc(l[2]) + '</small></a>'; }).join("") + '</div></section>'; }).join("");
-    d.body.appendChild(sc); d.body.appendChild(dr);
-    function tog(o) { if (o) { var hh = d.querySelector("header"); dr.style.setProperty("--top", Math.round((hh ? hh.getBoundingClientRect().bottom : 60) + 8) + "px"); sc.hidden = dr.hidden = false; void dr.offsetWidth; } d.documentElement.classList.toggle("ie-lm-open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); if (!o) setTimeout(function () { if (!d.documentElement.classList.contains("ie-lm-open")) sc.hidden = dr.hidden = true; }, 360); else dr.querySelector(".lm-home").focus(); }
-    b.addEventListener("click", function (e) { e.stopPropagation(); tog(!d.documentElement.classList.contains("ie-lm-open")); });
-    sc.addEventListener("click", function () { tog(false); }); dr.querySelector(".ie-lm-x").addEventListener("click", function () { tog(false); b.focus(); });
-    dr.addEventListener("click", function (e) { if (e.target.closest("a")) tog(false); });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.documentElement.classList.contains("ie-lm-open")) { tog(false); b.focus(); } });
+    var n = d.createElement("nav"); n.id = "m2"; n.setAttribute("aria-label", "Site menu"); n.hidden = true;
+    var wide = matchMedia("(min-width:900px)");
+    n.innerHTML = '<div class="m2-in"><a class="m2-home" href="/">Home</a>' + GROUPS.map(function (g) {
+      return '<details><summary>' + g[0] + '</summary><div>' + g[1].map(function (l) {
+        return '<a href="' + l[0] + '"' + (l[0] === location.pathname ? ' aria-current="page"' : '') + '><b>' + l[1] + '</b><small>' + (l[2] || '') + '</small></a>'; }).join("") + '</div></details>'; }).join("") + '</div>';
+    d.body.appendChild(n);
+    var all = [].slice.call(n.querySelectorAll("details"));
+    function layout() { all.forEach(function (x, i) { x.open = wide.matches || i === 0; }); }
+    layout(); wide.addEventListener("change", layout);
+    all.forEach(function (x) { x.firstChild.addEventListener("click", function (e) {
+      if (wide.matches) return e.preventDefault();
+      if (!x.open) all.forEach(function (y) { if (y !== x) y.open = false; }); }); });
+    function tog(o) {
+      if (o) n.style.setProperty("--top", Math.max(56, Math.round(d.querySelector("header").getBoundingClientRect().bottom)) + "px");
+      n.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "Close" : "Menu"; d.documentElement.classList.toggle("m2-open", o);
+    }
+    b.addEventListener("click", function (e) { e.stopPropagation(); tog(n.hidden); });
+    n.addEventListener("click", function (e) { if (e.target === n || e.target.closest("a")) tog(false); });
+    d.addEventListener("click", function (e) { if (!n.hidden && !n.contains(e.target)) tog(false); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !n.hidden) { tog(false); b.focus(); } });
   }
   if (d.body) build(); else d.addEventListener("DOMContentLoaded", build);
 })();
