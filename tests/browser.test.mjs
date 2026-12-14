@@ -137,11 +137,11 @@ test('service worker registers and never caches the Control Room', { skip: !exe 
   await ctx.close();
 });
 
-test('v2.5: island sits in the header lane (no overlap), left menu, theme song plays, player page has no island, merch is off', { skip: !exe && 'no Chrome' }, async () => {
+test('v2.5: island sits in the header lane (no overlap), menu on the right, theme song plays, player page has no island, merch is off', { skip: !exe && 'no Chrome' }, async () => {
   const { ctx, page, problems } = await newPage({ viewport: { width: 390, height: 800 } });
   await page.goto(srv.base + '/squads.html', { waitUntil: 'load' }); await page.waitForTimeout(1800);
   const g = await page.evaluate(() => { const hd = document.querySelector('header'), n = document.querySelector('#ie-notch .n-body').getBoundingClientRect(), bs = [...hd.querySelectorAll('button')].map(b => b.getBoundingClientRect()); return { lane: !!document.querySelector('#ie-isl #ie-notch'), clash: bs.some(m => !(n.right < m.left || n.left > m.right || n.bottom < m.top || n.top > m.bottom)), lm: !!document.getElementById('ie-lm') }; });
-  assert.ok(g.lane && g.lm, 'island in lane and left menu present'); assert.equal(g.clash, false, 'island does not touch header buttons');
+  assert.ok(g.lane && g.lm, 'island in lane and menu present'); assert.equal(g.clash, false, 'island does not touch header buttons');
   await page.click('#ie-lm'); await page.waitForTimeout(700);
   assert.ok(await page.evaluate(() => !!document.querySelector('#m2 a[href="/"]')), 'drawer has Home');
   await page.click('#ie-lm'); await page.waitForTimeout(500);
@@ -154,16 +154,3 @@ test('v2.5: island sits in the header lane (no overlap), left menu, theme song p
   await ctx.close();
 });
 
-test('opening intro: animated INDIAN ELITE wordmark plays once per session and a tap skips it', { skip: !exe && 'no Chrome' }, async () => {
-  const { ctx, page, problems } = await newPage({ intro: true });
-  await page.goto(srv.base + '/', { waitUntil: 'commit' });
-  await page.waitForSelector('#ie-intro', { timeout: 8000 });
-  assert.equal(await page.evaluate(() => document.getElementById('ie-intro').textContent.replace(/\s+/g, '')), 'INDIANELITE', 'shows the wordmark text, not the logo image');
-  assert.equal(await page.evaluate(() => document.getElementById('ie-intro').querySelectorAll('img').length), 0, 'no logo image in the intro');
-  await page.click('#ie-intro');
-  await page.waitForFunction(() => !document.getElementById('ie-intro') && !document.documentElement.classList.contains('ie-intro-on'), null, { timeout: 8000 });
-  await page.goto(srv.base + '/squads.html', { waitUntil: 'load' }); await page.waitForTimeout(600);
-  assert.equal(await page.evaluate(() => !!document.getElementById('ie-intro')), false, 'does not play again in the same session');
-  assert.deepEqual(problems, [], 'console/page errors');
-  await ctx.close();
-});

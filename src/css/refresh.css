@@ -1,0 +1,27 @@
+/* v3.1: tighter layout, logo loader, champions card. Loaded last. */
+
+/* calmer and tighter */
+html body #gl,html body #a .aur,html body #a .ghost,html body #a .hgrid,html body #a .scue{display:none!important}
+html body main>section{padding-top:clamp(36px,5vw,60px)!important;padding-bottom:clamp(36px,5vw,60px)!important;min-height:0!important}
+html body main>section#a{padding-top:28px!important}
+html body #a .hlogo{width:96px!important;height:auto!important;margin:0 0 12px}
+html body #a .hg{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:center}
+html body #a .hg>*{grid-column:1/-1;min-width:0}
+html body #a .hg>:first-child{grid-column:1;grid-row:1}
+html body #a .hg>.champ{grid-column:2;grid-row:1}
+.champ{justify-self:center;width:100%;max-width:420px;border-radius:18px;overflow:hidden;background:#170b09;color:#fff;border:1px solid #7a1c1c;scroll-margin-top:90px}
+.champ img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.champ .cbody{padding:16px 18px}.champ h2{margin:0;font-size:28px!important}.champ p{margin:4px 0 12px;font-size:13px;color:#cbb5ae}
+.champ ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.champ li{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:10px;background:#2a1210}
+.champ li i{font-style:normal;width:32px;color:#f08a5e}.champ li.p1{background:#e0552f;color:#0b0b0a}.champ li.p1 i{color:#0b0b0a}
+@media(max-width:860px){html body #a .hg{grid-template-columns:1fr}html body #a .hg>.champ{grid-column:1;grid-row:auto}}
+
+/* loader: just the logo */
+html body #spl img{width:min(170px,42vw)!important;animation:spl-in .7s cubic-bezier(.2,.8,.2,1) both,spl-glow 1.4s .7s ease-in-out infinite!important}
+html body #spl>:not(img){display:none!important}
+@keyframes spl-in{from{opacity:0;transform:scale(.7);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes spl-glow{50%{transform:scale(1.05);filter:drop-shadow(0 0 34px rgba(var(--acr),.8))}}
+@media(prefers-reduced-motion:reduce){html body #spl img{animation:none!important}}
+html body #a .hlogo,html body #a .eb{display:none!important}
+html:root body main section#a img.hlogo.hlogo,html:root body main section#a span.eb.eb{display:none!important}

@@ -1,10 +1,10 @@
 /* v96 - "Elite Edge": aggressive esports shapes + clean premium finish.
    Pure override layer, loaded last. Delete this file's line in manifest.json to undo. */
-:root{--ee-hf:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--ee-bf:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ee-cut:14px;--ee-ac:var(--ac,#ff6a00);--ee-acr:var(--acr,255,106,0)}
+:root{--ee-hf:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--ee-bf:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ee-cut:14px;--ee-ac:var(--ac,#e0552f);--ee-acr:var(--acr,255,106,0)}
 
 /* ---------- Hero: bigger, sharper headline ---------- */
 #a h1{font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;font-style:italic;transform:skewX(-6deg);transform-origin:left bottom;margin:18px 0 22px}
-#a h1 .ot{background:linear-gradient(100deg,#ffb347 0%,var(--ee-ac) 45%,#ff3d00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 6px 28px rgba(var(--ee-acr),.35))}
+#a h1 .ot{background:linear-gradient(100deg,#f08a5e 0%,var(--ee-ac) 45%,#e0552f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 6px 28px rgba(var(--ee-acr),.35))}
 #a .lead{max-width:34em;font-size:clamp(16px,1.5vw,19px);line-height:1.6;opacity:.82}
 
 /* diagonal scan lines + bottom slash for depth */
@@ -18,7 +18,7 @@
 
 /* ---------- Buttons: angled, one loud + rest quiet ---------- */
 html:not(.no-glass) body .btn{font-family:var(--ee-hf);font-weight:800;text-transform:uppercase;letter-spacing:.09em;border-radius:0!important;clip-path:polygon(var(--ee-cut) 0,100% 0,calc(100% - var(--ee-cut)) 100%,0 100%)!important;padding-inline:1.7em;transition:background-color .15s,filter .15s,translate .15s}
-html:not(.no-glass) body .btn:not(.o){background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a)!important;color:#120a04;box-shadow:none!important}
+html:not(.no-glass) body .btn:not(.o){background:linear-gradient(100deg,#e0552f,var(--ee-ac) 60%,#e0552f)!important;color:#120a04;box-shadow:none!important}
 .btn:not(.o):hover{filter:brightness(1.08) saturate(1.1)}
 html:not(.no-glass) body .btn.o{clip-path:polygon(var(--ee-cut) 0,100% 0,calc(100% - var(--ee-cut)) 100%,0 100%)!important;border:0!important;background:rgba(255,255,255,.06)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:.88}
 html:not(.no-glass) body .btn.o:hover{background:rgba(255,255,255,.13)!important;opacity:1}
@@ -97,7 +97,7 @@ html body .pc.op .b{margin:12px 14px 0;display:inline-block}
 
 /* squad header row */
 html body .sq h2{font:900 clamp(30px,4vw,44px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
-html body .sq .pl{border:0;border-radius:0;background:rgba(var(--ee-acr),.16);color:#ffd59a;font:800 12px var(--ee-hf);letter-spacing:.14em;text-transform:uppercase;padding:5px 14px 5px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+html body .sq .pl{border:0;border-radius:0;background:rgba(var(--ee-acr),.16);color:#f6c3ac;font:800 12px var(--ee-hf);letter-spacing:.14em;text-transform:uppercase;padding:5px 14px 5px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 html body .sq .ct{font:700 12px var(--ee-bf);letter-spacing:.16em;text-transform:uppercase;color:#8f877c}
 
 /* page hero + small buttons on inner pages */
@@ -105,7 +105,7 @@ html body .hero{border-radius:0;border:0;clip-path:polygon(0 0,calc(100% - 26px)
 html body .hero h1{font-family:var(--ee-hf);font-size:clamp(44px,7vw,80px);line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em}
 html body .kick{font-family:var(--ee-hf);font-weight:800;letter-spacing:.3em}
 html body a.b,html body button.b{font-family:var(--ee-hf);font-weight:800;text-transform:uppercase;letter-spacing:.09em;border-radius:0!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-html body a.b:not(.o){background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body a.b:not(.o){background:linear-gradient(100deg,#e0552f,var(--ee-ac) 60%,#e0552f);color:#120a04}
 @media(max-width:700px){
   html body .pc h3{margin:-38px 12px 0;font-size:24px}
   html body .pc .nm{margin:5px 12px 0;font-size:11px}
@@ -117,7 +117,7 @@ html body a.b:not(.o){background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%
 html body .st b{font:900 clamp(28px,3.4vw,40px)/1 var(--ee-hf)}
 html body .st small{letter-spacing:.18em;text-transform:uppercase}
 html body .st>div{border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-html body .trust li{border:0;border-radius:0;background:rgba(var(--ee-acr),.13);color:#ffe2bd;font-family:var(--ee-hf);font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:7px 18px 7px 12px}
+html body .trust li{border:0;border-radius:0;background:rgba(var(--ee-acr),.13);color:#f6c3ac;font-family:var(--ee-hf);font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:7px 18px 7px 12px}
 
 /* =====================================================
    Shop: jersey cards
@@ -126,7 +126,7 @@ html body .jc{--cc:16px;border:0;border-radius:0;background:linear-gradient(180d
   clip-path:polygon(0 0,calc(100% - var(--cc)) 0,100% var(--cc),100% 100%,var(--cc) 100%,0 calc(100% - var(--cc)));transition:translate .18s,filter .18s}
 html body .jc:hover{transform:none;translate:0 -4px;filter:brightness(1.08)}
 html body .jim{background:radial-gradient(80% 60% at 50% 35%,rgba(var(--ee-acr),.26),transparent 72%),#0f0c09}
-html body .jim .tg{left:0;top:14px;border-radius:0;padding:6px 16px 6px 12px;font:800 13px var(--ee-hf);letter-spacing:.14em;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);background:linear-gradient(100deg,#ff8f1f,var(--ee-ac))}
+html body .jim .tg{left:0;top:14px;border-radius:0;padding:6px 16px 6px 12px;font:800 13px var(--ee-hf);letter-spacing:.14em;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);background:linear-gradient(100deg,#e0552f,var(--ee-ac))}
 html body .jb{padding:6px 20px 20px;gap:8px}
 html body .jb h3{font:900 clamp(26px,2.4vw,32px)/1 var(--ee-hf);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
 html body .jb p{color:#b9b2a8}
@@ -148,7 +148,7 @@ html body main>.sub{max-width:40em;font-size:clamp(15px,1.4vw,18px);line-height:
 /* tabs */
 html body .tabs button{font-family:var(--ee-hf);font-size:16px;font-weight:800;letter-spacing:.1em;border:0;border-radius:0;background:rgba(255,255,255,.06);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 24px;transition:background-color .15s,color .15s}
 html body .tabs button:hover{background:rgba(255,255,255,.12)}
-html body .tabs button.on{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body .tabs button.on{background:linear-gradient(100deg,#e0552f,var(--ee-ac) 60%,#e0552f);color:#120a04}
 html body .tabs.sm button{font-size:14px;padding:8px 18px}
 html body .tabs{gap:2px}
 
@@ -156,7 +156,7 @@ html body .tabs{gap:2px}
 html body .card{border:0;border-top:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));position:relative}
 html body .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ee-ac),transparent 80%)}
 html body .btn2{font-family:var(--ee-hf);font-size:17px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:0;background:rgba(255,255,255,.08);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 26px}
-html body .btn2.p{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body .btn2.p{background:linear-gradient(100deg,#e0552f,var(--ee-ac) 60%,#e0552f);color:#120a04}
 html body .sec{font-family:var(--ee-hf);font-size:17px;letter-spacing:.2em}
 
 /* pills + chips */
@@ -197,9 +197,9 @@ html body .lb th{font-family:var(--ee-hf);font-size:14px;letter-spacing:.14em;co
 html body .lb td{padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
 html body .lb tbody tr:hover td{background:rgba(var(--ee-acr),.07)}
 html body .lb tbody tr:nth-child(-n+3) td:first-child{font:900 24px/1 var(--ee-hf);border-left:4px solid var(--ee-ac)}
-html body .lb tbody tr:nth-child(1) td:first-child{color:#ffd24a;border-left-color:#ffd24a}
+html body .lb tbody tr:nth-child(1) td:first-child{color:#f08a5e;border-left-color:#f08a5e}
 html body .lb tbody tr:nth-child(2) td:first-child{color:#d6dbe4;border-left-color:#d6dbe4}
-html body .lb tbody tr:nth-child(3) td:first-child{color:#e0965a;border-left-color:#e0965a}
+html body .lb tbody tr:nth-child(3) td:first-child{color:#e0552f;border-left-color:#e0552f}
 html body .card h3{font:900 clamp(24px,2.6vw,30px)/1.05 var(--ee-hf);font-style:italic;text-transform:uppercase}
 @media(max-width:700px){
   html body .tabs button{padding:9px 16px;font-size:15px}
@@ -217,7 +217,7 @@ html body .lb th,html body .lb td{text-align:center}
 html body .lb th:nth-child(2),html body .lb td:nth-child(2){text-align:left}
 /* register form buttons: Next / Submit / Check status / Back */
 html body #nx,html body #go,html body #sg,html body #bk{font-family:var(--ee-hf);font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:14px 20px}
-html body #nx,html body #go,html body #sg{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac) 60%,#ff4a1a);color:#120a04}
+html body #nx,html body #go,html body #sg{background:linear-gradient(100deg,#e0552f,var(--ee-ac) 60%,#e0552f);color:#120a04}
 html body #bk.ghost{background:rgba(255,255,255,.08);color:#fff}
 html body .tabs{gap:6px}
 html body .tabs button{padding-inline:28px}
@@ -236,4 +236,4 @@ html body .pc .av{position:relative;overflow:hidden}
 
 /* filter chips (Squads page) */
 html body button.ch{cursor:pointer;color:#e9e4dc;background:rgba(255,255,255,.08);font-size:15px;padding:8px 18px 8px 14px}
-html body button.ch.on{background:linear-gradient(100deg,#ff8f1f,var(--ee-ac));color:#120a04}
+html body button.ch.on{background:linear-gradient(100deg,#e0552f,var(--ee-ac));color:#120a04}

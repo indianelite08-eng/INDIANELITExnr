@@ -16,7 +16,7 @@ body{background-image:linear-gradient(rgba(var(--acr),.045) 1px,transparent 1px)
 .card:hover,.tile:hover{border-color:rgba(var(--acr),.45)}
 
 /* tricolour line under the header */
-#hd::after,.bh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#ff9933 0 33.3%,#fff 33.3% 66.6%,#138808 66.6%);opacity:.75;background-size:200% 100%;animation:ieFlag 9s linear infinite}
+#hd::after,.bh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#e0552f 0 33.3%,#fff 33.3% 66.6%,#138808 66.6%);opacity:.75;background-size:200% 100%;animation:ieFlag 9s linear infinite}
 .bh{position:sticky}
 @keyframes ieFlag{to{background-position:200% 0}}
 
@@ -177,7 +177,7 @@ html body header.bh .ie-reg,html body #hd .ie-reg{background:linear-gradient(120
 html body header.bh{overflow:visible!important}
 
 /* ===== second look: "logo" colours (orange + gold). Blue stays the default. ===== */
-html:root[data-accent="logo"][data-theme],html:root:root[data-accent="logo"]{--acr:252,132,12;--ac:#fc840c;--ac2:#f5b335;--ach:#fc840c;--ac2h:#f5b335;--ie-or:#fc840c;--ie-or2:#f5b335;--ie-grad:linear-gradient(120deg,#fc840c,#f5b335);--gt-rgb:252,132,12;--gt2-rgb:245,179,53;--gt3-rgb:255,205,130;--gt-bg1:#0d0905;--gt-bg2:#070504;--gt-acc:#fc840c;--gt-acc2:#f5b335}
+html:root[data-accent="logo"][data-theme],html:root:root[data-accent="logo"]{--acr:224,85,47;--ac:#e0552f;--ac2:#f08a5e;--ach:#e0552f;--ac2h:#f08a5e;--ie-or:#e0552f;--ie-or2:#f08a5e;--ie-grad:linear-gradient(120deg,#e0552f,#f08a5e);--gt-rgb:224,85,47;--gt2-rgb:240,138,94;--gt3-rgb:255,205,130;--gt-bg1:#0d0905;--gt-bg2:#070504;--gt-acc:#e0552f;--gt-acc2:#f08a5e}
 html[data-accent="logo"] body{background-color:#000}
 html[data-accent="logo"] .ie-reg,html[data-accent="logo"] header.bh .ie-reg,html[data-accent="logo"] #hd .ie-reg{color:#1a0d00!important;text-shadow:none}
 .ie-th{position:fixed;right:14px;bottom:86px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,22,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -10px rgba(var(--acr),.8)}
@@ -206,7 +206,7 @@ html[data-accent="logo"] .ie-reg,html[data-accent="logo"] header.bh .ie-reg,html
 /* skip rendering work for sections that are far below the fold */
 main>section:not(#a):not(:target){content-visibility:auto;contain-intrinsic-size:auto 720px}
 /* keyboard focus that is always visible */
-:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ac,#ff9933);outline-offset:3px;border-radius:6px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ac,#e0552f);outline-offset:3px;border-radius:6px}
 /* honour reduced-motion for the smooth scroll */
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
@@ -216,5 +216,5 @@ html:root[data-accent="lastwave"][data-theme],html:root:root[data-accent="lastwa
 html[data-accent="lastwave"] body{background-color:#030b0b}
 html[data-accent="lastwave"] .ie-reg,html[data-accent="lastwave"] header.bh .ie-reg,html[data-accent="lastwave"] #hd .ie-reg{color:#012226!important;text-shadow:none}
 
-.ltd{margin:2px 0 10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,106,0,.14);color:var(--ac,#ff8f1f);font:800 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.ltd{margin:2px 0 10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(224,85,47,.14);color:var(--ac,#e0552f);font:800 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase}
 .ltd[hidden]{display:none}

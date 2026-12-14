@@ -2,7 +2,7 @@
 .ie-keep{position:fixed;left:-400px;bottom:0;width:200px;height:112px;opacity:.01;pointer-events:none;overflow:hidden}.ie-keep iframe{width:200px;height:112px;border:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ---------- Elite Island ---------- */
-.ie-notch{--sh-ac:var(--ac,#ff9933);--sh-spring:cubic-bezier(.32,1.28,.4,1);position:relative;z-index:3000;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+.ie-notch{--sh-ac:var(--ac,#e0552f);--sh-spring:cubic-bezier(.32,1.28,.4,1);position:relative;z-index:3000;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
 .ie-notch.gone{display:none}
 .n-body{position:relative;pointer-events:auto;overflow:hidden;background:#000;color:#fff;width:118px;height:30px;border-radius:22px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:500 13px/1.25 var(--bf,system-ui);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.4);transform-origin:50% 0;
  transition:width .55s var(--sh-spring),height .55s var(--sh-spring),border-radius .45s var(--sh-spring),box-shadow .3s,transform .28s var(--sh-spring)}
@@ -11,7 +11,7 @@
 .ie-notch.open .n-body{border-radius:34px;cursor:default;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 22px 60px rgba(0,0,0,.6)}
 .ie-notch.pop .n-body{animation:nJelly .6s var(--sh-spring)}
 @keyframes nJelly{0%{transform:scale(.9,.84)}38%{transform:scale(1.06,.97)}68%{transform:scale(.985,1.02)}100%{transform:none}}
-.ie-notch.peek .n-body{box-shadow:0 0 0 1.5px rgba(255,153,51,.6),0 8px 30px rgba(255,153,51,.28)}
+.ie-notch.peek .n-body{box-shadow:0 0 0 1.5px rgba(224,85,47,.6),0 8px 30px rgba(224,85,47,.28)}
 /* compact row */
 .n-c{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 10px;opacity:1;filter:none;transition:opacity .2s .08s,filter .25s}
 .ie-notch.open .n-c{opacity:0;filter:blur(8px);pointer-events:none;transition-delay:0s}

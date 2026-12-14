@@ -1,10 +1,10 @@
 :root{--bg:#09090b;--bg2:#121014;--card:#17140f;--tx:#f5f1e8;--mut:#a59f92;--ln:rgba(255,255,255,.12);--ac:var(--ac);--ac2:var(--ac2);--ok:#22c26b;--bad:#ff5a5a;--bt:#1a0f00;--glow:rgba(var(--acr),.25);--g:linear-gradient(120deg,var(--ac),var(--ac2))}
-[data-th=light]{--bg:#f5f2ec;--bg2:#ebe6dd;--card:#fff;--tx:#14110c;--mut:#6a6254;--ln:rgba(20,17,12,.14);--ac:#e57300;--ac2:#f5a300;--ok:#138a4b;--bad:#d62b2b;--glow:rgba(229,115,0,.22)}
-[data-th=steel]{--bg:#0a0c10;--bg2:#12151b;--card:#171b23;--tx:#eef1f6;--mut:#97a1b3;--ac:#d5dce9;--ac2:#ff9a1f;--bt:#0a0c10;--glow:rgba(200,212,235,.2)}
-[data-th=crimson]{--bg:#0a0506;--bg2:#140a0c;--card:#1d0d10;--tx:#fff0ed;--mut:#b99d9a;--ac:#ff4a2b;--ac2:#ffb21e;--glow:rgba(255,74,43,.25)}
-[data-th=jungle]{--bg:#050b07;--bg2:#0b140e;--card:#0f1d14;--tx:#eefaf1;--mut:#90b39c;--ac:#2fe46f;--ac2:#ffd88a;--bt:#02140a;--glow:rgba(47,228,111,.22)}
-[data-th=ocean]{--bg:#050b17;--bg2:#0a1427;--card:#0e1b33;--tx:#eaf4ff;--mut:#8ea8c9;--ac:#2ea8ff;--ac2:#ffb020;--bt:#021529;--glow:rgba(46,168,255,.25)}
-[data-th=sunset]{--bg:#12060f;--bg2:#1c0b17;--card:#26101f;--tx:#fff1ea;--mut:#c49ca8;--ac:#ff6a3d;--ac2:var(--ac2);--bt:#240600;--glow:rgba(255,106,61,.25)}
+[data-th=light]{--bg:#f5f2ec;--bg2:#ebe6dd;--card:#fff;--tx:#14110c;--mut:#6a6254;--ln:rgba(20,17,12,.14);--ac:#e0552f;--ac2:#f08a5e;--ok:#138a4b;--bad:#d62b2b;--glow:rgba(224,85,47,.22)}
+[data-th=steel]{--bg:#0a0c10;--bg2:#12151b;--card:#171b23;--tx:#eef1f6;--mut:#97a1b3;--ac:#d5dce9;--ac2:#e0552f;--bt:#0a0c10;--glow:rgba(200,212,235,.2)}
+[data-th=crimson]{--bg:#0a0506;--bg2:#140a0c;--card:#1d0d10;--tx:#fff0ed;--mut:#b99d9a;--ac:#ff4a2b;--ac2:#f08a5e;--glow:rgba(255,74,43,.25)}
+[data-th=jungle]{--bg:#050b07;--bg2:#0b140e;--card:#0f1d14;--tx:#eefaf1;--mut:#90b39c;--ac:#2fe46f;--ac2:#f08a5e;--bt:#02140a;--glow:rgba(47,228,111,.22)}
+[data-th=ocean]{--bg:#050b17;--bg2:#0a1427;--card:#0e1b33;--tx:#eaf4ff;--mut:#8ea8c9;--ac:#2ea8ff;--ac2:#f08a5e;--bt:#021529;--glow:rgba(46,168,255,.25)}
+[data-th=sunset]{--bg:#12060f;--bg2:#1c0b17;--card:#26101f;--tx:#fff1ea;--mut:#c49ca8;--ac:#e0552f;--ac2:var(--ac2);--bt:#240600;--glow:rgba(224,85,47,.25)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(900px 500px at 85% -10%,var(--glow),transparent 70%),var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
 h1,h2,h3,h4{margin:0;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
@@ -25,7 +25,7 @@ label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-tra
 /* lock */
 #lock{min-height:100vh;display:grid;place-items:center;padding:20px}
 #lock .card{width:min(430px,100%);padding:30px;box-shadow:0 30px 80px -30px var(--glow)}#lock h1{font-size:50px;margin:8px 0 4px}
-.tri{height:4px;border-radius:4px;background:linear-gradient(90deg,#ff9933 0 33%,#fff 33% 66%,#138808 66%);margin-bottom:18px}
+.tri{height:4px;border-radius:4px;background:linear-gradient(90deg,#e0552f 0 33%,#fff 33% 66%,#138808 66%);margin-bottom:18px}
 #lock form{display:grid;gap:14px;margin-top:20px}.err{color:var(--bad);font-size:13px;min-height:18px}
 /* shell */
 #app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
@@ -116,7 +116,7 @@ button.rgtile{cursor:pointer}
 @media(max-width:560px){.rgc{grid-template-columns:1fr}.rgs{width:44px;height:44px}}
 
 /* ===== v62 motion + graphics ===== */
-body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 38vmax at 12% 8%,rgba(var(--acr),.14),transparent 62%),radial-gradient(34vmax 34vmax at 92% 18%,rgba(255,194,51,.08),transparent 62%),radial-gradient(44vmax 44vmax at 58% 105%,rgba(255,90,0,.09),transparent 62%);animation:meshdrift 28s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 38vmax at 12% 8%,rgba(var(--acr),.14),transparent 62%),radial-gradient(34vmax 34vmax at 92% 18%,rgba(240,138,94,.08),transparent 62%),radial-gradient(44vmax 44vmax at 58% 105%,rgba(224,85,47,.09),transparent 62%);animation:meshdrift 28s ease-in-out infinite alternate}
 @keyframes meshdrift{to{transform:translate3d(-3%,2%,0) scale(1.08)}}
 @keyframes hqin{from{opacity:0;transform:translate3d(var(--dx,0px),12px,0);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .nv{position:relative;transition:background .22s,color .22s,transform .18s}

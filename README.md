@@ -36,6 +36,19 @@ Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/
 - Plays once per browser session. If the site reloads itself for a new release, it plays again. Off for good on a device: add `?intro=0` to any address (`?intro=1` turns it back on). With "reduce motion" on, the wordmark just appears for a second.
 - New browser test checks it plays once, shows text (no logo image) and can be skipped.
 
+### v3.2 - Elite Island as liquid glass (OpenPixel-style), copy button fixed
+Run `npm run build`, deploy. No SQL changes. New file: `src/css/island-glass.css` (loaded after `flame.css`).
+- The pixel-art island is replaced by a black **liquid-glass capsule**: blurs only what is behind it, thin edge shine, a colour wash that drifts while music plays, spring open/close, round glass buttons. Original CSS inspired by the look of the OpenPixel notch; no OpenPixel code or assets are used (its source licence does not allow reuse).
+- **Copy buttons** (room ID / password): no more pop-up `prompt()`, which many Android browsers block. Now: clipboard API, then a hidden-field fallback, then the button says *Hold to copy*. The label returns after 1.6 s.
+- The yellow room dot is now off-white (no yellow left in the island).
+
+### v3.0 - flame palette, menu on the right, pixel-art Elite Island
+Run `npm run build`, deploy. No SQL changes. New files: `src/css/flame.css` (loaded last on every public page), `site/fonts/press-start-2p-latin-400-normal.woff2` (pixel font, OFL licence, served from your own site).
+- **New colour palette** from the black / maroon / flame kit art: charcoal black `#0b0b0a`, maroon `#7a1c1c`, flame `#e0552f`, ember `#f08a5e`, off-white stripe `#f4e6e0`. Every saffron/orange in `src/css`, `src/js` and the HTML was replaced; the palette variables are at the top of `flame.css`. Images (logo, jersey photos) are not recoloured.
+- **Menu button on the right** of the header (after Register team). Desktop panel opens from the right edge; phones keep the full-width panel.
+- **Elite Island: pixel art.** Stepped corners, Press Start 2P text, square buttons, segmented seek bar, stepped animation. It stays pinned in the header lane while you scroll, and its idle pill now says ELITE.
+- **No "Show details" buttons:** every home section is fully shown (`FOLD=[]` in `src/js/ui.js`).
+- **Kit section:** the yellow scrolling strip is gone; on phones the grid, size chips, buy box and Front / Back / Flat / 3D / 4D / AR buttons no longer run off the screen.
 ### v2.9 (site clean-up)
 Better titles and descriptions on every page, a 404 description, admin favicon, one footer on every page (current year, tel and email links, privacy/terms), phone numbers and emails turn into links automatically, online/offline messages, buttons outside forms set to type=button, JPEGs recompressed, a 96px header icon, Elite Player no longer wider than a phone, old home link row removed.
 ### v2.5 (built on v1.9)

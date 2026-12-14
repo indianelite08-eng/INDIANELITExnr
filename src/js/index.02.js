@@ -13,7 +13,7 @@ try{if(sessionStorage.getItem("ie_spl"))document.documentElement.className+=" no
   var SB_KEY = "sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5";               // same page > anon public key (safe to expose)
 
   // Only these keys are shared. Secrets (ie_access, ie_ak) are NEVER synced.
-  var SHARED = /^ie_(tourneys|links|banner|staff|roles|streams|live|merch|spl|cfg|menu_cfg|map_.*|pl_.*)$/;
+  var SHARED = /^ie_(tourneys|links|banner|staff|champ|roles|streams|live|merch|spl|cfg|menu_cfg|map_.*|pl_.*)$/;
 
   var LS = window.localStorage, setRaw = Storage.prototype.setItem, delRaw = Storage.prototype.removeItem;
   var H = { apikey: SB_KEY, "Content-Type": "application/json" };

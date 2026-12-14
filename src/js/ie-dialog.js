@@ -9,7 +9,7 @@ css.textContent='#ied{position:fixed;inset:0;z-index:99999;display:grid;place-it
 '#ied .b{width:min(440px,100%);background:var(--card,#16161a);color:var(--tx,#f5f1e8);border:1px solid var(--ln,rgba(255,255,255,.16));border-radius:18px;padding:22px;box-shadow:0 30px 80px -20px #000;animation:iedu .28s cubic-bezier(.2,.8,.2,1)}'+
 '#ied p{margin:0 0 14px;line-height:1.5;white-space:pre-wrap;font-size:1rem}#ied textarea,#ied input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--ln,#444);background:transparent;color:inherit;font:inherit;margin-bottom:14px}'+
 '#ied .r{display:flex;gap:10px;justify-content:flex-end}#ied button{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--ln,#555);background:transparent;color:inherit;font:700 .95rem system-ui;cursor:pointer;margin:0;width:auto}'+
-'#ied button.y{background:var(--ac,#fc840c);border-color:transparent;color:var(--bt,#1a0a00)}#ied button.y.d{background:#e5484d;color:#fff}'+
+'#ied button.y{background:var(--ac,#e0552f);border-color:transparent;color:var(--bt,#1a0a00)}#ied button.y.d{background:#e5484d;color:#fff}'+
 '@keyframes iedf{from{opacity:0}}@keyframes iedu{from{opacity:0;transform:translateY(14px) scale(.97)}}@media(prefers-reduced-motion:reduce){#ied,#ied .b{animation:none}}';
 document.head.appendChild(css);
 function show(msg,o,done){

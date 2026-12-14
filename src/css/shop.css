@@ -15,7 +15,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .trust li{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12.5px;font-weight:700;color:#d8dde9;letter-spacing:.02em}
 .trust li::before{content:"\2713";color:var(--ac2);margin-right:7px}
-.closed{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:rgba(255,106,0,.12);border:1px solid rgba(255,106,0,.4);color:#ffd9bd;font-weight:600}
+.closed{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:rgba(224,85,47,.12);border:1px solid rgba(224,85,47,.4);color:#f6c3ac;font-weight:600}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:rgba(var(--acr),.14);border:1px solid rgba(var(--acr),.45)}
 .resume[hidden],.closed[hidden]{display:none}
 .resume span{flex:1;min-width:200px;font-weight:600}
@@ -102,7 +102,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .upr b{font:700 16px ui-monospace,monospace;word-break:break-all}
 .mini{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 13px system-ui;cursor:pointer}
 .ol{margin:14px 0 0;padding-left:20px;color:#c4cadb;line-height:1.7;font-size:14.5px}
-.noupi{padding:14px;border-radius:14px;background:rgba(255,106,0,.12);border:1px solid rgba(255,106,0,.4);color:#ffd9bd}
+.noupi{padding:14px;border-radius:14px;background:rgba(224,85,47,.12);border:1px solid rgba(224,85,47,.4);color:#f6c3ac}
 .ok{text-align:center;padding:10px 0}
 .ok .tick{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;background:rgba(40,200,120,.18);color:#4be09b;display:grid;place-items:center;font-size:36px}
 /* track */

@@ -13,6 +13,19 @@
   var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   var d = document, R = d.documentElement;
 
+  function copyText(v, b) {
+    var label = b.getAttribute('data-l') || b.textContent; b.setAttribute('data-l', label);
+    function done(ok) { b.textContent = ok ? 'Copied \u2713' : 'Hold to copy'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = label; }, 1600); }
+    function legacy() {
+      var ok = false, t = d.createElement('textarea');
+      t.value = v; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;font-size:16px';
+      d.body.appendChild(t); try { t.focus({ preventScroll: true }); } catch (e) { } t.select(); try { t.setSelectionRange(0, v.length); } catch (e) { }
+      try { ok = d.execCommand('copy'); } catch (e) { }
+      d.body.removeChild(t); return ok;
+    }
+    try { if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) { navigator.clipboard.writeText(v).then(function () { done(true); }, function () { done(legacy()); }); return; } } catch (e) { }
+    done(legacy());
+  }
   function J(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v } catch (e) { return def } }
   function S(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v) } catch (e) { return null } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
@@ -66,7 +79,7 @@
       var a = b.getAttribute('data-oi');
       if (a === 'close') toggle(false);
       else if (a === 'hide') { try { localStorage.setItem('ie_island_off', today()) } catch (x) { } root.remove(); clearInterval(rot); clearInterval(tick); clearTimeout(pollT) }
-      else if (a === 'copy') { var v = b.getAttribute('data-v'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Copied' }).catch(function () { prompt('Copy:', v) }) }
+      else if (a === 'copy') { copyText(b.getAttribute('data-v'), b) }
     });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) toggle(false) });
     d.addEventListener('click', function (e) { if (open && !root.contains(e.target)) toggle(false) });

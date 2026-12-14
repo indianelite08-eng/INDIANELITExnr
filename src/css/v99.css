@@ -16,7 +16,7 @@ html body :is(button,input,select,textarea){font-family:var(--bf)}
 
 /* headings: no skew, no italic, no shouting */
 html body #a h1{font-style:normal!important;transform:none!important;font-weight:700;text-transform:none;letter-spacing:-.035em;line-height:.98;font-size:clamp(46px,7.4vw,104px)}
-html body #a h1 .ot{filter:none;background:linear-gradient(100deg,#ffd089 0%,var(--ac) 52%,#ff6a3d 100%);-webkit-background-clip:text;background-clip:text}
+html body #a h1 .ot{filter:none;background:linear-gradient(100deg,#f08a5e 0%,var(--ac) 52%,#e0552f 100%);-webkit-background-clip:text;background-clip:text}
 html body h2{font-style:normal!important;text-transform:none!important;font-weight:700;letter-spacing:-.028em;line-height:1.04}
 html body .hero h1,html body main>h1{font-style:normal!important;text-transform:none!important;font-weight:700!important;letter-spacing:-.035em!important;line-height:1!important}
 html body :is(.sq h2,.lh h3,.pc h3,.jb h3,.pdc.bc h3){font-style:normal!important;text-transform:none!important;letter-spacing:-.02em}

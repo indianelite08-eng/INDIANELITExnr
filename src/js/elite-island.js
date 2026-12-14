@@ -232,9 +232,22 @@
     on(xEl, 'change', function (e) { if (e.target.classList.contains('n-seek')) { IE.seek(e.target.value / 1000 * IE.dur()); e.target.dragging = 0; } });
     on(xEl, 'submit', function (e) { e.preventDefault(); runSearch(); });
   }
+  function copyText(v, b) {
+    var label = b.getAttribute('data-l') || b.textContent; b.setAttribute('data-l', label);
+    function done(ok) { b.textContent = ok ? 'Copied \u2713' : 'Hold to copy'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = label; }, 1600); }
+    function legacy() {
+      var ok = false, t = d.createElement('textarea');
+      t.value = v; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;font-size:16px';
+      d.body.appendChild(t); try { t.focus({ preventScroll: true }); } catch (e) { } t.select(); try { t.setSelectionRange(0, v.length); } catch (e) { }
+      try { ok = d.execCommand('copy'); } catch (e) { }
+      d.body.removeChild(t); return ok;
+    }
+    try { if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) { navigator.clipboard.writeText(v).then(function () { done(true); }, function () { done(legacy()); }); return; } } catch (e) { }
+    done(legacy());
+  }
   function xClick(e) {
     var b = e.target.closest('[data-a],[data-copy],[data-i],[data-add],a'); if (!b) return;
-    if (b.hasAttribute('data-copy')) { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Copied'; }).catch(function () { prompt('Copy:', v); }); return; }
+    if (b.hasAttribute('data-copy')) { copyText(b.getAttribute('data-copy'), b); return; }
     if (b.hasAttribute('data-add')) { var r = b._r; if (r) { IE.add(r, false); b.textContent = '✓'; b.disabled = true; pop(); } return; }
     if (b.hasAttribute('data-i')) { var rr = b._r; if (rr) { IE.add(rr, true); searchOpen = false; paintX(); pop(); } else IE.playIndex(+b.getAttribute('data-i')); return; }
     var a = b.getAttribute('data-a'); if (!a) return;

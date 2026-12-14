@@ -1,0 +1,1 @@
+(function(){function e(){try{var a=JSON.parse(localStorage.getItem("ie_champ")||"{}");["n","a","b","c"].forEach(function(t){var c=document.querySelector('#champ [data-c="'+t+'"]');c&&a[t]&&(c.textContent=a[t])})}catch{}}e(),addEventListener("load",e),setTimeout(e,2500)})();
