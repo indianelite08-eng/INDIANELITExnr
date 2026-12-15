@@ -212,14 +212,14 @@
     if (amp > .04 || Math.abs(prog - shown) > .0006 || !idle) raf = requestAnimationFrame(tick);
     else { amp = 0; shown = prog; draw(); }
   }
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function kick() { /* wavy top bar removed */ }
   function onScroll() {
+    return;
     prog = scrollFrac(); lastScroll = performance.now();
     if (!R.classList.contains("lw-motion")) { shown = prog; amp = 0; draw(); return; }
     kick();
   }
   function setupWave() {
-    return; /* wavy top bar removed */
     if (d.getElementById("lw-wave")) return;
     cv = d.createElement("canvas"); cv.id = "lw-wave"; cv.setAttribute("aria-hidden", "true");
     d.body.appendChild(cv); cx = cv.getContext("2d");

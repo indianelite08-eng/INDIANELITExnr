@@ -135,7 +135,7 @@
   }
   function ensureAdapter() {
     if (!(window.IE && IE.adapter) || yt.p) return !!yt.p;
-    yt.p = IE.adapter({ state: ytState, error: ytError, track: function (c) { if (c.id === "IE_THEME_01") { try { audio.pause(); } catch (e) {} return; } var t = findYt(c.id) || addYt({ id: c.id, title: c.t, channel: c.a }, false); if (t && !(cur() && cur().yt === c.id)) select(S.list.indexOf(t), true); } });
+    yt.p = IE.adapter({ state: ytState, error: ytError, track: function (c) { if (/^IE_THEME_0\d$/.test(c.id)) { try { audio.pause(); } catch (e) {} return; } var t = findYt(c.id) || addYt({ id: c.id, title: c.t, channel: c.a }, false); if (t && !(cur() && cur().yt === c.id)) select(S.list.indexOf(t), true); } });
     yt.ready = true; return true;
   }
   function mountYT(id, autoplay) {
@@ -677,7 +677,7 @@
     var o = islRead(); if (!o || !Array.isArray(o.q) || !o.q.length) return;
     var keep = cur() && cur().id, added = 0;
     o.q.forEach(function (x) {
-      if (!x || x.id === "IE_THEME_01" || !/^[\w-]{11}$/.test(x.id) || findYt(x.id) || mine.length >= MAXMINE) return;
+      if (!x || /^IE_THEME_0\d$/.test(x.id) || !/^[\w-]{11}$/.test(x.id) || findYt(x.id) || mine.length >= MAXMINE) return;
       var t = normTrack({ id: uid(), title: x.t || "YouTube track", artist: x.a || "", yt: x.id }, true); if (t) { mine.push(t); added++; }
     });
     if (added) { persistMine(); rebuildList(keep); }

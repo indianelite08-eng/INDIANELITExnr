@@ -45,7 +45,7 @@ function paintNext(){
   nxt.hidden=false;
   if(!nxt.firstChild||nxt.dataset.id!==t.id+n.k){
     nxt.dataset.id=t.id+n.k;
-    nxt.innerHTML='<div class="w"><div class="nx ie-rv'+(n.k==="live"?" lv":"")+'"><div><small>'+(n.k==="live"?"● Live now":"Next tournament")+'</small><h3>'+esc(t.n)+'</h3><p>'+esc([t.g,t.d,t.pz?"Prize "+t.pz:"",t.en?"Entry "+t.en:""].filter(Boolean).join(" · "))+'</p><div class="row" style="margin-top:18px"><a class="btn sm" href="#'+(n.k==="live"?"lv":"tr")+'">'+(n.k==="live"?"Watch now":"See details")+'</a><a class="btn o sm" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a></div></div>'+
+    nxt.innerHTML='<div class="w"><div class="nx ie-rv'+(n.k==="live"?" lv":"")+'"><div><small>'+(n.k==="live"?"● Live now":"Next tournament")+'</small><h3>'+esc(t.n)+'</h3><p>'+esc([t.g,t.d,t.pz?"Prize "+t.pz:"",t.en?"Entry "+t.en:""].filter(Boolean).join(" · "))+'</p><div class="row" style="margin-top:18px"><a class="btn o sm" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a></div></div>'+
       (n.k==="up"&&has?'<div class="tm" id="nxtm"><div><b data-u="d">0</b><span>Days</span></div><div><b data-u="h">0</b><span>Hours</span></div><div><b data-u="m">0</b><span>Mins</span></div><div><b data-u="s">0</b><span>Secs</span></div></div>':'')+'</div></div>';
     reveal(nxt)}
   tickNext()}
@@ -113,9 +113,9 @@ var kb=document.createElement("button");kb.id="ie-k";kb.className="ie-fab";kb.ty
 /* ---------- command palette ---------- */
 var cmd=document.createElement("div");cmd.id="ie-cmd";cmd.setAttribute("role","dialog");cmd.setAttribute("aria-label","Quick find");
 cmd.innerHTML='<div class="box"><input id="ie-ci" type="text" placeholder="Jump to a section or run an action…" autocomplete="off"><ul id="ie-cl"></ul><div class="hint">↑ ↓ to move · Enter to open · Esc to close</div></div>';document.body.appendChild(cmd);
-function go(h){return function(){location.hash=h;var el=$(h.slice(1));if(el)el.scrollIntoView({behavior:"smooth"})}}
+function go(h){return function(){if(h.charAt(0)!=="#"){location.href=h;return}location.hash=h;var el=$(h.slice(1));if(el)el.scrollIntoView({behavior:"smooth"})}}
 function ext(u){return function(){window.open(u,"_blank","noopener")}}
-var ITEMS=[["🏠","Home",go("#a")],["ℹ️","About us",go("#b")],["🏆","Tournaments",go("#tr")],["🔴","Live & replays",go("#lv")],["🥇","Trophy room",go("/awards.html")],["🛡️","Squads",go("#r")],["🗺️","Maps",go("#mp")],["👕","Official kit",go("#k")],["🛒","Merch shop",go("#shop")],["🎮","Join tryouts",go("#j")],["❓","FAQ",go("#fq")],["🤝","Partner with us",go("#spn")],
+var ITEMS=[["🏠","Home",go("#a")],["ℹ️","About us",go("#b")],["🏆","Tournaments",go("/tournaments.html")],["🔴","Live & replays",go("#lv")],["🥇","Trophy room",go("/awards.html")],["🛡️","Squads",go("#r")],["🗺️","Maps",go("#mp")],["👕","Official kit",go("#k")],["🛒","Merch shop",go("#shop")],["🎮","Join tryouts",go("#j")],["❓","FAQ",go("#fq")],["🤝","Partner with us",go("#spn")],
  ["🎨","Change theme",function(){var b=$("thb");if(b)b.click()}],["💬","Join Discord",function(){var u=links().dc;if(u)window.open(u,"_blank","noopener");else toast("Discord link coming soon")}],["📲","WhatsApp us",ext("https://wa.me/"+WA)],["▶️","YouTube channel",ext(links().yt||"https://www.youtube.com/@indianelite_in")],["🔗","Copy site link",function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href.split("#")[0]).then(function(){toast("Site link copied")})}]];
 var sel=0,shown=[];
 function drawCmd(){var q=$("ie-ci").value.trim().toLowerCase();shown=ITEMS.filter(function(i){return!q||i[1].toLowerCase().indexOf(q)>-1});if(sel>=shown.length)sel=0;

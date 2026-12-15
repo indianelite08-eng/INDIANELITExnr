@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = path.join(ROOT, 'site');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 function headersFor(url) {
   const h = {};
@@ -28,13 +28,7 @@ export function startServer(port = 0) {
     let status = 200, target = file;
     if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { status = 404; target = path.join(SITE, '404.html'); }
     const body = fs.readFileSync(target);
-    const hdr = { 'content-type': TYPES[path.extname(target)] || 'application/octet-stream', 'accept-ranges': 'bytes', ...headersFor(url) };
-    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
-    if (m && status === 200) { /* audio seeking needs HTTP Range, like the real host */
-      const a = m[1] === '' ? Math.max(0, body.length - +m[2]) : +m[1], z = m[1] === '' || m[2] === '' ? body.length - 1 : Math.min(+m[2], body.length - 1);
-      res.writeHead(206, { ...hdr, 'content-range': `bytes ${a}-${z}/${body.length}`, 'content-length': z - a + 1 }); return res.end(body.subarray(a, z + 1));
-    }
-    res.writeHead(status, hdr);
+    res.writeHead(status, { 'content-type': TYPES[path.extname(target)] || 'application/octet-stream', ...headersFor(url) });
     res.end(body);
   });
   return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({ server, port: server.address().port, base: `http://127.0.0.1:${server.address().port}` })));

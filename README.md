@@ -30,17 +30,6 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
-
-### v3.3
-- **CSS** is now `src/css/base.css` + `src/css/layers.css` (the old 16 stacked override files, in the same cascade order) + one file per page. Edit `layers.css`; the Control Room keeps its own CSS.
-- **Island**: fixed the overlay that swallowed taps; sound-effect chips (Bass boost, Deep bass, Hall, 8D, Cinematic, Clear) work on the two built-in theme songs; the song resumes where it was after a page change. `sw.js` no longer touches audio or Range requests (this broke seeking).
-- **Second theme song** `site/audio/anthem.mp3` (Elite Anthem) next to the classic `theme.mp3`.
-- **Tournaments**: ended tournaments get a flame-tinted poster, a Results tab (podium, trophy, downloadable certificates, optional results image) and no register/ask buttons. Glacial Wars and Diwali Warzone are built in as ended fallbacks (`BUILTIN` in `tournaments.02.js` and `results.02.js`). The Control Room "Winner & result" card has third place and a PNG/JPG results image.
-- **Squads page** rebuilt (tabs, roster cards / list, open slots). Home shows 2 squads. Managers: Aryan (Head Manager), Krishna (Manager).
-- **Home**: two-column desktop hero, scroll story (`#story`), no tournament showcase, no wavy bar.
-- **Offline page** (`offline.html`), per-page share images (`img/og-*.jpg`), 44px footer links and FAQ questions.
-- Removed unused `island.js`, `miniplayer.js`, `v1.js`, `miniplayer.css` and the old stacked CSS files.
-
 ### v5 - animated INDIAN ELITE opening (on top of v4)
 Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/css/intro.css` (added to every public page; not the Control Room or the 404 page).
 - When the site opens, an animated **INDIAN ELITE** wordmark (letters rise in one by one, a floating glass slab, orange glow, tricolour line) plays instead of the logo, then fades into the page. About 3 seconds; tap or any key skips it.
@@ -65,7 +54,7 @@ Better titles and descriptions on every page, a 404 description, admin favicon, 
 ### v2.5 (built on v1.9)
 - Only changes on top of 1.9: theme song (`site/audio/theme.mp3`, first track in the island), the Elite Island from v2.4 (in the header lane, never overlaps; hidden on the Elite Player page, which plays through the same engine), ONE menu: a single header button opens a glass panel with every group (Compete, Team, Play, Shop, Join) as a horizontal row, Home first. The old dropdown menus and the three-line menu are hidden, motion always on (lite mode and the animations switch are gone), pages reload by themselves on a new release unless a song is playing, one colour look only, merch turned off (jersey store at /shop.html stays).
 ### v1 - one island (on top of v99)
-Run `npm run build`, deploy. No SQL changes. New files: `src/js/v1.js`, `src/css/v1.css` (loaded after v99; island.js and miniplayer.js are untouched).
+Run `npm run build`, deploy. No SQL changes. New file: `src/css/v1.css` (loaded after v99). (`v1.js`, `island.js` and `miniplayer.js` were unused and were removed in v3.4.)
 - **One capsule:** the status pill (live / next tournament / Room ID / your team) and the music island are joined into a single island in the header lane: same height, no gap, one soft seam.
 - **One open surface:** opening the status panel closes the music card, and opening the music card closes the status panel, so two cards never overlap.
 - **Smart priority:** while music plays and nothing urgent is happening, the status side shrinks to its dot (hover, focus or tap brings the text back). A live match, a Room ID alert or a new Room ID ping shows the full status again.
@@ -133,7 +122,7 @@ No SQL changes. Run `npm run build` after editing `src/`. New files: `src/js/v90
 - Service worker cache label is now `ie-v90`.
 
 ### v88 + LastWave theme and floating island player (added on top of the LastWave motion / Elite Player release)
-No SQL changes. Run `npm run build` after editing `src/`. New files: `src/js/miniplayer.js`, `src/css/miniplayer.css` (named so they never clash with the Elite Player page files).
+No SQL changes. Run `npm run build` after editing `src/`. (The old `miniplayer.js` / `miniplayer.css` were unused and were removed in v3.4.)
 - **LastWave colour theme** — third look, lime `#c6f100` on deep teal (the LastWave app logo colours). Pick it in the home-page Theme panel, or tap the round colour button (bottom right), which now cycles Default → Blue → LastWave. Saved per device (`ie_accent`). Files: `themes.js`, last block of `ui.css`.
 - **Floating island player** on every public page except the Control Room and `/player.html`. A round music button (bottom left) opens a black Dynamic-Island / OriginOS-style pill at the top: compact (artwork + live bars) → peek (song title when the track changes) → expanded card (artwork, title, wavy progress, times, previous / play / next). Collapses by itself, on outside tap, Esc or swipe up; tap the artwork for the full queue sheet (add YouTube / YouTube Music links, shuffle, repeat, volume).
   - **It reads the team playlist** (`site/playlist.json`): every track with a `yt` link is added to a visitor's queue once (tracks they remove do not come back). Tracks that only have an audio `src` link stay on the Elite Player page.
@@ -203,3 +192,12 @@ No SQL changes. New files: `src/js/lastwave.js`, `src/css/lastwave.css` (loaded 
 **Strict CSP.** `script-src` no longer allows `'unsafe-inline'`: injected `<script>` or `onclick=` text cannot run. Do not add inline `<script>` blocks or `on…=` attributes; add a file under `src/js/` and list it in `manifest.json`. (`style-src` still allows inline style attributes.)
 
 **Tests** (`npm test`, ~1 minute): static checks (links, no inline code, CSP rules, asset stamps, page-size budget, SEO tags, redirects, secrets) plus real-browser checks under the real CSP (every page loads with no errors or CSP violations, scroll/theme/PWA/404/redirects, phone layout, hostile player names shown as text, empty registration sends nothing, Control Room gate, service worker never caches the Control Room). Browser tests need Chrome: set `CHROME_PATH` or run `npx playwright-core install chromium`.
+
+## v3.4 changes
+- **Install as an app:** every public page has the manifest, Apple icon and `install.js` (service worker, "Add to home screen", iPhone steps sheet, polite banner). Icons: `apple-touch-icon.png`, `icon-maskable-512.png`.
+- **Elite Island:** header now sits above the page scrim while the island is open, so taps inside it work. Two built-in tracks: `audio/theme.mp3` and `audio/anthem.mp3` (the deep, bass-boosted mix, made by `tools/make-anthem.py`).
+- **Design:** `src/css/layout.css` (loaded last) holds the broadcast look: chamfered buttons, hero with info bar, portrait squad cards, story timeline, founders stack, phone and notch fixes. Chakra Petch is self-hosted in `site/fonts/`.
+- **Tournaments live only on the Tournaments page.** The home tournaments section is hidden (kept in the DOM for scripts). Glacial Wars is seeded into the Tournaments list in `tournaments.02.js` if it is not in the database.
+- **Squads:** `squads.01.js` renders tabs, a slot strip and portrait cards (home and `/squads.html`).
+- Removed unused files: `index.05.js`, `champ.js`, `v1.js`, `island.js`, `miniplayer.js`, `miniplayer.css`. Wavy top bar switched off.
+- Results images: Control Room > Tournaments > Screenshots (PNG, JPEG, WebP) shows them on the Results page.

@@ -1,48 +1,69 @@
 {
-  "name": "Indian Elite Esports",
-  "short_name": "Indian Elite",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#04060d",
-  "theme_color": "#04060d",
-  "icons": [
+ "name": "Indian Elite Esports",
+ "short_name": "Indian Elite",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#0b0b0a",
+ "theme_color": "#0b0b0a",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "description": "Free Fire esports from India: tournaments, squads, live streams and official merch.",
+ "lang": "en-IN",
+ "id": "/",
+ "scope": "/",
+ "orientation": "any",
+ "categories": [
+  "sports",
+  "games"
+ ],
+ "shortcuts": [
+  {
+   "name": "Register team",
+   "short_name": "Register",
+   "url": "/register.html",
+   "icons": [
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+     "src": "/icon-192.png",
+     "sizes": "192x192"
     }
-  ],
-  "description": "Free Fire esports from India: tournaments, squads, live streams and official merch.",
-  "lang": "en-IN",
-  "id": "/",
-  "scope": "/",
-  "orientation": "portrait-primary",
-  "categories": [
-    "sports",
-    "games"
-  ],
-  "shortcuts": [
-    {
-      "name": "Tournaments",
-      "url": "/tournaments.html"
-    },
-    {
-      "name": "Register team",
-      "url": "/register.html"
-    },
-    {
-      "name": "Results",
-      "url": "/results.html"
-    },
-    {
-      "name": "Squads",
-      "url": "/squads.html"
-    }
-  ]
+   ]
+  },
+  {
+   "name": "Jersey shop",
+   "short_name": "Shop",
+   "url": "/shop.html"
+  },
+  {
+   "name": "Tournaments",
+   "short_name": "Tournaments",
+   "url": "/tournaments.html"
+  },
+  {
+   "name": "Results",
+   "short_name": "Results",
+   "url": "/results.html"
+  }
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ]
 }

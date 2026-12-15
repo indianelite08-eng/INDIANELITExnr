@@ -142,12 +142,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var gh=document.querySelector(".ghost"),tk=document.querySelector(".tk"),tabs=[].slice.call(document.querySelectorAll("#tab a")),secs=tabs.map(function(a){return $(a.getAttribute("href").slice(1))}),ly=scrollY,v=0,fr=0;
 (function lp(){var y=scrollY;v=v*.88+(y-ly)*.06;ly=y;if(!RM){if(gh)gh.style.translate=(y*.22)+"px "+(y*-.08)+"px";if(tk)tk.style.setProperty("--v",Math.max(-4,Math.min(4,v)).toFixed(2)+"deg")}
  if(++fr%8===0){var cu=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.45)cu=i});tabs.forEach(function(a,i){a.classList.toggle("on",i===cu)})}requestAnimationFrame(lp)})();
-/* install app */
-var dp,ib=$("inst");addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
-if(matchMedia("(display-mode:standalone)").matches&&ib)ib.style.display="none";
-if(ib)ib.onclick=function(){if(dp){dp.prompt();dp=null}else tt(/iphone|ipad/i.test(navigator.userAgent)?"On iPhone: tap Share, then Add to Home Screen.":"Open your browser menu and choose Install app or Add to Home Screen.")};
-try{var ic=document.querySelector("link[rel=icon]"),mf=new Blob([JSON.stringify({name:"Indian Elite Esports",short_name:"Indian Elite",start_url:location.href.split("#")[0],display:"standalone",background_color:"#09090b",theme_color:"#e0552f",icons:[{src:ic.href,sizes:"128x128",type:"image/png"}]})],{type:"application/manifest+json"}),l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(mf);document.head.appendChild(l);
- [["theme-color","#e0552f"],["mobile-web-app-capable","yes"],["apple-mobile-web-app-capable","yes"],["apple-mobile-web-app-status-bar-style","black-translucent"]].forEach(function(a){var m=document.createElement("meta");m.name=a[0];m.content=a[1];document.head.appendChild(m)})}catch(e){}
+/* install app: handled by install.js (one shared prompt, iPhone steps sheet, home-screen banner) */
+var ib=$("inst");if(ib){if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)ib.style.display="none";else ib.onclick=function(){if(window.ieInstall)window.ieInstall()}}
 })();
 ;
 (function(){var $=function(i){return document.getElementById(i)},RM=matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -488,7 +484,7 @@ h+='<div class="s3c '+k+'" style="--i:'+i+'"><b>'+("0"+(i+1)).slice(-2)+'</b><di
 return h+'</div></details>'}
 function tcard(t,i){var pill=t.s==="live"?'<span class="pill live">● Live · '+esc(t.st||"Ongoing")+'</span>':t.s==="up"?'<span class="pill up">Upcoming</span>':'<span class="pill pa">Ended</span>',
  dl=[["Game",t.g],["Date",t.d],["Prize pool",t.pz],["Entry",t.en],["Stage",t.s==="past"?"":t.st],["Winner",t.w?"🏆 "+t.w:""],["Runner-up",t.ru],["Result",t.res]].filter(function(r){return r[1]}).map(function(r){return"<dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd>"}).join(""),
- b=''+(t.s!=="past"?'<a class="btn sm mg" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a><a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask a question</a>':'')+'';
+ b=''+(t.s!=="past"?'<a class="btn sm mg" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a><a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask a question</a>':'<a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask about it</a>')+'';
  if(embedUrl(t.yt))b+='<button class="btn o sm" type="button" data-w="'+esc(t.id)+'">'+(t.s==="past"?"Watch replay here":"Watch here")+'</button>';
  if(t.s!=="past")b+='<a class="btn dc sm" data-dc href="#" target="_blank" rel="noopener">Discord</a>';
  return'<div class="trc" style="--d:'+(i*.06).toFixed(2)+'s">'+pill+(t.img?'<img loading="lazy" decoding="async" class="tpi" src="'+esc(t.img)+'" alt="'+esc(t.n)+' poster">':"")+'<h4>'+esc(t.n)+'</h4>'+(t.start?'<div class="cd" data-s="'+esc(t.start)+'"></div>':"")+(t.t?'<p>'+esc(t.t)+'</p>':"")+stg(t)+'<dl>'+dl+'</dl><div class="row">'+b+'</div></div>'}
@@ -517,9 +513,9 @@ function renderAll(){showT(curT);showL(curL);wireLinks();tick()}
 function tick(){[].forEach.call(document.querySelectorAll(".cd[data-s]"),function(e){var d=new Date(e.dataset.s)-Date.now();if(isNaN(d)){e.textContent="";return}
  if(d<=0){e.textContent="Starting now";return}var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);e.textContent="Starts in "+D+"d "+H+"h "+M+"m"});stbar()}
 function stbar(){var b=$("stb");if(!b)return;var lv=S.filter(function(x){return x.s==="live"})[0]||T.filter(function(x){return x.s==="live"})[0],h="";
- if(lv){b.className="stb lv";b.href=S.indexOf(lv)>-1?"#lv":"#tr";h='<span class="dot"></span><b>Live now</b> '+esc(lv.n)}
+ if(lv){b.className="stb lv";b.href=S.indexOf(lv)>-1?"#lv":"/tournaments.html";h='<span class="dot"></span><b>Live now</b> '+esc(lv.n)}
  else{var up=S.concat(T).filter(function(x){return x.s==="up"}).sort(function(a,c){return(new Date(a.start)||9e15)-(new Date(c.start)||9e15)})[0];
-  if(up){b.className="stb";b.href=T.indexOf(up)>-1?"#tr":"#lv";var d=new Date(up.start)-Date.now(),cd="";if(up.start&&!isNaN(d)&&d>0)cd=" · in "+Math.floor(d/864e5)+"d "+Math.floor(d%864e5/36e5)+"h "+Math.floor(d%36e5/6e4)+"m";h='<b>Next</b> '+esc(up.n)+cd}}
+  if(up){b.className="stb";b.href=T.indexOf(up)>-1?"/tournaments.html":"#lv";var d=new Date(up.start)-Date.now(),cd="";if(up.start&&!isNaN(d)&&d>0)cd=" · in "+Math.floor(d/864e5)+"d "+Math.floor(d%864e5/36e5)+"h "+Math.floor(d%36e5/6e4)+"m";h='<b>Next</b> '+esc(up.n)+cd}}
  if(h){b.innerHTML=h;b.hidden=false}else b.hidden=true}
 setInterval(tick,30000);
 $("trt").onclick=function(e){var b=e.target.closest("button");if(b)showT(b.dataset.t)};
@@ -780,7 +776,7 @@ function svg(k,cls){var b=(SK[k]||SK.custom||SK.igl).replace(/<(path|circle|rect
 /* hand-drawn wobble filter, defined once */
 var d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><filter id="skf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>';document.body.appendChild(d);
 /* staff + founders: sketch instead of a single letter */
-[].forEach.call(document.querySelectorAll(".fc"),function(c){var hx=c.querySelector(".hx"),t=c.querySelector("h3"),s=c.querySelector("small");if(!hx||!t||c.closest(".mgr"))return;var k=(c.classList.contains("sf")?t.textContent:(s?s.textContent:"")).trim().toLowerCase();if(!SK[k])return;hx.innerHTML=svg(k)});
+[].forEach.call(document.querySelectorAll(".fc"),function(c){var hx=c.querySelector(".hx"),t=c.querySelector("h3"),s=c.querySelector("small");if(!hx||!t)return;var k=(c.classList.contains("sf")?t.textContent:(s?s.textContent:"")).trim().toLowerCase();if(!SK[k])return;hx.innerHTML=svg(k)});
 /* player cards: big role sketch instead of the first letter */
 [].forEach.call(document.querySelectorAll(".pc"),function(c){var r=c.querySelector(".rl");if(!r)return;var k=r.textContent.trim().toLowerCase();if(!SK[k])return;c.insertAdjacentHTML("afterbegin",svg(k,"rs"))});
 window.ieSk=svg;window.ieRoles={NAME:NAME,DESC:DESC};

@@ -147,7 +147,7 @@
       '<div class="pvp" id="pvp" style="color:' + (it.tone === "light" ? "#f4f4f4" : "#16181f") + '"><span id="pvn"></span><em id="pvm"></em></div></div>' +
       "<div>" + (it.sizes.length ? '<span class="lbl" id="szl">Size</span><div class="chips" role="group" aria-labelledby="szl" id="szc"></div>' : "") +
       '<span class="lbl">Quantity</span><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="More">+</button></div></div></div>' +
-      (it.custom ? '<span class="lbl">Print on the back (optional)</span><div class="two"><input id="jb-name" type="text" maxlength="12" placeholder="NAME e.g. RAHUL" autocomplete="off" aria-label="Name on back"><input id="jb-num" type="text" inputmode="numeric" maxlength="2" placeholder="No." autocomplete="off" aria-label="Number on back"></div>' : "") +
+      (it.custom ? '<span class="lbl">Print on the back (optional)</span><div class="two"><input id="pn" type="text" maxlength="12" placeholder="NAME e.g. RAHUL" autocomplete="off" aria-label="Name on back"><input id="pm" type="text" inputmode="numeric" maxlength="2" placeholder="No." autocomplete="off" aria-label="Number on back"></div>' : "") +
       '<p class="err" id="pe" role="alert"></p><button type="button" class="cta" id="add"></button>';
     setSheet(html);
     var szc = $("szc");
@@ -166,9 +166,9 @@
     if (szc) szc.addEventListener("click", function (e) { var b = e.target.closest("button[data-s]"); if (!b || b.disabled) return; st.size = b.dataset.s; $("pe").textContent = ""; paint(); });
     $("qm").addEventListener("click", function () { if (st.qty > 1) { st.qty--; paint(); } });
     $("qp").addEventListener("click", function () { if (st.qty < maxQty(it)) { st.qty++; paint(); } else if (it.left != null && st.qty >= it.left) { $("pe").textContent = "Only " + it.left + " pieces left of this limited edition."; } });
-    if ($("jb-name")) {
-      $("jb-name").addEventListener("input", function () { this.value = this.value.replace(/[^A-Za-z0-9 .]/g, "").toUpperCase(); st.pname = this.value.trim(); paint(); });
-      $("jb-num").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 2); st.pnum = this.value; paint(); });
+    if ($("pn")) {
+      $("pn").addEventListener("input", function () { this.value = this.value.replace(/[^A-Za-z0-9 .]/g, "").toUpperCase(); st.pname = this.value.trim(); paint(); });
+      $("pm").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 2); st.pnum = this.value; paint(); });
     }
     $("add").addEventListener("click", function () {
       if (it.sizes.length && !st.size) { $("pe").textContent = "Please choose a size first."; return; }
@@ -179,7 +179,7 @@
       if (hit) hit.qty = Math.min(10, hit.qty + nl.qty); else cart.push(nl);
       saveCart(); cartSheet();
     });
-    if ($("jb-name") && st.pname) $("jb-name").value = st.pname;
+    if ($("pn") && st.pname) $("pn").value = st.pname;
     paint(); openSheet();
   }
 

@@ -146,7 +146,7 @@ test('v2.5: island sits in the header lane (no overlap), menu on the right, them
   assert.ok(await page.evaluate(() => !!document.querySelector('#m2 a[href="/"]')), 'drawer has Home');
   await page.click('#ie-lm'); await page.waitForTimeout(500);
   await page.click('.n-body'); await page.waitForTimeout(800); await page.click('[data-a=pp]'); await page.waitForTimeout(1500);
-  assert.ok(await page.evaluate(() => /Theme|Anthem/.test(IE.now().title) && IE.now().pos > 0.3), 'theme song plays');
+  assert.ok(await page.evaluate(() => /Theme/.test(IE.now().title) && IE.now().pos > 0.3), 'theme song plays');
   await page.goto(srv.base + '/player.html', { waitUntil: 'load' }); await page.waitForTimeout(1200);
   assert.equal(await page.evaluate(() => !!document.getElementById('ie-notch')), false, 'no island on the Elite Player page');
   await page.goto(srv.base + '/', { waitUntil: 'load' }); await page.waitForTimeout(1200);

@@ -105,8 +105,8 @@ q.addEventListener("keydown",function(e){if(e.key==="Enter"){var f=[].slice.call
 mx.addEventListener("click",function(e){var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act;
  if(a==="find"){closeM(false);setTimeout(function(){var x=$("ie-k");if(x)x.click()},120)}
  else if(a==="share"){var x=$("ixsh");if(x){closeM(false);setTimeout(function(){x.click()},120)}else if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){})}else{try{navigator.clipboard.writeText(location.href);toast("Link copied")}catch(err){toast("Copy the address bar link to share")}}}
- else if(a==="install"&&dip){closeM(false);dip.prompt();dip=null;b.hidden=true}});
-var dip=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e;var b=mx.querySelector('[data-act="install"]');if(b)b.hidden=false});
+ else if(a==="install"){closeM(false);if(window.ieInstall)window.ieInstall()}});
+
 setInterval(function(){if(isOpen)paintStrip()},30000);
 
 function copy(s){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast("Copied")},function(){fb(s)})}else fb(s)}
@@ -137,8 +137,3 @@ function fb(s){var t=document.createElement("textarea");t.value=s;t.style.positi
  paintRole();paintTip();paintCo()})();
 paintSw();
 })();
-
-/* scroll story: swap the active step as the pinned section scrolls */
-(function(){var s=document.getElementById("story");if(!s||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var P=[].slice.call(s.querySelectorAll(".sp")),D=[].slice.call(s.querySelectorAll(".stdots i")),cur=-1,tick=0;
-function upd(){tick=0;var r=s.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=Math.min(.999,Math.max(0,-r.top/span)),i=Math.floor(p*P.length);if(i===cur)return;cur=i;P.forEach(function(e,k){e.classList.toggle("on",k===i)});D.forEach(function(e,k){e.classList.toggle("on",k===i)})}
-addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();

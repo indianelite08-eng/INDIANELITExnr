@@ -28,7 +28,3 @@ html body :is(input,select,textarea){border-radius:14px!important}
 html body #toast{border-radius:16px!important}
 html body aside#nav a,html body aside#nav button{border-radius:14px!important;clip-path:none!important}
 html body .sq-bar{border-radius:20px!important}
-
-/* dashboard to-do list */
-.todo-r{align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}
-.todo-r>span:nth-child(2){flex:1;min-width:180px}
