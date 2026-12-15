@@ -28,3 +28,19 @@ html body :is(input,select,textarea){border-radius:14px!important}
 html body #toast{border-radius:16px!important}
 html body aside#nav a,html body aside#nav button{border-radius:14px!important;clip-path:none!important}
 html body .sq-bar{border-radius:20px!important}
+
+
+/* v1 command palette / quick search */
+.cmdk[hidden]{display:none!important}
+.cmdk{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px}
+.cmdk-box{width:min(760px,100%);background:var(--card,#141416);border:1px solid var(--ln,#2a2a2f);border-radius:18px;box-shadow:0 30px 90px -30px #000;overflow:hidden}
+.cmdk-top{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--ln,#2a2a2f)}
+.cmdk-top input{flex:1;min-width:0}
+.cmdk-r{max-height:min(58vh,560px);overflow:auto;padding:8px}
+.cmdk-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border:1px solid transparent;background:transparent;color:inherit;border-radius:12px;cursor:pointer}
+.cmdk-item:hover,.cmdk-item.on{background:rgba(255,255,255,.05);border-color:var(--ln,#2a2a2f)}
+.cmdk-item b{display:block;font-size:14px}
+.cmdk-item small{display:block;color:var(--mut,#a1a1aa);font-size:12px;line-height:1.35}
+.cmdk-k{margin-left:auto;color:var(--mut,#a1a1aa);font-size:11px;white-space:nowrap}
+.cmdk-hint{padding:10px 12px;border-top:1px solid var(--ln,#2a2a2f)}
+@media(max-width:700px){.cmdk{padding-top:14px}.cmdk-top{flex-direction:column}}

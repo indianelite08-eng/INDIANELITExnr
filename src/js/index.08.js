@@ -21,7 +21,7 @@ var main=document.querySelector("main");if(main&&!main.id){main.id="main";main.s
 var G=[
  {t:"Compete",l:[["Tournaments", "/tournaments.html", "Events, schedule, groups, points table"],["Register team", "/register.html", "Enter a tournament"],["My registration", "/register.html#status", "Approval, group and room"],["Results", "/results.html", "Winners and final tables"],["Live & replays", "#lv", "Streams and replays"]]},
  {t:"Team",l:[["Squads", "/squads.html", "Rosters and player cards"],["Founders", "#f", "The people behind it"],["About us", "#b", "Who we are"],["Our dream", "/dream.html", "Where we are headed"],["Trophy room", "/awards.html", "Awards and certificates"],["Fan zone", "/community.html", "News and fan polls"]]},
- {t:"Play",l:[["Maps", "#mp", "All Free Fire maps"],["Role finder", "#qz", "Which role are you?"],["Game plan", "#gp", "Role tips and callouts"],["Rules & FAQ", "/rules.html", "Fair play and answers"]]},
+ {t:"Play",l:[["Maps", "#mp", "All Garena Free Fire India maps"],["Role finder", "#qz", "Which role are you?"],["Game plan", "#gp", "Role tips and callouts"],["Rules & FAQ", "/rules.html", "Fair play and answers"]]},
  {t:"Shop",l:[["Official kit", "#k", "Jerseys and AR try-on"],["Merch store", "#shop", "Hoodies, gear, more"]]},
  {t:"Join",l:[["Join tryouts", "#j", "Apply to play"],["Tryout steps", "#fq", "Before you apply"],["Partner with us", "#spn", "Sponsors and collabs"],["Support", "#support", "Get technical help"]]}
 ];

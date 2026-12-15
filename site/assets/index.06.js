@@ -281,7 +281,7 @@ addEventListener("scroll",function(){$("top").classList.toggle("on",scrollY>700)
 ;
 (function(){
 var $=function(i){return document.getElementById(i)},WA="919064977097",EM="indianelite08@gmail.com",rows=[];
-function tt(m){var t=$("toast");if(!t){alert(m);return}t.textContent=m;t.classList.add("on");clearTimeout(tt._t);tt._t=setTimeout(function(){t.classList.remove("on")},3500)}
+function tt(m){var t=$("toast");if(!t){if(window.ieDlg)ieDlg({msg:String(m),ok:"OK"});return}t.textContent=m;t.classList.add("on");clearTimeout(tt._t);tt._t=setTimeout(function(){t.classList.remove("on")},3500)}
 function browser(){var u=navigator.userAgent,m;
  if(m=u.match(/Edg\/([\d.]+)/))return"Edge "+m[1].split(".")[0];
  if(m=u.match(/OPR\/([\d.]+)/))return"Opera "+m[1].split(".")[0];

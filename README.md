@@ -36,13 +36,13 @@ Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/
 - Plays once per browser session. If the site reloads itself for a new release, it plays again. Off for good on a device: add `?intro=0` to any address (`?intro=1` turns it back on). With "reduce motion" on, the wordmark just appears for a second.
 - New browser test checks it plays once, shows text (no logo image) and can be skipped.
 
-### v3.2 - Elite Island as liquid glass (OpenPixel-style), copy button fixed
+### v1 (legacy note) - Elite Island as liquid glass (OpenPixel-style), copy button fixed
 Run `npm run build`, deploy. No SQL changes. New file: `src/css/island-glass.css` (loaded after `flame.css`).
 - The pixel-art island is replaced by a black **liquid-glass capsule**: blurs only what is behind it, thin edge shine, a colour wash that drifts while music plays, spring open/close, round glass buttons. Original CSS inspired by the look of the OpenPixel notch; no OpenPixel code or assets are used (its source licence does not allow reuse).
 - **Copy buttons** (room ID / password): no more pop-up `prompt()`, which many Android browsers block. Now: clipboard API, then a hidden-field fallback, then the button says *Hold to copy*. The label returns after 1.6 s.
 - The yellow room dot is now off-white (no yellow left in the island).
 
-### v3.0 - flame palette, menu on the right, pixel-art Elite Island
+### v1 (legacy note) - flame palette, menu on the right, pixel-art Elite Island
 Run `npm run build`, deploy. No SQL changes. New files: `src/css/flame.css` (loaded last on every public page), `site/fonts/press-start-2p-latin-400-normal.woff2` (pixel font, OFL licence, served from your own site).
 - **New colour palette** from the black / maroon / flame kit art: charcoal black `#0b0b0a`, maroon `#7a1c1c`, flame `#e0552f`, ember `#f08a5e`, off-white stripe `#f4e6e0`. Every saffron/orange in `src/css`, `src/js` and the HTML was replaced; the palette variables are at the top of `flame.css`. Images (logo, jersey photos) are not recoloured.
 - **Menu button on the right** of the header (after Register team). Desktop panel opens from the right edge; phones keep the full-width panel.
@@ -54,7 +54,7 @@ Better titles and descriptions on every page, a 404 description, admin favicon, 
 ### v2.5 (built on v1.9)
 - Only changes on top of 1.9: theme song (`site/audio/theme.mp3`, first track in the island), the Elite Island from v2.4 (in the header lane, never overlaps; hidden on the Elite Player page, which plays through the same engine), ONE menu: a single header button opens a glass panel with every group (Compete, Team, Play, Shop, Join) as a horizontal row, Home first. The old dropdown menus and the three-line menu are hidden, motion always on (lite mode and the animations switch are gone), pages reload by themselves on a new release unless a song is playing, one colour look only, merch turned off (jersey store at /shop.html stays).
 ### v1 - one island (on top of v99)
-Run `npm run build`, deploy. No SQL changes. New file: `src/css/v1.css` (loaded after v99). (`v1.js`, `island.js` and `miniplayer.js` were unused and were removed in v3.4.)
+Run `npm run build`, deploy. No SQL changes. New file: `src/css/v1.css` (loaded after v99). (`v1.js`, `island.js` and `miniplayer.js` were unused and were removed in v1 (legacy note).)
 - **One capsule:** the status pill (live / next tournament / Room ID / your team) and the music island are joined into a single island in the header lane: same height, no gap, one soft seam.
 - **One open surface:** opening the status panel closes the music card, and opening the music card closes the status panel, so two cards never overlap.
 - **Smart priority:** while music plays and nothing urgent is happening, the status side shrinks to its dot (hover, focus or tap brings the text back). A live match, a Room ID alert or a new Room ID ping shows the full status again.
@@ -122,7 +122,7 @@ No SQL changes. Run `npm run build` after editing `src/`. New files: `src/js/v90
 - Service worker cache label is now `ie-v90`.
 
 ### v88 + LastWave theme and floating island player (added on top of the LastWave motion / Elite Player release)
-No SQL changes. Run `npm run build` after editing `src/`. (The old `miniplayer.js` / `miniplayer.css` were unused and were removed in v3.4.)
+No SQL changes. Run `npm run build` after editing `src/`. (The old `miniplayer.js` / `miniplayer.css` were unused and were removed in v1 (legacy note).)
 - **LastWave colour theme** — third look, lime `#c6f100` on deep teal (the LastWave app logo colours). Pick it in the home-page Theme panel, or tap the round colour button (bottom right), which now cycles Default → Blue → LastWave. Saved per device (`ie_accent`). Files: `themes.js`, last block of `ui.css`.
 - **Floating island player** on every public page except the Control Room and `/player.html`. A round music button (bottom left) opens a black Dynamic-Island / OriginOS-style pill at the top: compact (artwork + live bars) → peek (song title when the track changes) → expanded card (artwork, title, wavy progress, times, previous / play / next). Collapses by itself, on outside tap, Esc or swipe up; tap the artwork for the full queue sheet (add YouTube / YouTube Music links, shuffle, repeat, volume).
   - **It reads the team playlist** (`site/playlist.json`): every track with a `yt` link is added to a visitor's queue once (tracks they remove do not come back). Tracks that only have an audio `src` link stay on the Elite Player page.
@@ -193,7 +193,7 @@ No SQL changes. New files: `src/js/lastwave.js`, `src/css/lastwave.css` (loaded 
 
 **Tests** (`npm test`, ~1 minute): static checks (links, no inline code, CSP rules, asset stamps, page-size budget, SEO tags, redirects, secrets) plus real-browser checks under the real CSP (every page loads with no errors or CSP violations, scroll/theme/PWA/404/redirects, phone layout, hostile player names shown as text, empty registration sends nothing, Control Room gate, service worker never caches the Control Room). Browser tests need Chrome: set `CHROME_PATH` or run `npx playwright-core install chromium`.
 
-## v3.4 changes
+## v1 (legacy note) changes
 - **Install as an app:** every public page has the manifest, Apple icon and `install.js` (service worker, "Add to home screen", iPhone steps sheet, polite banner). Icons: `apple-touch-icon.png`, `icon-maskable-512.png`.
 - **Elite Island:** header now sits above the page scrim while the island is open, so taps inside it work. Two built-in tracks: `audio/theme.mp3` and `audio/anthem.mp3` (the deep, bass-boosted mix, made by `tools/make-anthem.py`).
 - **Design:** `src/css/layout.css` (loaded last) holds the broadcast look: chamfered buttons, hero with info bar, portrait squad cards, story timeline, founders stack, phone and notch fixes. Chakra Petch is self-hosted in `site/fonts/`.

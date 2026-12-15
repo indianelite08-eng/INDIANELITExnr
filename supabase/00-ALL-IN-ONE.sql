@@ -365,7 +365,10 @@ notify pgrst, 'reload schema';
 -- Indian Elite Fan Zone: fan polls with one vote per IP address (run ONCE in Supabase > SQL Editor; safe to re-run)
 create table if not exists public.votes (
   id bigserial primary key, poll text not null, choice text not null, ip text not null,
+  device text,
   created_at timestamptz default now(), unique (poll, ip));
+alter table public.votes add column if not exists device text;
+create unique index if not exists votes_poll_device_uq on public.votes (poll, device) where device is not null and device <> '';
 alter table public.votes enable row level security;
 drop policy if exists "owner reads votes" on public.votes;
 create policy "owner reads votes" on public.votes for select to authenticated using (public.is_owner());
@@ -374,19 +377,31 @@ create or replace function public.vote_tally(p_poll text) returns json language 
   select coalesce(json_object_agg(choice, c), '{}'::json) from (select choice, count(*) c from public.votes where poll = p_poll group by choice) t;
 $$;
 
-create or replace function public.cast_vote(p_poll text, p_choice text) returns json language plpgsql security definer set search_path = public as $$
-declare hdr json; v_ip text; n int;
+create or replace function public.cast_vote(p_poll text, p_choice text, p_device text default '') returns json language plpgsql security definer set search_path = public as 
+declare hdr json; v_ip text; v_dev text; n int;
 begin
   begin hdr := nullif(current_setting('request.headers', true), '')::json; exception when others then hdr := null; end;
   v_ip := trim(split_part(coalesce(hdr->>'x-forwarded-for', hdr->>'cf-connecting-ip', hdr->>'x-real-ip', ''), ',', 1));
+  v_dev := left(regexp_replace(coalesce(p_device,''), '[^a-zA-Z0-9_-]', '', 'g'), 80);
   if v_ip = '' or length(coalesce(p_poll,'')) not between 1 and 60 or length(coalesce(p_choice,'')) not between 1 and 80 then
     return json_build_object('ok', false, 'error', 'bad_request');
   end if;
-  insert into public.votes (poll, choice, ip) values (p_poll, p_choice, v_ip) on conflict (poll, ip) do nothing;
+  if v_dev <> '' and exists (select 1 from public.votes where poll = p_poll and device = v_dev) then
+    return json_build_object('ok', true, 'counted', false, 'tally', public.vote_tally(p_poll));
+  end if;
+  insert into public.votes (poll, choice, ip, device) values (p_poll, p_choice, v_ip, nullif(v_dev,''))
+    on conflict (poll, ip) do nothing;
   get diagnostics n = row_count;
+  if n = 0 and v_dev <> '' and not exists (select 1 from public.votes where poll = p_poll and ip = v_ip and device = v_dev) then
+    -- same network/IP already voted. Allow one vote per distinct device token from that network to handle shared mobile IPs.
+    insert into public.votes (poll, choice, ip, device) values (p_poll, p_choice, v_ip, v_dev)
+      on conflict (poll, device) where device is not null and device <> '' do nothing;
+    get diagnostics n = row_count;
+  end if;
   return json_build_object('ok', true, 'counted', n > 0, 'tally', public.vote_tally(p_poll));
-end $$;
+end ;
 grant execute on function public.vote_tally(text) to anon, authenticated;
+grant execute on function public.cast_vote(text, text, text) to anon, authenticated;
 grant execute on function public.cast_vote(text, text) to anon, authenticated;
 
 

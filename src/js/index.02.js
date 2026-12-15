@@ -25,7 +25,7 @@ try{if(sessionStorage.getItem("ie_spl"))document.documentElement.className+=" no
   window.ieAdminLogin = function (email, password) {
     return fetch(SB_URL + "/auth/v1/token?grant_type=password", { method: "POST", headers: H, body: JSON.stringify({ email: email, password: password }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.access_token) throw new Error(j.error_description || "Login failed"); setRaw.call(LS, "ie_sb_auth", JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token, exp: Date.now() + j.expires_in * 1000 })); alert("Database admin connected."); });
+      .then(function (j) { if (!j.access_token) throw new Error(j.error_description || "Login failed"); setRaw.call(LS, "ie_sb_auth", JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token, exp: Date.now() + j.expires_in * 1000 })); (window.toast?toast("Database admin connected."):0); });
   };
   function refresh() {
     var t = token(); if (!t || Date.now() < t.exp - 60000) return Promise.resolve();

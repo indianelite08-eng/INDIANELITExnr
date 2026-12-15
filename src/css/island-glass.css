@@ -50,7 +50,7 @@ html.ie-lite .ie-notch .n-body,html.no-glass .ie-notch .n-body{-webkit-backdrop-
 .ie-notch .n-seek{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .ie-notch.open .n-body{background:radial-gradient(130% 160% at 0% 0%,rgba(var(--wash),.22),transparent 58%),radial-gradient(120% 150% at 100% 100%,rgba(122,28,28,.40),transparent 62%),rgba(11,10,10,.94)}
 
-/* v3.5 smooth close. Opening keeps the springy overshoot; closing uses a calm no-bounce curve (like the iPhone island),
+/* v1 smooth close. Opening keeps the springy overshoot; closing uses a calm no-bounce curve (like the iPhone island),
    starts at once, and drops the blur work that made it stutter on phones. */
 .ie-notch{--sh-close:cubic-bezier(.32,.72,0,1)}
 .ie-notch .n-body{will-change:width,height;transition:width .42s var(--sh-close),height .42s var(--sh-close),border-radius .42s var(--sh-close),box-shadow .3s,transform .28s var(--sh-close)}

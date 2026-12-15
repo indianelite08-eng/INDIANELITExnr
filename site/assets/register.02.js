@@ -8,7 +8,7 @@ $('tb1').onclick=function(){tab(1)};$('tb2').onclick=function(){tab(2)};
 function open_(x){return(x.s==='up'||x.s==='live')&&x.rg!==false&&!/registration\s*-?\s*closed/i.test(x.stg||'')}
 function sq(x){var n=parseInt(x.sq,10);return n>=1&&n<=6?n:4}
 var RT='squad',LOGO='';function rn(){return RT==='solo'?1:RT==='duo'?2:sq(cur)}
-function ros(){var t=cur,n=rn(),h='';for(var i=0;i<n+(RT==='squad'?1:0);i++)h+='<div class="ros"><b>'+(i==0?(n==1?'Player':'Captain'):i<n?'Player '+(i+1):'Substitute (optional)')+'</b><input data-k="ign" data-i="'+i+'" maxlength="20" placeholder="In-game name"><input data-k="uid" data-i="'+i+'" inputmode="numeric" maxlength="12" placeholder="Free Fire UID"></div>';$('ros').innerHTML=h;draftLoad()}
+function ros(){var t=cur,n=rn(),h='';for(var i=0;i<n+(RT==='squad'?1:0);i++)h+='<div class="ros"><b>'+(i==0?(n==1?'Player':'Captain'):i<n?'Player '+(i+1):'Substitute (optional)')+'</b><input data-k="ign" data-i="'+i+'" maxlength="20" placeholder="In-game name"><input data-k="uid" data-i="'+i+'" inputmode="numeric" maxlength="12" placeholder="Garena Free Fire India UID"></div>';$('ros').innerHTML=h;draftLoad()}
 function info(left){var t=cur,sl=parseInt(t.sl,10)||0,h='<div class="info">';[['Date',t.d],['Prize pool',t.pz],['Entry',t.en||'Free'],['Stage',t.st||'Registration open'],['Format',RT==='solo'?'Solo':RT==='duo'?'Duo (2 players)':sq(t)+' players + 1 sub']].forEach(function(r){if(r[1])h+='<div><small>'+r[0]+'</small>'+esc(r[1])+'</div>'});h+='</div>';
  if(sl&&left!=null){var u=Math.min(sl,sl-left);h+='<small style="color:var(--mut)">'+(left>0?left+' of '+sl+' slots left':'All '+sl+' slots are taken')+'</small><div class="bar"><i style="width:'+Math.round(u/sl*100)+'%"></i></div>'}
  if(t.start&&new Date(t.start)>new Date()){var ms=new Date(t.start)-new Date(),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);h+='<div class="cd">Starts in <b>'+dd+'d '+hh+'h</b></div>'}$('ti').innerHTML=h;$('pay').style.display=t.pay?'':'none';$('payt').textContent=t.pay||'';$('rl').style.display=t.rl?'':'none';$('rlt').textContent=t.rl||'';
@@ -49,7 +49,7 @@ function done(p){var t=cur,c=ics(t),txt='Indian Elite registration\nID: '+p.reg_
  $('vd').innerHTML=h;$('vd').dataset.done=1;tab(1);scrollTo(0,0);burst();
  $('d1').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){$('d1').textContent='Copied'}).catch(function(){window.ieCopy?ieCopy(txt,'Copied'):void 0})};
  if(c)$('d2').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='indian-elite.ics';a.click()};
- $('d4').onclick=function(){if(window.ieShare)ieShare.team(p);else alert('The card tool is still loading. Try again in a moment.')};
+ $('d4').onclick=function(){if(window.ieShare)ieShare.team(p);else (window.toast?toast('The card tool is still loading. Try again in a moment.'):0)};
  $('d3').onclick=function(){delete $('vd').dataset.done;$('f').reset();pick();tab(1)}}
 function idpHtml(G){return''}
 function loadRooms(id,w,o){var d=document.createElement('div');d.className='rmbox';d.innerHTML='<p class="hint">Checking room details…</p>';o.appendChild(d);
