@@ -20,7 +20,7 @@
 .ie-notch[data-m=music] .n-art{display:block;width:24px;height:24px;border-radius:50%;object-fit:cover;background:#222;margin-left:-3px}
 .ie-notch[data-m=status] .n-dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--sh-ac)}
 .ie-notch[data-k=live] .n-dot{background:#ff3b30;animation:nPulse 1.3s infinite}
-.ie-notch[data-k=room] .n-dot{background:#ffd60a;animation:nPulse .9s infinite}
+.ie-notch[data-k=room] .n-dot{background:#f4e6e0;animation:nPulse .9s infinite}
 .ie-notch[data-k=mine] .n-dot{background:#30d158}
 @keyframes nPulse{50%{box-shadow:0 0 0 5px rgba(255,255,255,0);transform:scale(1.25)}0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}}
 .ie-notch[data-m=music] .n-eq{display:flex}

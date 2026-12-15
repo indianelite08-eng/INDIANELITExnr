@@ -43,9 +43,31 @@
 .ie-notch .n-up:hover{background:rgba(255,255,255,.13)}
 .ie-notch .n-up small,.ie-notch .n-link{color:#f08a5e}
 .ie-notch .n-q:focus{box-shadow:inset 0 0 0 1.5px #f08a5e}
-@media (prefers-reduced-motion:reduce){.ie-notch .n-body::after{animation:none}.ie-notch .n-body,.ie-notch.pop .n-body{transition:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.ie-notch .n-body::after{animation:none}.ie-notch .n-body,.ie-notch.open .n-body,.ie-notch.pop .n-body,.ie-notch .n-x,.ie-notch.open .n-x,.ie-notch .n-c,.ie-notch.open .n-c{transition:none;animation:none}}
 html.ie-lite .ie-notch .n-body,html.no-glass .ie-notch .n-body{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,10,10,.95)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ie-notch .n-body{background:rgba(11,10,10,.95)}}
 .ie-notch[data-m=idle] .n-t{display:none}
 .ie-notch .n-seek{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .ie-notch.open .n-body{background:radial-gradient(130% 160% at 0% 0%,rgba(var(--wash),.22),transparent 58%),radial-gradient(120% 150% at 100% 100%,rgba(122,28,28,.40),transparent 62%),rgba(11,10,10,.94)}
+
+/* v3.5 smooth close. Opening keeps the springy overshoot; closing uses a calm no-bounce curve (like the iPhone island),
+   starts at once, and drops the blur work that made it stutter on phones. */
+.ie-notch{--sh-close:cubic-bezier(.32,.72,0,1)}
+.ie-notch .n-body{will-change:width,height;transition:width .42s var(--sh-close),height .42s var(--sh-close),border-radius .42s var(--sh-close),box-shadow .3s,transform .28s var(--sh-close)}
+.ie-notch.open .n-body{transition:width .6s var(--sh-spring),height .6s var(--sh-spring),border-radius .5s var(--sh-spring),box-shadow .35s,transform .3s var(--sh-spring)}
+.ie-notch .n-x{filter:none;transition:opacity .14s linear,transform .36s var(--sh-close)}
+.ie-notch.open .n-x{filter:none;transition:opacity .22s .1s,transform .5s var(--sh-spring)}
+.ie-notch .n-c{filter:none;transition:opacity .2s .16s}
+.ie-notch.open .n-c{filter:none;transition:opacity .12s}
+.n-x::before{transition:opacity .14s}
+.ie-notch:not(.open) .n-x::before{opacity:0}
+#v99-scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,3,6,.5);transition:opacity .28s ease}
+/* show only when cursor is near (or open/focused). On touch devices keep it visible. */
+@media (hover:hover) and (pointer:fine){
+  .ie-notch .n-body{opacity:0;transform:translateY(-18px) scale(.96);pointer-events:none;transition:opacity .28s ease,transform .42s var(--sh-close),width .42s var(--sh-close),height .42s var(--sh-close),border-radius .42s var(--sh-close),box-shadow .3s}
+  .ie-notch.near .n-body,.ie-notch.open .n-body,.ie-notch.peek .n-body,.ie-notch:focus-within .n-body{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  .ie-notch.open .n-body{transition:opacity .2s ease,transform .3s var(--sh-spring),width .6s var(--sh-spring),height .6s var(--sh-spring),border-radius .5s var(--sh-spring),box-shadow .35s}
+  /* invisible hover lane so the cursor can "find" it at the top center */
+  .ie-notch::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:min(320px,70vw);height:56px;pointer-events:auto}
+  .ie-notch.open::before,.ie-notch.near::before{pointer-events:none}
+}

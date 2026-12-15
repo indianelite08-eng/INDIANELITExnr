@@ -15,4 +15,5 @@ sd('ie_polls').then(function(L){L=L||[];if(!L.length){$('pl').innerHTML='<p clas
  L.forEach(function(P){rpc('vote_tally',{p_poll:P.id}).then(function(t){show(P,t)}).catch(function(){show(P,{})})});
  $('pl').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;var P=L.filter(function(x){return x.id===b.dataset.p})[0];if(!P)return;
   if(V[P.id])return;if(P.end&&new Date(P.end+'T23:59:59')<new Date()){alert('This poll has ended.');return}
-  rpc('cast_vote',{p_poll:P.id,p_choice:b.dataset.o}).then(function(r){if(!r.ok)throw 0;V[P.id]=b.dataset.o;try{localStorage.setItem(VK,JSON.stringify(V))}catch(e){}if(!r.counted)alert('A vote from this network was already counted for this poll.');show(P,r.tally)}).catch(function(){alert('Could not send your vote. Try again in a moment.')})}});
+  var dev=localStorage.getItem('ie_vote_dev'); if(!dev){ dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36); try{localStorage.setItem('ie_vote_dev',dev)}catch(e){} }
+  rpc('cast_vote',{p_poll:P.id,p_choice:b.dataset.o,p_device:dev}).then(function(r){if(!r.ok)throw 0;V[P.id]=b.dataset.o;try{localStorage.setItem(VK,JSON.stringify(V))}catch(e){}if(!r.counted)alert('A vote from this device/network was already counted for this poll.');show(P,r.tally)}).catch(function(){alert('Could not send your vote. Try again in a moment.')})}});

@@ -82,24 +82,21 @@ test('home: phone layout has no sideways scroll', { skip: !exe && 'no Chrome' },
   await ctx.close();
 });
 
-test('security: hostile player names are shown as text, never executed', { skip: !exe && 'no Chrome' }, async (t) => {
-  // This test swaps the demo player name "IE.Deku" for an attack string. The home page no longer ships demo players (squads come from the
-  // database), so with no seed to swap the route handler used to throw and the page load hung for 30 s. Skip with a clear reason instead.
-  if (!fs.readFileSync(new URL('../site/index.html', import.meta.url), 'utf8').includes('IE.Deku')) { t.skip('home page has no demo player names any more; hostile names are covered where squads are drawn from data'); return; }
+test('security: hostile player names are shown as text, never executed', { skip: !exe && 'no Chrome' }, async () => {
   const { ctx, page } = await newPage();
   const payload = '<img src=x id=xss onerror=window.__xss=1>';
   await page.route(srv.base + '/', async route => {
     const res = await route.fetch();
     let body = await res.text();
-    assert.ok(body.includes('IE.Deku'), 'seed data present');
-    body = body.replace(/IE\.Deku/g, payload);
-    const headers = { ...res.headers() }; delete headers['content-encoding']; headers['content-length'] = String(Buffer.byteLength(body)); await route.fulfill({ status: res.status(), headers, body }); // the body was edited, so the old length / encoding headers must not be reused
+    assert.ok(body.includes('Ze Deku'), 'seed data present');
+    body = body.replace(/Ze Deku/g, payload);
+    const headers = { ...res.headers() }; delete headers['content-encoding']; headers['content-length'] = String(Buffer.byteLength(body)); await route.fulfill({ status: res.status(), headers, body });
   });
   await page.goto(srv.base + '/', { waitUntil: 'load' });
   await page.waitForTimeout(1800);
   assert.equal(await page.evaluate(() => window.__xss), undefined, 'handler must not run');
   assert.equal(await page.locator('#xss').count(), 0, 'no <img> element was created from the name');
-  assert.ok((await page.locator('h3', { hasText: '<img src=x' }).count()) >= 1, 'name is displayed literally as text');
+  assert.ok((await page.getByText('<img src=x', { exact: false }).count()) >= 1, 'name is displayed literally as text');
   await ctx.close();
 });
 

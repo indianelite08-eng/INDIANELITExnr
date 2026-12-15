@@ -1,4 +1,4 @@
-/* Indian Elite · shell.js — the one persistent layer on every public page.
+/* Indian Elite Â· shell.js â€” the one persistent layer on every public page.
    1 Engine  : one YouTube player + queue. It lives outside the page, so songs never stop when you change page.
    2 Island  : iPhone-style Dynamic Island (music + live status), same on every page and on the Elite Player page.
    3 Bar     : one clean header with Home; the menu opens under its own button.
@@ -18,7 +18,7 @@
   var ID = /^[\w-]{11}$/;
   function fmt(n) { n = Math.max(0, Math.round(+n || 0)); var m = Math.floor(n / 60), s = n % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   var THEME = 'IE_THEME_01', THEME2 = 'IE_THEME_02';
-  var LOCAL = {}; LOCAL[THEME] = { src: '/audio/theme.mp3', t: 'Born to Dominate · Indian Elite Theme' }; LOCAL[THEME2] = { src: '/audio/anthem.mp3', t: 'Rise of the Elite (Deep Mix)' };
+  var LOCAL = {}; LOCAL[THEME] = { src: '/audio/theme.mp3', t: 'Born to Dominate Â· Indian Elite Theme' }; LOCAL[THEME2] = { src: '/audio/anthem.mp3', t: 'Rise of the Elite (Deep Mix)' };
   function isLocal(id) { return !!LOCAL[id]; }
   function thumb(id) { if (isLocal(id)) return '/icon-192.png'; return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; }
   function ytId(s) { s = String(s || '').trim(); if (ID.test(s)) return s; var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([\w-]{11})/.exec(s); return m ? m[1] : ''; }
@@ -186,20 +186,20 @@
     var L = [], now = Date.now(), live = T.filter(function (t) { return t && t.s === 'live'; })[0],
       up = T.filter(function (t) { return t && t.s === 'up'; }).map(function (t) { return { t: t, w: when(t) }; }).sort(function (a, b) { return (a.w ? a.w.getTime() : 9e15) - (b.w ? b.w.getTime() : 9e15); }),
       nx = up.filter(function (x) { return !x.w || x.w.getTime() > now - 36e5; })[0] || up[0], yu = safeUrl(live && live.yt);
-    if (alertKey && roomInfo) L.push({ k: 'room', ico: '🔑', short: 'Room ID is out', title: 'Room ID is out', sub: esc(roomInfo.team || '') + (roomInfo.tournament ? ' · ' + esc(roomInfo.tournament) : ''), room: true });
-    if (live) L.push({ k: 'live', ico: '●', short: 'LIVE · ' + live.n, title: 'Live now', sub: esc(live.n) + (live.g ? ' · ' + esc(live.g) : ''), acts: (yu ? [['Watch', yu, 1]] : [['Open', '/tournaments.html']]).concat(S.q.length ? [['Play team songs', '#team']] : []) });
-    if (roomInfo && !alertKey && roomInfo.verified != null) L.push({ k: 'mine', ico: roomInfo.verified ? '✓' : '⏳', short: (roomInfo.team || 'Your team') + (roomInfo.verified ? ' · verified' : ' · approved'), title: roomInfo.verified ? 'Team verified' : 'Team approved', sub: esc(roomInfo.team || '') + ' · ' + esc(roomInfo.tournament || ''), acts: [['My registration', '/register.html']] });
+    if (alertKey && roomInfo) L.push({ k: 'room', ico: 'ðŸ”‘', short: 'Room ID is out', title: 'Room ID is out', sub: esc(roomInfo.team || '') + (roomInfo.tournament ? ' Â· ' + esc(roomInfo.tournament) : ''), room: true });
+    if (live) L.push({ k: 'live', ico: 'â—', short: 'LIVE Â· ' + live.n, title: 'Live now', sub: esc(live.n) + (live.g ? ' Â· ' + esc(live.g) : ''), acts: (yu ? [['Watch', yu, 1]] : [['Open', '/tournaments.html']]).concat(S.q.length ? [['Play team songs', '#team']] : []) });
+    if (roomInfo && !alertKey && roomInfo.verified != null) L.push({ k: 'mine', ico: roomInfo.verified ? 'âœ“' : 'â³', short: (roomInfo.team || 'Your team') + (roomInfo.verified ? ' Â· verified' : ' Â· approved'), title: roomInfo.verified ? 'Team verified' : 'Team approved', sub: esc(roomInfo.team || '') + ' Â· ' + esc(roomInfo.tournament || ''), acts: [['My registration', '/register.html']] });
     if (nx) {
       var t = nx.t, ms = nx.w ? nx.w.getTime() - now : null, openReg = t.rg !== false && !/registration\s*-?\s*closed/i.test(t.stg || '');
-      L.push({ k: 'next', ico: '⏱', short: t.n + (ms != null ? ' · ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' · Prize ' + esc(t.pz) : ''), t0: nx.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : [['Details', '/tournaments.html']] });
-      if (openReg && !mine) L.push({ k: 'reg', ico: '✍', short: 'Registration open', title: 'Registration open', sub: esc(t.n) + (t.en ? ' · Entry ' + esc(t.en) : ''), acts: [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] });
+      L.push({ k: 'next', ico: 'â±', short: t.n + (ms != null ? ' Â· ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' Â· Prize ' + esc(t.pz) : ''), t0: nx.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : [['Details', '/tournaments.html']] });
+      if (openReg && !mine) L.push({ k: 'reg', ico: 'âœ', short: 'Registration open', title: 'Registration open', sub: esc(t.n) + (t.en ? ' Â· Entry ' + esc(t.en) : ''), acts: [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] });
     }
     return L;
   }
   function roomHtml() {
     return (roomInfo.groups || []).filter(function (g) { return g.released && g.rooms && g.rooms.length; }).map(function (g) {
-      return '<div class="n-room"><small>' + esc(g.grp) + (g.starts_at ? ' · ' + esc(g.starts_at) : '') + '</small>' + g.rooms.map(function (r) {
-        return '<div class="n-rm"><span>M' + esc(r.match) + (r.map ? ' · ' + esc(r.map) : '') + '</span><code>' + esc(r.room_id) + '</code><button type="button" class="n-btn sm" data-copy="' + esc(r.room_id) + '">Copy ID</button>' + (r.room_pw ? '<code>' + esc(r.room_pw) + '</code><button type="button" class="n-btn sm" data-copy="' + esc(r.room_pw) + '">Copy pw</button>' : '') + '</div>';
+      return '<div class="n-room"><small>' + esc(g.grp) + (g.starts_at ? ' Â· ' + esc(g.starts_at) : '') + '</small>' + g.rooms.map(function (r) {
+        return '<div class="n-rm"><span>M' + esc(r.match) + (r.map ? ' Â· ' + esc(r.map) : '') + '</span><code>' + esc(r.room_id) + '</code><button type="button" class="n-btn sm" data-copy="' + esc(r.room_id) + '">Copy ID</button>' + (r.room_pw ? '<code>' + esc(r.room_pw) + '</code><button type="button" class="n-btn sm" data-copy="' + esc(r.room_pw) + '">Copy pw</button>' : '') + '</div>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -222,8 +222,13 @@
     var lv = el('div', 'sr-only'); lv.id = 'ie-live'; lv.setAttribute('aria-live', 'polite'); lv.setAttribute('role', 'status'); N.appendChild(lv);
     body = N.firstChild; cEl = body.firstChild; xEl = body.lastChild;
     (hostEl || d.body).appendChild(N);
-    var down = null, lp = 0, moved = false;
-    on(body, 'pointerdown', function (e) { if (open && e.target.closest('button,input,a,.n-scrub,.n-list')) return; down = { x: e.clientX, y: e.clientY, t: Date.now() }; moved = false; body.classList.add('press'); lp = setTimeout(function () { if (down && !moved && !open) { down = null; body.classList.remove('press'); try { navigator.vibrate && navigator.vibrate(8); } catch (x) { } setOpen(true); } }, 380); });
+    var down = null, lp = 0, moved = false, hover = false, hideT = 0;
+    function showPeek(){ clearTimeout(hideT); N.classList.add('near'); }
+    function hidePeek(){ clearTimeout(hideT); hideT = setTimeout(function(){ if(!open && !hover && !N.matches(':focus-within')) N.classList.remove('near'); }, 220); }
+    on(N, 'pointerenter', function(e){ if(e.pointerType==='mouse' || e.pointerType==='pen'){ hover=true; showPeek(); } });
+    on(N, 'pointerleave', function(e){ if(e.pointerType==='mouse' || e.pointerType==='pen'){ hover=false; hidePeek(); } });
+    on(body, 'focus', showPeek, true); on(body, 'blur', function(){ hover=false; hidePeek(); }, true);
+    on(body, 'pointerdown', function (e) { showPeek(); if (open && e.target.closest('button,input,a,.n-scrub,.n-list')) return; down = { x: e.clientX, y: e.clientY, t: Date.now() }; moved = false; body.classList.add('press'); lp = setTimeout(function () { if (down && !moved && !open) { down = null; body.classList.remove('press'); try { navigator.vibrate && navigator.vibrate(8); } catch (x) { } setOpen(true); } }, 380); });
     on(body, 'pointermove', function (e) { if (!down) return; var dy = e.clientY - down.y; if (Math.abs(dy) > 8 || Math.abs(e.clientX - down.x) > 8) moved = true; if (!open && dy > 14) { clearTimeout(lp); down = null; body.classList.remove('press'); setOpen(true); } else if (open && dy < -22) { clearTimeout(lp); down = null; body.classList.remove('press'); setOpen(false); } });
     on(body, 'pointerup', function (e) { clearTimeout(lp); body.classList.remove('press'); if (down && !moved) { var inX = e.target.closest('.n-x'); if (!open) setOpen(true); else if (!inX || e.target.classList.contains('n-x')) { /* tap on empty card area keeps it open */ } } down = null; });
     on(body, 'pointercancel', function () { clearTimeout(lp); down = null; body.classList.remove('press'); });
@@ -251,7 +256,7 @@
   function xClick(e) {
     var b = e.target.closest('[data-a],[data-copy],[data-i],[data-add],a'); if (!b) return;
     if (b.hasAttribute('data-copy')) { copyText(b.getAttribute('data-copy'), b); return; }
-    if (b.hasAttribute('data-add')) { var r = b._r; if (r) { IE.add(r, false); b.textContent = '✓'; b.disabled = true; pop(); } return; }
+    if (b.hasAttribute('data-add')) { var r = b._r; if (r) { IE.add(r, false); b.textContent = 'âœ“'; b.disabled = true; pop(); } return; }
     if (b.hasAttribute('data-i')) { var rr = b._r; if (rr) { IE.add(rr, true); searchOpen = false; paintX(); pop(); } else IE.playIndex(+b.getAttribute('data-i')); return; }
     var a = b.getAttribute('data-a'); if (!a) return;
     if (a === 'pp') IE.toggle(); else if (a === 'nx') IE.next(); else if (a === 'pv') IE.prev(); else if (a === 'sh') IE.shuffle(); else if (a === 'rp') IE.repeat();
@@ -265,27 +270,32 @@
   function runSearch() {
     var inp = $('.n-q', xEl), q = inp ? inp.value.trim() : '', box = $('.n-res', xEl); if (!box) return; if (q.length < 2) return;
     var id = ytId(q); if (id) { IE.add({ id: id, title: 'YouTube video' }, true); inp.value = ''; searchOpen = false; paintX(); return; }
-    box.innerHTML = '<p class="n-note">Searching…</p>'; sizeX();
+    box.innerHTML = '<p class="n-note">Searchingâ€¦</p>'; sizeX();
     IE.search(q).then(function (items) {
       box.innerHTML = ''; items.slice(0, 8).forEach(function (r) {
         var row = el('div', 'n-row'), play = el('button', 'n-rp'), add = el('button', 'n-ra', '+'); play.type = add.type = 'button'; play._r = r; play.setAttribute('data-i', '-1'); add._r = r; add.setAttribute('data-add', '1'); add.setAttribute('aria-label', 'Add to queue'); play.setAttribute('aria-label', 'Play ' + r.title);
-        play.innerHTML = '<img alt="" loading="lazy" width="48" height="27" src="' + esc(r.thumb) + '"><span><b>' + esc(r.title) + '</b><small>' + esc(r.channel) + (r.dur ? ' · ' + fmt(r.dur) : '') + '</small></span>';
+        play.innerHTML = '<img alt="" loading="lazy" width="48" height="27" src="' + esc(r.thumb) + '"><span><b>' + esc(r.title) + '</b><small>' + esc(r.channel) + (r.dur ? ' Â· ' + fmt(r.dur) : '') + '</small></span>';
         row.appendChild(play); row.appendChild(add); box.appendChild(row);
       }); sizeX();
     }).catch(function (er) { box.innerHTML = '<p class="n-note err">' + esc(er.message) + '</p>'; sizeX(); });
   }
   function pop() { if (reduced()) return; N.classList.remove('pop'); void N.offsetWidth; N.classList.add('pop'); }
   function modeNow() { var n = IE.now(); if (n.has && (n.playing || n.resume || S.play || n.pos > 0)) return 'music'; return slides().length ? 'status' : 'idle'; }
+  var closeT = 0;
   function setOpen(v) {
     if (open === v) return; open = v; body.setAttribute('aria-expanded', v ? 'true' : 'false'); if (!v) searchOpen = false;
-    if (v) { xEl.hidden = false; paintX(); void xEl.offsetWidth; } N.classList.toggle('open', v); R.classList.toggle('n-open', v); if (!v) { xEl.style.opacity = ''; setTimeout(function () { if (!open) { xEl.hidden = true; paintC(); sizeC(); } }, reduced() ? 0 : 320); }
-    sizeX(); pop(); if (v) tickX();
+    clearTimeout(closeT);
+    if (v) { N.classList.add('near'); xEl.hidden = false; paintX(); N.classList.add('open'); R.classList.add('n-open'); sizeX(); pop(); tickX(); return; }
+    /* close: calm no-bounce (OpenPixel-like smooth), shrink starts same frame */
+    N.classList.remove('pop'); N.classList.remove('open'); R.classList.remove('n-open'); xEl.style.opacity = ''; paintC(); sizeC();
+    /* keep it briefly visible for the close animation, then hide if cursor not near */
+    closeT = setTimeout(function () { if (!open) { xEl.hidden = true; if (!N.matches(':hover') && !N.matches(':focus-within')) N.classList.remove('near'); } }, reduced() ? 0 : 460);
   }
   var cw = { idle: [118, 30], status: [0, 34], music: [0, 36] };
   function sizeC() {
     if (open) return;
     var m = mode, w = cw[m][0], h = cw[m][1];
-    if (!w) { var t = $('.n-t', cEl); var tw = Math.min(t.scrollWidth, m === 'music' ? 150 : 210); w = (m === 'music' ? 24 + 10 + 18 + 24 : 14 + 8 + 24) + tw + (m === 'music' ? 18 : 0); w = Math.max(w, 128); w = Math.min(w, Math.max(128, innerWidth - (innerWidth < 760 ? 150 : 480))); }
+    if (!w) { var t = $('.n-t', cEl); t.style.flex = 'none'; var tw = Math.min(t.scrollWidth, m === 'music' ? 150 : 210); t.style.flex = ''; w = (m === 'music' ? 24 + 10 + 18 + 24 : 14 + 8 + 24) + tw + (m === 'music' ? 18 : 0); w = Math.max(w, 128); w = Math.min(w, Math.max(128, innerWidth - (innerWidth < 760 ? 150 : 480))); }
     body.style.width = Math.round(w) + 'px'; body.style.height = h + 'px';
   }
   function sizeX() {
@@ -297,14 +307,14 @@
     var n = IE.now(), L = slides(), nm = modeNow(), t = $('.n-t', cEl), art = $('.n-art', cEl);
     if (nm !== mode) { mode = nm; N.setAttribute('data-m', mode); pop(); }
     N.classList.toggle('playing', n.playing); N.classList.toggle('alert', mode === 'music' && L.some(function (x) { return x.k === 'room' || x.k === 'live'; }));
-    if (mode === 'music') { t.textContent = n.title + (n.artist ? ' · ' + n.artist : ''); if (art.getAttribute('data-id') !== n.id) { art.setAttribute('data-id', n.id); art.src = n.thumb; } t.classList.toggle('scroll', t.scrollWidth > 150); }
+    if (mode === 'music') { t.textContent = n.title + (n.artist ? ' Â· ' + n.artist : ''); if (art.getAttribute('data-id') !== n.id) { art.setAttribute('data-id', n.id); art.src = n.thumb; } t.classList.toggle('scroll', t.scrollWidth > 150); }
     else if (mode === 'status') { slideIdx = slideIdx % L.length; var s = L[slideIdx]; t.textContent = s.short; N.setAttribute('data-k', s.k); }
     else t.textContent = '';
     cEl.setAttribute('aria-label', mode === 'music' ? (n.playing ? 'Playing ' : 'Paused ') + n.title : mode === 'status' ? t.textContent : 'Elite Island');
   }
   function paintX() {
     var n = IE.now(), L = slides(), h = '';
-    h += '<div class="n-h"><b>Elite Island</b><span class="n-hb"><button type="button" class="n-ic" data-a="srch" aria-label="Search songs">' + ICO.srch + '</button><button type="button" class="n-ic" data-a="close" aria-label="Close">✕</button></span></div>';
+    h += '<div class="n-h"><b>Elite Island</b><span class="n-hb"><button type="button" class="n-ic" data-a="srch" aria-label="Search songs">' + ICO.srch + '</button><button type="button" class="n-ic" data-a="close" aria-label="Close">âœ•</button></span></div>';
     if (searchOpen) {
       h += '<form class="n-sf"><input class="n-q" type="search" placeholder="Search a song or paste a YouTube link" aria-label="Search songs" autocomplete="off"><button type="submit" class="n-btn">Go</button></form><div class="n-res"></div>';
     }
@@ -346,7 +356,7 @@
   IE.on(function (ev) {
     if (!N) return;
     if (ev === 'track') { var n = IE.now(); if (n.id !== lastTrack) { lastTrack = n.id; var lvr = d.getElementById('ie-live'); if (lvr) lvr.textContent = 'Now playing ' + n.title + (n.artist ? ' by ' + n.artist : ''); if (!open && !reduced()) { /* new song: peek */ N.classList.add('peek'); setTimeout(function () { N.classList.remove('peek'); }, 2200); pop(); } } }
-    if (ev === 'tick') { tickX(); if (!open && mode === 'music') { /* title may update once YouTube reports it */ var t = $('.n-t', cEl), n2 = IE.now(), s = n2.title + (n2.artist ? ' · ' + n2.artist : ''); if (t.textContent !== s) { t.textContent = s; sizeC(); } } return; }
+    if (ev === 'tick') { tickX(); if (!open && mode === 'music') { /* title may update once YouTube reports it */ var t = $('.n-t', cEl), n2 = IE.now(), s = n2.title + (n2.artist ? ' Â· ' + n2.artist : ''); if (t.textContent !== s) { t.textContent = s; sizeC(); } } return; }
     if (ev === 'fail') { /* keep quiet in island; player page shows its own message */ }
     refresh(ev === 'queue' || ev === 'mode' || ev === 'track');
   });
