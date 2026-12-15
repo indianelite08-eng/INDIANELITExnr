@@ -23,8 +23,8 @@
   S.q = S.q.filter(function (t) { return t && /^[\w-]{11}$/.test(t.id); }).slice(0, 300);
   if (!S.q.length && DEFAULT_IDS.length) S.q = DEFAULT_IDS.map(function (id) { return { id: id, t: "", a: "" }; });
   /* the website theme song is always the first track */
-  var THEME = "IE_THEME_01";
-  if (!S.q.some(function (t) { return t.id === THEME; })) { S.q.unshift({ id: THEME, t: "Born to Dominate · Indian Elite Theme", a: "Indian Elite" }); S.i = S.q.length > 1 ? S.i + 1 : 0; }
+  var THEME = "IE_THEME_02", TH = { IE_THEME_02: ["/audio/anthem.mp3", "Rise of the Elite \u00b7 Indian Elite Anthem"], IE_THEME_01: ["/audio/theme.mp3", "Born to Dominate \u00b7 Indian Elite Theme"] }, shimId = "IE_THEME_02";
+  (function () { var add = []; ["IE_THEME_02", "IE_THEME_01"].forEach(function (id) { if (!S.q.some(function (t) { return t.id === id; })) add.push({ id: id, t: TH[id][1], a: "Indian Elite" }); }); if (add.length) { var was = S.q.length; S.q.unshift.apply(S.q, add); S.i = was ? S.i + add.length : 0; } })();
   if (S.i >= S.q.length || S.i < 0) S.i = 0;
   S.rp = S.rp === 0 || S.rp === 2 ? S.rp : 1;
   S.v = Math.max(0, Math.min(100, +S.v || 80));
@@ -38,7 +38,7 @@
   function $(s, r) { return (r || root).querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
-  function thumb(id, q) { if (id === "IE_THEME_01") return "/icon-192.png"; return "https://i.ytimg.com/vi/" + id + "/" + (q || "mqdefault") + ".jpg"; }
+  function thumb(id, q) { if (TH[id]) return "/icon-192.png"; return "https://i.ytimg.com/vi/" + id + "/" + (q || "mqdefault") + ".jpg"; }
   function motion() { return R.classList.contains("lw-motion"); } // set by lastwave.js: honours reduce-motion and the site's animations-off switch
   var IC = {
     play: '<path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/>',
@@ -109,13 +109,13 @@
     au.addEventListener("ended", function () { fire(0); });
     au.addEventListener("waiting", function () { fire(3); });
     au.addEventListener("error", function () { try { onErr({ data: 100 }); } catch (e) {} });
-    function from(o) { var st = (o && o.startSeconds) || 0; au.volume = S.v / 100; if (st) au.addEventListener("loadedmetadata", function f() { au.removeEventListener("loadedmetadata", f); try { au.currentTime = st; } catch (e) {} }); }
+    function from(o) { var st = (o && o.startSeconds) || 0; var u = o && TH[o.videoId] && TH[o.videoId][0]; if (u) { shimId = o.videoId; if (au.getAttribute("data-ts") !== u) { au.setAttribute("data-ts", u); au.src = u; } } au.volume = S.v / 100; if (st) au.addEventListener("loadedmetadata", function f() { au.removeEventListener("loadedmetadata", f); try { au.currentTime = st; } catch (e) {} }); }
     shim = {
       loadVideoById: function (o) { from(o); au.currentTime = 0; au.play().catch(function () { fire(2); }); },
       cueVideoById: function (o) { from(o); try { au.currentTime = 0; } catch (e) {} fire(5); },
       playVideo: function () { au.play().catch(function () {}); }, pauseVideo: function () { au.pause(); }, stopVideo: function () { au.pause(); },
       seekTo: function (x) { try { au.currentTime = x; } catch (e) {} }, getCurrentTime: function () { return au.currentTime || 0; }, getDuration: function () { return au.duration || 60; },
-      getVideoData: function () { return { title: "Born to Dominate · Indian Elite Theme", author: "Indian Elite", video_id: THEME }; },
+      getVideoData: function () { return { title: (TH[shimId] || TH[THEME])[1], author: "Indian Elite", video_id: shimId }; },
       setVolume: function (v) { au.volume = Math.max(0, Math.min(1, v / 100)); }, getVolume: function () { return au.volume * 100; }, setPlaybackRate: function (x) { au.playbackRate = x; },
       mute: function () { au.muted = true; }, unMute: function () { au.muted = false; }, getPlayerState: function () { return lastState; }
     };
@@ -139,7 +139,7 @@
           onReady: function () {
             realReady = true; ytReady = true; try { ytReal.setVolume(S.v); } catch (e) {}
             var q2 = ensureYT.q || []; ensureYT.q = [];
-            if (S.q[S.i] && S.q[S.i].id !== THEME) { try { ytReal.cueVideoById({ videoId: S.q[S.i].id, startSeconds: S.pos || 0 }); } catch (e) {} }
+            if (S.q[S.i] && !TH[S.q[S.i].id]) { try { ytReal.cueVideoById({ videoId: S.q[S.i].id, startSeconds: S.pos || 0 }); } catch (e) {} }
             q2.forEach(function (f) { f(); });
             paint();
           },
@@ -203,7 +203,7 @@
   }
   function cueIndex(i, start, play) {
     if (!S.q[i]) return;
-    S.i = i; S.pos = start || 0; cur = S.pos; dur = 0; useEngine(S.q[i].id === THEME); paint(); save();
+    S.i = i; S.pos = start || 0; cur = S.pos; dur = 0; useEngine(!!TH[S.q[i].id]); paint(); save();
     if (!ytReady) { ensureYT(function () { cueIndex(i, start, play); }); return; }
     var o = { videoId: S.q[i].id, startSeconds: S.pos };
     try { play ? yt.loadVideoById(o) : yt.cueVideoById(o); } catch (e) {}
@@ -211,7 +211,7 @@
   }
   function go(play) {
     if (!S.q.length) { setUI("full"); $(".lwp-in").focus(); return; }
-    if (S.q[S.i] && S.q[S.i].id === THEME && yt !== shim) { cueIndex(S.i, S.pos, play); return; }
+    if (S.q[S.i] && TH[S.q[S.i].id] && yt !== shim) { cueIndex(S.i, S.pos, play); return; }
     if (!ytReady) { ensureYT(function () { cueIndex(S.i, S.pos, play); }); return; }
     if (play) { if (lastState === -1 || lastState === 5) cueIndex(S.i, S.pos, true); else try { yt.playVideo(); } catch (e) {} }
     else try { yt.pauseVideo(); } catch (e) {}

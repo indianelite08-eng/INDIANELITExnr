@@ -19,7 +19,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "admin": [
    "admin.01.css",
@@ -52,7 +53,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "community": [
    "community.01.css",
@@ -73,7 +75,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "dream": [
    "dream.01.css",
@@ -94,7 +97,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "index": [
    "index.01.css",
@@ -142,9 +146,11 @@
    "fix20.css",
    "elite-island.css",
    "mobile.css",
+   "story.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -165,7 +171,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "register": [
    "register.01.css",
@@ -187,7 +194,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "results": [
    "results.01.css",
@@ -208,7 +216,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "rules": [
    "site.css",
@@ -229,7 +238,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "squads": [
    "site.css",
@@ -250,7 +260,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "terms": [
    "terms.01.css",
@@ -271,7 +282,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "tournaments": [
    "tournaments.01.css",
@@ -293,7 +305,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "gallery": [
    "site.css",
@@ -314,7 +327,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "player": [
    "player.01.css",
@@ -336,7 +350,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ],
   "shop": [
    "site.css",
@@ -357,7 +372,8 @@
    "mobile.css",
    "flame.css",
    "refresh.css",
-   "island-glass.css"
+   "island-glass.css",
+   "app.css"
   ]
  },
  "js": [
@@ -404,6 +420,8 @@
   "v99.js",
   "push.js",
   "elite-island.js",
-  "champ.js"
+  "champ.js",
+  "story.js",
+  "install.js"
  ]
 }

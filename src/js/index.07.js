@@ -45,7 +45,7 @@ function paintNext(){
   nxt.hidden=false;
   if(!nxt.firstChild||nxt.dataset.id!==t.id+n.k){
     nxt.dataset.id=t.id+n.k;
-    nxt.innerHTML='<div class="w"><div class="nx ie-rv'+(n.k==="live"?" lv":"")+'"><div><small>'+(n.k==="live"?"● Live now":"Next tournament")+'</small><h3>'+esc(t.n)+'</h3><p>'+esc([t.g,t.d,t.pz?"Prize "+t.pz:"",t.en?"Entry "+t.en:""].filter(Boolean).join(" · "))+'</p><div class="row" style="margin-top:18px"><a class="btn sm" href="#'+(n.k==="live"?"lv":"tr")+'">'+(n.k==="live"?"Watch now":"See details")+'</a><a class="btn o sm" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a></div></div>'+
+    nxt.innerHTML='<div class="w"><div class="nx ie-rv'+(n.k==="live"?" lv":"")+'"><div><small>'+(n.k==="live"?"● Live now":"Next tournament")+'</small><h3>'+esc(t.n)+'</h3><p>'+esc([t.g,t.d,t.pz?"Prize "+t.pz:"",t.en?"Entry "+t.en:""].filter(Boolean).join(" · "))+'</p><div class="row" style="margin-top:18px">'+(n.k==="live"?'<a class="btn sm" href="#lv">Watch now</a>':"")+'<a class="btn '+(n.k==="live"?"o ":"")+'sm" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a></div></div>'+
       (n.k==="up"&&has?'<div class="tm" id="nxtm"><div><b data-u="d">0</b><span>Days</span></div><div><b data-u="h">0</b><span>Hours</span></div><div><b data-u="m">0</b><span>Mins</span></div><div><b data-u="s">0</b><span>Secs</span></div></div>':'')+'</div></div>';
     reveal(nxt)}
   tickNext()}

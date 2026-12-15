@@ -59,7 +59,7 @@
     }
     if (nextUp) {
       var t = nextUp.t, ms = nextUp.w ? nextUp.w.getTime() - now : null, openReg = t.rg !== false && !/registration\s*-?\s*closed/i.test(t.stg || '');
-      L.push({ k: 'next', ico: '⏱', short: t.n + (ms != null ? ' · ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' · Prize ' + esc(t.pz) : ''), t0: nextUp.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : [['Details', '/tournaments.html']] });
+      L.push({ k: 'next', ico: '⏱', short: t.n + (ms != null ? ' · ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' · Prize ' + esc(t.pz) : ''), t0: nextUp.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : null });
       if (openReg && !mine) L.push({ k: 'reg', ico: '✍', short: 'Registration open', title: 'Registration open', sub: esc(t.n) + (t.en ? ' · Entry ' + esc(t.en) : ''), acts: [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] });
     }
     return L;

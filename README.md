@@ -36,6 +36,13 @@ Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/
 - Plays once per browser session. If the site reloads itself for a new release, it plays again. Off for good on a device: add `?intro=0` to any address (`?intro=1` turns it back on). With "reduce motion" on, the wordmark just appears for a second.
 - New browser test checks it plays once, shows text (no logo image) and can be skipped.
 
+### v3.3 - theme songs, scroll story, install app
+Run `npm run build`, deploy. No SQL changes. New: `audio/anthem.mp3`, `src/js/story.js`, `src/css/story.css`, `src/js/install.js`, `src/css/app.css`, `icon-maskable-512.png`.
+- **Two theme songs.** "Rise of the Elite · Indian Elite Anthem" (new, about 90 s, cinematic battle-royale feel, original music made for this site) plays first; "Born to Dominate · Indian Elite Theme" (the earlier one) is second in the queue. Island, mini player and player page know both (`IE_THEME_02` / `IE_THEME_01`).
+- **Scroll story** right under the home hero: four pinned scenes (How Indian Elite began, the squads, the kit, the prize + Register). Numbers are read from the hero tiles, never typed. Reduced motion / lite mode: the scenes simply stack. **The founding text is a draft written from what the site already says: edit it in `site/index.html` (`#story`, scene 1) and add real names/dates.**
+- **No more "See details"** (next-tournament banner, island). Detail pages are untouched.
+- **App:** manifest colours match the flame theme, maskable icon, iPhone app meta tags, an "Install the app" button in every footer (Android prompt, or a how-to sheet for iPhone and other browsers), header kept clear of phone cutouts, Menu always on the right.
+
 ### v3.2 - Elite Island as liquid glass (OpenPixel-style), copy button fixed
 Run `npm run build`, deploy. No SQL changes. New file: `src/css/island-glass.css` (loaded after `flame.css`).
 - The pixel-art island is replaced by a black **liquid-glass capsule**: blurs only what is behind it, thin edge shine, a colour wash that drifts while music plays, spring open/close, round glass buttons. Original CSS inspired by the look of the OpenPixel notch; no OpenPixel code or assets are used (its source licence does not allow reuse).

@@ -17,8 +17,10 @@
   var reduced = function () { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } };
   var ID = /^[\w-]{11}$/;
   function fmt(n) { n = Math.max(0, Math.round(+n || 0)); var m = Math.floor(n / 60), s = n % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
-  var THEME = 'IE_THEME_01';
-  function thumb(id) { if (id === THEME) return '/icon-192.png'; return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; }
+  var THEME = 'IE_THEME_02', THEMES = { IE_THEME_02: ['/audio/anthem.mp3', 'Rise of the Elite \u00b7 Indian Elite Anthem'], IE_THEME_01: ['/audio/theme.mp3', 'Born to Dominate \u00b7 Indian Elite Theme'] };
+  function isTh(id) { return Object.prototype.hasOwnProperty.call(THEMES, id); }
+  function useSrc(a, id) { var u = THEMES[id] && THEMES[id][0]; if (u && a.getAttribute('data-ts') !== u) { a.setAttribute('data-ts', u); a.src = u; } }
+  function thumb(id) { if (isTh(id)) return '/icon-192.png'; return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; }
   function ytId(s) { s = String(s || '').trim(); if (ID.test(s)) return s; var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([\w-]{11})/.exec(s); return m ? m[1] : ''; }
 
   /* =============================== 1 ENGINE =============================== */
@@ -55,7 +57,7 @@
     s.onerror = function () { loading = false; emit('fail', 'Could not reach YouTube. Check your connection.'); }; d.head.appendChild(s);
   }
   var au = null;
-  function isT() { var c = S.q[S.i]; return !!c && c.id === THEME; }
+  function isT() { var c = S.q[S.i]; return !!c && isTh(c.id); }
   function audio() {
     if (au) return au; au = new Audio('/audio/theme.mp3'); au.preload = 'none';
     au.addEventListener('playing', function () { st = 1; S.play = true; wantResume = false; meta(); emit('state', 1); });
@@ -83,7 +85,7 @@
   function ended() { if (S.rp === 2) { IE.seek(0); IE.play(); return; } IE.next(true); }
   function load(auto, start) {
     var c = cur(); if (!c) return; S.pos = start || 0; dur = 0; S.play = !!auto; errRun = auto ? errRun : 0;
-    if (c.id === THEME) { try { yt && ready && yt.pauseVideo(); } catch (e) { } stopPoll(); var a0 = audio(); try { a0.volume = S.v / 100; a0.currentTime = start || 0; } catch (e) { } st = auto ? 3 : 5; if (auto) a0.play().catch(function () { S.play = false; st = 2; emit('state', 2); }); meta(); emit('track', c); save(); return; }
+    if (isTh(c.id)) { try { yt && ready && yt.pauseVideo(); } catch (e) { } stopPoll(); var a0 = audio(); useSrc(a0, c.id); try { a0.volume = S.v / 100; a0.currentTime = start || 0; } catch (e) { } st = auto ? 3 : 5; if (auto) a0.play().catch(function () { S.play = false; st = 2; emit('state', 2); }); meta(); emit('track', c); save(); return; }
     if (au) try { au.pause(); } catch (e) { }
     ensure(function () { try { (auto ? yt.loadVideoById : yt.cueVideoById).call(yt, { videoId: c.id, startSeconds: start || 0 }); yt.setVolume(S.v); } catch (e) { } });
     meta(); emit('track', c); save();
@@ -98,7 +100,7 @@
     save(); emit('queue'); if (playNow) IE.playIndex(k); return k;
   };
   IE.playId = function (id, title, artist, start) { var k = IE.add({ id: id, title: title, artist: artist }, false); if (k == null) return; var c = S.q[k]; if (S.i === k && yt && ready && cur() && cur().id === id && st !== -1 && st !== 5 && st !== 0) { if (!S.play) IE.play(); return; } S.i = k; load(true, start || 0); };
-  IE.setQueue = function (list, curId) { var q = (list || []).filter(function (t) { return t && ID.test(t.id); }).slice(0, 300); if (!q.length) return; var c = cur(), wasT = !!c && c.id === THEME; S.q = q; var k = q.findIndex(function (t) { return t.id === (curId || (c && c.id)); }); S.i = k >= 0 ? k : 0; ensureTheme(); if (wasT && !curId) S.i = S.q.findIndex(function (t) { return t.id === THEME; }); save(); };
+  IE.setQueue = function (list, curId) { var q = (list || []).filter(function (t) { return t && ID.test(t.id); }).slice(0, 300); if (!q.length) return; var c = cur(), wasT = !!c && isTh(c.id); S.q = q; var k = q.findIndex(function (t) { return t.id === (curId || (c && c.id)); }); S.i = k >= 0 ? k : 0; ensureTheme(); if (wasT && !curId) S.i = S.q.findIndex(function (t) { return t.id === THEME; }); save(); };
   IE.play = function () { wantResume = false; if (isT()) { var a1 = audio(); a1.volume = S.v / 100; if (st === 0 || st === 5) a1.currentTime = 0; a1.play().catch(function () { }); S.play = true; return; } if (!ready) { S.play = true; ensure(function () { if (cur()) load(true, S.pos); }); return; } try { if (st === 5 || st === -1 || st === 0) { if (cur()) load(true, S.pos); } else yt.playVideo(); } catch (e) { } S.play = true; emit('state', 1); };
   IE.pause = function () { S.play = false; if (isT()) { try { au && au.pause(); } catch (e) { } st = 2; emit('state', 2); return; } try { yt && yt.pauseVideo(); } catch (e) { } emit('state', 2); save(); };
   IE.stop = function () { S.play = false; try { au && au.pause(); } catch (e) { } try { yt && yt.stopVideo(); } catch (e) { } stopPoll(); emit('state', 5); };
@@ -134,7 +136,7 @@
   function meta() {
     var c = cur(); if (!c || !navigator.mediaSession || !window.MediaMetadata) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: c.t || 'YouTube track', artist: c.a || 'Indian Elite', album: 'Elite Player', artwork: c.id === THEME ? [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] : [{ src: 'https://i.ytimg.com/vi/' + c.id + '/mqdefault.jpg', sizes: '320x180', type: 'image/jpeg' }, { src: 'https://i.ytimg.com/vi/' + c.id + '/hqdefault.jpg', sizes: '480x360', type: 'image/jpeg' }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: c.t || 'YouTube track', artist: c.a || 'Indian Elite', album: 'Elite Player', artwork: isTh(c.id) ? [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] : [{ src: 'https://i.ytimg.com/vi/' + c.id + '/mqdefault.jpg', sizes: '320x180', type: 'image/jpeg' }, { src: 'https://i.ytimg.com/vi/' + c.id + '/hqdefault.jpg', sizes: '480x360', type: 'image/jpeg' }] });
       var A = navigator.mediaSession; A.setActionHandler('play', IE.play); A.setActionHandler('pause', IE.pause); A.setActionHandler('previoustrack', IE.prev); A.setActionHandler('nexttrack', function () { IE.next(); });
       A.setActionHandler('seekto', function (e) { if (e && e.seekTime != null) IE.seek(e.seekTime); });
     } catch (e) { }
@@ -146,7 +148,7 @@
 
   /* ---- team playlist (Control Room songs + /playlist.json), added once per visitor ---- */
   var SB = 'https://zmtpzdnwzqoswwvgbdbu.supabase.co', KEY = 'sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5', H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
-  function ensureTheme() { if (!S.q.some(function (t) { return t.id === THEME; })) { S.q.unshift({ id: THEME, t: 'Born to Dominate · Indian Elite Theme', a: 'Indian Elite' }); S.i = Math.min(S.i + 1, S.q.length - 1); if (S.q.length === 1) S.i = 0; } }
+  function ensureTheme() { var was = S.q.length, add = []; ['IE_THEME_02', 'IE_THEME_01'].forEach(function (id) { if (!S.q.some(function (t) { return t.id === id; })) add.push({ id: id, t: THEMES[id][1], a: 'Indian Elite' }); }); if (!add.length) return; S.q.unshift.apply(S.q, add); S.i = was ? Math.min(S.i + add.length, S.q.length - 1) : 0; }
   IE.playTheme = function () { ensureTheme(); var k = S.q.findIndex(function (t) { return t.id === THEME; }); save(); emit('queue'); IE.playIndex(k); };
   function seedTeam() { ensureTheme();
     var a = fetch('/playlist.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { tracks: [] }; }).catch(function () { return { tracks: [] }; });
@@ -188,7 +190,7 @@
     if (roomInfo && !alertKey && roomInfo.verified != null) L.push({ k: 'mine', ico: roomInfo.verified ? '✓' : '⏳', short: (roomInfo.team || 'Your team') + (roomInfo.verified ? ' · verified' : ' · approved'), title: roomInfo.verified ? 'Team verified' : 'Team approved', sub: esc(roomInfo.team || '') + ' · ' + esc(roomInfo.tournament || ''), acts: [['My registration', '/register.html']] });
     if (nx) {
       var t = nx.t, ms = nx.w ? nx.w.getTime() - now : null, openReg = t.rg !== false && !/registration\s*-?\s*closed/i.test(t.stg || '');
-      L.push({ k: 'next', ico: '⏱', short: t.n + (ms != null ? ' · ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' · Prize ' + esc(t.pz) : ''), t0: nx.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : [['Details', '/tournaments.html']] });
+      L.push({ k: 'next', ico: '⏱', short: t.n + (ms != null ? ' · ' + cd(ms) : ''), title: 'Next up', sub: esc(t.n) + (t.pz ? ' · Prize ' + esc(t.pz) : ''), t0: nx.w, acts: openReg ? [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] : null });
       if (openReg && !mine) L.push({ k: 'reg', ico: '✍', short: 'Registration open', title: 'Registration open', sub: esc(t.n) + (t.en ? ' · Entry ' + esc(t.en) : ''), acts: [['Register', '/register.html?t=' + encodeURIComponent(t.n)]] });
     }
     return L;
