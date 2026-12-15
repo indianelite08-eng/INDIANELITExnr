@@ -488,7 +488,7 @@ h+='<div class="s3c '+k+'" style="--i:'+i+'"><b>'+("0"+(i+1)).slice(-2)+'</b><di
 return h+'</div></details>'}
 function tcard(t,i){var pill=t.s==="live"?'<span class="pill live">● Live · '+esc(t.st||"Ongoing")+'</span>':t.s==="up"?'<span class="pill up">Upcoming</span>':'<span class="pill pa">Ended</span>',
  dl=[["Game",t.g],["Date",t.d],["Prize pool",t.pz],["Entry",t.en],["Stage",t.s==="past"?"":t.st],["Winner",t.w?"🏆 "+t.w:""],["Runner-up",t.ru],["Result",t.res]].filter(function(r){return r[1]}).map(function(r){return"<dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd>"}).join(""),
- b=''+(t.s!=="past"?'<a class="btn sm mg" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a><a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask a question</a>':'<a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask about it</a>')+'';
+ b=''+(t.s!=="past"?'<a class="btn sm mg" href="/register.html?t='+encodeURIComponent(t.id)+'">Register team</a><a class="btn o sm" href="'+wa(t.n)+'" target="_blank" rel="noopener">Ask a question</a>':'')+'';
  if(embedUrl(t.yt))b+='<button class="btn o sm" type="button" data-w="'+esc(t.id)+'">'+(t.s==="past"?"Watch replay here":"Watch here")+'</button>';
  if(t.s!=="past")b+='<a class="btn dc sm" data-dc href="#" target="_blank" rel="noopener">Discord</a>';
  return'<div class="trc" style="--d:'+(i*.06).toFixed(2)+'s">'+pill+(t.img?'<img loading="lazy" decoding="async" class="tpi" src="'+esc(t.img)+'" alt="'+esc(t.n)+' poster">':"")+'<h4>'+esc(t.n)+'</h4>'+(t.start?'<div class="cd" data-s="'+esc(t.start)+'"></div>':"")+(t.t?'<p>'+esc(t.t)+'</p>':"")+stg(t)+'<dl>'+dl+'</dl><div class="row">'+b+'</div></div>'}
@@ -780,7 +780,7 @@ function svg(k,cls){var b=(SK[k]||SK.custom||SK.igl).replace(/<(path|circle|rect
 /* hand-drawn wobble filter, defined once */
 var d=document.createElement("div");d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.setAttribute("aria-hidden","true");d.innerHTML='<svg width="0" height="0"><filter id="skf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>';document.body.appendChild(d);
 /* staff + founders: sketch instead of a single letter */
-[].forEach.call(document.querySelectorAll(".fc"),function(c){var hx=c.querySelector(".hx"),t=c.querySelector("h3"),s=c.querySelector("small");if(!hx||!t)return;var k=(c.classList.contains("sf")?t.textContent:(s?s.textContent:"")).trim().toLowerCase();if(!SK[k])return;hx.innerHTML=svg(k)});
+[].forEach.call(document.querySelectorAll(".fc"),function(c){var hx=c.querySelector(".hx"),t=c.querySelector("h3"),s=c.querySelector("small");if(!hx||!t||c.closest(".mgr"))return;var k=(c.classList.contains("sf")?t.textContent:(s?s.textContent:"")).trim().toLowerCase();if(!SK[k])return;hx.innerHTML=svg(k)});
 /* player cards: big role sketch instead of the first letter */
 [].forEach.call(document.querySelectorAll(".pc"),function(c){var r=c.querySelector(".rl");if(!r)return;var k=r.textContent.trim().toLowerCase();if(!SK[k])return;c.insertAdjacentHTML("afterbegin",svg(k,"rs"))});
 window.ieSk=svg;window.ieRoles={NAME:NAME,DESC:DESC};

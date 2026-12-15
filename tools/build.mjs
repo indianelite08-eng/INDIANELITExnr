@@ -27,8 +27,8 @@ async function emit(name, code, loader) {
 }
 
 for (const f of manifest.js) await emit(f, fs.readFileSync(path.join(SRC, 'js', f), 'utf8'), 'js');
-// CSS: shared base (site.css + ui.css) is its own cacheable file; per-page runs keep the ORIGINAL cascade order.
-const SHARED = new Set(['site.css', 'ui.css']);
+// CSS: shared base.css and layers.css are their own cacheable files; per-page runs keep the ORIGINAL cascade order.
+const SHARED = new Set(['base.css', 'layers.css']);
 const byContent = new Map();
 const cssLinks = {};
 for (const [page, parts] of Object.entries(manifest.css)) {
@@ -36,7 +36,7 @@ for (const [page, parts] of Object.entries(manifest.css)) {
   for (const p of parts) {
     const shared = SHARED.has(p);
     const last = runs[runs.length - 1];
-    if (last && last.shared === shared) last.parts.push(p); else runs.push({ shared, parts: [p] });
+    if (last && !shared && !last.shared) last.parts.push(p); else runs.push({ shared, parts: [p] });
   }
   let n = 0;
   cssLinks[page] = [];
@@ -45,7 +45,7 @@ for (const [page, parts] of Object.entries(manifest.css)) {
     const key = crypto.createHash('sha1').update(css).digest('hex');
     let name = byContent.get(key);
     if (!name) {
-      name = r.shared ? 'base.css' : `${page}.${++n}.css`;
+      name = r.shared ? r.parts[0] : `${page}.${++n}.css`;
       if (fs.existsSync(path.join(OUT, name))) name = `${page}.${key.slice(0, 6)}.css`;
       byContent.set(key, name);
       await emit(name, css, 'css');
@@ -79,7 +79,7 @@ for (const f of fs.readdirSync(SITE).filter(x => x.endsWith('.html'))) {
 }
 { const p = path.join(SITE, 'sw.js'); if (fs.existsSync(p)) { const t = fs.readFileSync(p, 'utf8'), n = t.replace(/var V='[^']*';/, `var V='ie-${BV}';`); if (n !== t) fs.writeFileSync(p, n); } }
 // sitemap is generated from the pages themselves, so a new page is listed automatically
-const SKIP = new Set(['admin.html', '404.html']);
+const SKIP = new Set(['admin.html', '404.html', 'offline.html']);
 // base URL comes from the home page canonical (set-domain.sh keeps it current), so the sitemap never ships a placeholder
 const BASE = ((/<link rel="canonical" href="(https?:\/\/[^"\/]+)\/?"/.exec(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')) || [])[1]) || '__SITE_URL__';
 const pages = fs.readdirSync(SITE).filter(x => x.endsWith('.html') && !SKIP.has(x))

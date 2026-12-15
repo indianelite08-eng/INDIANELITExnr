@@ -137,3 +137,8 @@ function fb(s){var t=document.createElement("textarea");t.value=s;t.style.positi
  paintRole();paintTip();paintCo()})();
 paintSw();
 })();
+
+/* scroll story: swap the active step as the pinned section scrolls */
+(function(){var s=document.getElementById("story");if(!s||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var P=[].slice.call(s.querySelectorAll(".sp")),D=[].slice.call(s.querySelectorAll(".stdots i")),cur=-1,tick=0;
+function upd(){tick=0;var r=s.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=Math.min(.999,Math.max(0,-r.top/span)),i=Math.floor(p*P.length);if(i===cur)return;cur=i;P.forEach(function(e,k){e.classList.toggle("on",k===i)});D.forEach(function(e,k){e.classList.toggle("on",k===i)})}
+addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();

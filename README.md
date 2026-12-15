@@ -30,18 +30,22 @@ Supabase -> SQL Editor -> run **`supabase/00-ALL-IN-ONE.sql`** once (safe to re-
 1. Control Room → **Tournaments** (create, slots, type). 2. Players register on `register.html`. 3. **Desk · verify & rooms** is the one place to approve: tabs Needs verify / Waitlist / Verified / Send room ID / Rejected; one-tap Verify, Approve, Waitlist, Reject, bulk select, keys **J/K** move, **V** verify, **A** approve, **X** reject; duplicate in-game IDs are flagged. 4. **Groups, room ID & results** builds groups and room IDs. 5. Desk → *Send room ID*: one tap opens WhatsApp (works on iPhone) with the message ready for the captain; a tick remembers who was sent. Players can also see their Room ID on the site.
 
 ## 4. Version history
+
+### v3.3
+- **CSS** is now `src/css/base.css` + `src/css/layers.css` (the old 16 stacked override files, in the same cascade order) + one file per page. Edit `layers.css`; the Control Room keeps its own CSS.
+- **Island**: fixed the overlay that swallowed taps; sound-effect chips (Bass boost, Deep bass, Hall, 8D, Cinematic, Clear) work on the two built-in theme songs; the song resumes where it was after a page change. `sw.js` no longer touches audio or Range requests (this broke seeking).
+- **Second theme song** `site/audio/anthem.mp3` (Elite Anthem) next to the classic `theme.mp3`.
+- **Tournaments**: ended tournaments get a flame-tinted poster, a Results tab (podium, trophy, downloadable certificates, optional results image) and no register/ask buttons. Glacial Wars and Diwali Warzone are built in as ended fallbacks (`BUILTIN` in `tournaments.02.js` and `results.02.js`). The Control Room "Winner & result" card has third place and a PNG/JPG results image.
+- **Squads page** rebuilt (tabs, roster cards / list, open slots). Home shows 2 squads. Managers: Aryan (Head Manager), Krishna (Manager).
+- **Home**: two-column desktop hero, scroll story (`#story`), no tournament showcase, no wavy bar.
+- **Offline page** (`offline.html`), per-page share images (`img/og-*.jpg`), 44px footer links and FAQ questions.
+- Removed unused `island.js`, `miniplayer.js`, `v1.js`, `miniplayer.css` and the old stacked CSS files.
+
 ### v5 - animated INDIAN ELITE opening (on top of v4)
 Run `npm run build`, deploy. No SQL changes. New files: `src/js/intro.js`, `src/css/intro.css` (added to every public page; not the Control Room or the 404 page).
 - When the site opens, an animated **INDIAN ELITE** wordmark (letters rise in one by one, a floating glass slab, orange glow, tricolour line) plays instead of the logo, then fades into the page. About 3 seconds; tap or any key skips it.
 - Plays once per browser session. If the site reloads itself for a new release, it plays again. Off for good on a device: add `?intro=0` to any address (`?intro=1` turns it back on). With "reduce motion" on, the wordmark just appears for a second.
 - New browser test checks it plays once, shows text (no logo image) and can be skipped.
-
-### v3.3 - theme songs, scroll story, install app
-Run `npm run build`, deploy. No SQL changes. New: `audio/anthem.mp3`, `src/js/story.js`, `src/css/story.css`, `src/js/install.js`, `src/css/app.css`, `icon-maskable-512.png`.
-- **Two theme songs.** "Rise of the Elite · Indian Elite Anthem" (new, about 90 s, cinematic battle-royale feel, original music made for this site) plays first; "Born to Dominate · Indian Elite Theme" (the earlier one) is second in the queue. Island, mini player and player page know both (`IE_THEME_02` / `IE_THEME_01`).
-- **Scroll story** right under the home hero: four pinned scenes (How Indian Elite began, the squads, the kit, the prize + Register). Numbers are read from the hero tiles, never typed. Reduced motion / lite mode: the scenes simply stack. **The founding text is a draft written from what the site already says: edit it in `site/index.html` (`#story`, scene 1) and add real names/dates.**
-- **No more "See details"** (next-tournament banner, island). Detail pages are untouched.
-- **App:** manifest colours match the flame theme, maskable icon, iPhone app meta tags, an "Install the app" button in every footer (Android prompt, or a how-to sheet for iPhone and other browsers), header kept clear of phone cutouts, Menu always on the right.
 
 ### v3.2 - Elite Island as liquid glass (OpenPixel-style), copy button fixed
 Run `npm run build`, deploy. No SQL changes. New file: `src/css/island-glass.css` (loaded after `flame.css`).

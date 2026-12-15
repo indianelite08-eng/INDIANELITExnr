@@ -219,6 +219,7 @@
     kick();
   }
   function setupWave() {
+    return; /* wavy top bar removed */
     if (d.getElementById("lw-wave")) return;
     cv = d.createElement("canvas"); cv.id = "lw-wave"; cv.setAttribute("aria-hidden", "true");
     d.body.appendChild(cv); cx = cv.getContext("2d");

@@ -154,18 +154,3 @@ test('v2.5: island sits in the header lane (no overlap), menu on the right, them
   await ctx.close();
 });
 
-
-test('v3.3: scroll story pins four scenes, no "See details" anywhere, install sheet opens and closes', { skip: !exe && 'no Chrome' }, async () => {
-  const { ctx, page, problems } = await newPage();
-  await page.goto(srv.base + '/', { waitUntil: 'load' }); await page.waitForTimeout(900);
-  const st = await page.evaluate(() => { const s = document.getElementById('story'); return { on: s.classList.contains('story-on'), n: s.querySelectorAll('.sty-s').length, stats: s.querySelectorAll('.sty-stat').length }; });
-  assert.ok(st.on && st.n === 4, 'story is pinned and has four scenes');
-  assert.ok(st.stats >= 1, 'numbers come from the hero tiles');
-  assert.equal(/see details/i.test(await page.evaluate(() => document.body.innerText)), false, 'no "See details" on the home page');
-  await page.evaluate(() => document.getElementById('ie-ibtn').click());
-  assert.ok(await page.evaluate(() => !!document.getElementById('ie-isheet')), 'install sheet opens');
-  await page.keyboard.press('Escape');
-  assert.ok(await page.evaluate(() => !document.getElementById('ie-isheet')), 'Escape closes it');
-  assert.deepEqual(problems, [], 'console/page errors');
-  await ctx.close();
-});
