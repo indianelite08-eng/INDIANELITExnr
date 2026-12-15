@@ -1,5 +1,5 @@
 /* v49: pages are network-first (never stuck on an old copy); images, css and js load instantly from cache and refresh in the background. */
-var V='ie-954d8256c5';
+var V='ie-3962ef5801';
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(['/offline.html','/offline.js','/icon-192.png'])}).catch(function(){}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||r.headers.has('range')||/\.(mp3|m4a|ogg|mp4|webm)(\?|$)|\/audio\//.test(r.url)||!r.url.startsWith(self.location.origin)||/\/(api|rest|auth)\/|admin\.html|control-room|\/assets\/admin\./.test(r.url))return;

@@ -172,6 +172,7 @@ function pDash(){var el=$("p-dash"),T_=D.ie_tourneys,live=T_.filter(function(t){
  return'<div class="card"><h3 style="margin-bottom:10px">Quick actions</h3><div class="qa-grid">'+Q.map(function(x){return'<button class="qa" type="button" data-p="'+x[0]+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>'}).join("")+'</div></div>'+
  '<div class="card"><h3 style="margin-bottom:10px">Website status</h3><div class="sq-stats"><span><b>'+live+'</b> tournaments live</span><span><b>'+up+'</b> upcoming</span><span><b>'+(sq.length-hid)+'</b> squads shown'+(hid?' ('+hid+' hidden)':'')+'</span><span><b>'+op+'</b> open slots</span></div></div>'})()+
  '<div class="card hero"><h3>One-click clean up</h3><p class="muted" style="margin:8px 0 14px">Tournament finished or stream over? These change the website for every visitor.</p><div class="acts"><button class="btn r" data-act="qa-yt" type="button">Remove ALL live YouTube / Kick links</button><button class="btn" data-act="qa-end" type="button">End every live tournament</button></div></div>'+
+ '<div class="card todo"><h3 style="margin-bottom:10px">To do today</h3><div id="d-todo" class="muted">Checking…</div></div>'+
  '<div class="card"><h3 style="margin-bottom:10px">Needs attention</h3><div id="attn" class="grid" style="grid-template-columns:1fr"></div></div>'+
  '<div class="card"><h3 style="margin-bottom:10px">Is the website up to date for everyone?</h3><div id="d-sync" class="muted">Checking…</div><div class="row" style="margin-top:12px"><button class="btn o sm" data-p="pub" type="button">Open Publish & sync</button></div></div>';
  var a=[];T_.forEach(function(t){if(t.s==="past"&&t.yt)a.push('<div class="row"><span class="chip past">Ended</span><b>'+esc(t.n)+'</b><span class="muted">still has a YouTube link</span><button class="btn sm r" data-act="rmyt" data-id="'+esc(t.id)+'">Remove link</button></div>');
@@ -180,8 +181,32 @@ function pDash(){var el=$("p-dash"),T_=D.ie_tourneys,live=T_.filter(function(t){
  D.ie_streams.forEach(function(s){if(s.s==="live")a.push('<div class="row"><span class="chip live">Stream live</span><b>'+esc(s.n)+'</b><button class="btn sm r" data-act="rmst" data-id="'+esc(s.id)+'">Remove stream</button></div>')});
  $("attn").innerHTML=a.length?a.map(function(x){return'<div style="padding:12px;border:1px solid var(--ln);border-radius:12px">'+x+'</div>'}).join(""):'<span class="muted">Nothing live. The website is clean. ✓</span>';
  loadEvents(7).then(function(r){var s=summarize(r,7);$("d-v").textContent=s.visitors;$("d-l").textContent=s.live}).catch(function(){$("d-v").textContent="–";$("d-l").textContent="–"});
-  jf("entries?select=id&limit=1000").then(function(r){$("d-a").textContent=r.length}).catch(function(){$("d-a").textContent="–"});
+  api("entries?select=id&payload->>type=neq.tournament_registration&limit=1",{headers:{Prefer:"count=exact"}}).then(function(r){var m=/\/(\d+)$/.exec(r.headers.get("content-range")||"");$("d-a").textContent=m?m[1]:"–"}).catch(function(){$("d-a").textContent="–"});
+ todoLoad();
  syncCheck(true).then(function(r){$("d-sync").innerHTML=r.map(function(c){return'<div class="row" style="margin:4px 0"><span class="chip '+c.s+'">'+(c.s==="ok"?"OK":c.s==="bad"?"Problem":"Note")+'</span><span>'+esc(c.t)+'</span></div>'}).join("")})}
+
+/* To-do list for the dashboard: things only the owner can do, each with a one-tap jump. Every check fails quietly. */
+function todoLoad(){var box=$("d-todo");if(!box)return;var T=[];
+ function add(level,text,go,label){T.push({l:level,t:text,g:go,b:label})}
+ var lastDl=+(function(){try{return localStorage.getItem("ie_bk_dl")}catch(e){return 0}})()||0;
+ Promise.all([
+  jf("entries?select=payload&payload->>type=eq.tournament_registration&order=created_at.desc&limit=1000").catch(function(){return null}),
+  jf("shop_orders?select=status,created_at&status=in.(paid_submitted,pending,confirmed)&limit=500").catch(function(){return null}),
+  jf("site_backups?select=taken_at&order=taken_at.desc&limit=1").catch(function(){return null})
+ ]).then(function(a){var regs=a[0],ord=a[1],bk=a[2];
+  if(regs){var v=0,ap=0,wl=0;regs.forEach(function(e){var p=e.payload||{},st=p.status||"pending";if(st==="approved"&&!p.verified)v++;else if(st==="pending")ap++;else if(st==="waitlist")wl++});
+   if(v)add("hot",v+" team"+(v>1?"s":"")+" approved but not verified yet","desk","Open Desk");
+   if(ap)add("warn",ap+" new registration"+(ap>1?"s":"")+" waiting for approval","desk","Review");
+   if(wl)add("note",wl+" team"+(wl>1?"s":"")+" on the waitlist","desk","View")}
+  if(ord){var pc=ord.filter(function(o){return o.status==="paid_submitted"}).length,old=ord.filter(function(o){return o.status==="pending"&&Date.now()-new Date(o.created_at)>864e5}).length,cf=ord.filter(function(o){return o.status==="confirmed"}).length;
+   if(pc)add("hot",pc+" jersey payment"+(pc>1?"s":"")+" to check against your UPI app","jersey","Check payments");
+   if(cf)add("warn",cf+" confirmed order"+(cf>1?"s":"")+" not shipped yet","jersey","Ship");
+   if(old)add("note",old+" unpaid order"+(old>1?"s":"")+" older than 24 hours (stock is released after 24 h)","jersey","View")}
+  var lastDb=bk&&bk[0]?new Date(bk[0].taken_at).getTime():0,best=Math.max(lastDb,lastDl);
+  if(!best||Date.now()-best>7*864e5)add("warn","No backup in the last 7 days","bkp","Back up now");
+  var tl=D.ie_tourneys.filter(function(t){return t.s==="up"&&!t.d&&!t.date});if(tl.length)add("note",tl.length+" upcoming tournament"+(tl.length>1?"s":"")+" without a date","tour","Edit");
+  box.className="";box.innerHTML=T.length?T.map(function(x){return'<div class="row todo-r"><span class="chip '+(x.l==="hot"?"bad":x.l==="warn"?"warn":"none")+'">'+(x.l==="hot"?"Now":x.l==="warn"?"Soon":"FYI")+'</span><span>'+esc(x.t)+'</span><button class="btn sm o" type="button" data-go="'+x.g+'">'+esc(x.b)+'</button></div>'}).join(""):'<span class="muted">All clear. Nothing is waiting for you. ✓</span>'
+ }).catch(function(){box.textContent="Could not load the to-do list."})}
 
 /* ============ ANALYTICS ============ */
 function pAna(){var el=$("p-ana");el.innerHTML='<div class="row"><div><label for="an-r">Period</label><select id="an-r" style="min-width:160px"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><button class="btn o sm" data-act="an-go" type="button" style="align-self:flex-end">Refresh</button><span class="muted sm-t" style="align-self:flex-end">Anonymous: no IP, no names. Your own visits are not counted.</span></div><div id="an-b" class="card muted">Loading…</div>';
