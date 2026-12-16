@@ -46,7 +46,7 @@
 
   function fit(ctx, text, maxW, size, weight) { var s = size; do { ctx.font = weight + ' ' + s + 'px ' + F; s -= 4 } while (ctx.measureText(text).width > maxW && s > 40); return s + 4 }
   function backdrop(ctx, ac, ac2, seed) {
-    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#07060a'); g.addColorStop(.6, '#12090a'); g.addColorStop(1, '#060608'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#07060a'); g.addColorStop(.6, '#12090a'); g.addColorStop(1, '#040404'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     var rg = ctx.createRadialGradient(W * .85, 120, 10, W * .85, 120, 700); rg.addColorStop(0, ac + '55'); rg.addColorStop(1, 'transparent'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     var r = rng(seed); ctx.fillStyle = '#ffffff'; for (var i = 0; i < 120; i++) { ctx.globalAlpha = .03 + r() * .06; ctx.fillRect(r() * W, r() * H, 2, 2) } ctx.globalAlpha = 1;   /* paper grain */
     ctx.save(); ctx.globalAlpha = .1; ctx.fillStyle = ac2; for (var k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(W - 90 - k * 130, 0); ctx.lineTo(W - k * 130, 0); ctx.lineTo(W - 330 - k * 130, H); ctx.lineTo(W - 420 - k * 130, H); ctx.closePath(); ctx.fill() } ctx.restore();
@@ -54,27 +54,27 @@
   function header(ctx, logo, ac2, pen) {
     if (logo) ctx.drawImage(logo, 64, 62, 92, 92);
     ctx.fillStyle = '#fff'; ctx.font = '800 54px ' + F; ctx.textAlign = 'left'; ctx.fillText('INDIAN', 174, 112); ctx.fillStyle = ac2; ctx.fillText('ELITE', 174 + ctx.measureText('INDIAN ').width, 112);
-    ctx.fillStyle = '#9aa0ad'; ctx.font = '600 24px ' + F; ctx.fillText('ESPORTS · FREE FIRE', 176, 146);
+    ctx.fillStyle = '#a3a3a3'; ctx.font = '600 24px ' + F; ctx.fillText('ESPORTS · FREE FIRE', 176, 146);
     pen.cross(W - 118, 120, 38, 3);
   }
   function footer(ctx, ac, ac2, pen) {
     pen.line(64, H - 130, W - 64, H - 130, 3, 3);
     ctx.fillStyle = '#fff'; ctx.font = '700 40px ' + F; ctx.textAlign = 'left'; ctx.fillText('#IndianElite', 64, H - 70);
-    ctx.fillStyle = '#9aa0ad'; ctx.font = '600 30px ' + F; ctx.textAlign = 'right'; ctx.fillText((location.host || 'indianelite.in').toUpperCase(), W - 64, H - 70); ctx.textAlign = 'left';
+    ctx.fillStyle = '#a3a3a3'; ctx.font = '600 30px ' + F; ctx.textAlign = 'right'; ctx.fillText((location.host || 'indianelite.in').toUpperCase(), W - 64, H - 70); ctx.textAlign = 'left';
   }
 
   /* ---- the two designs ---- */
   function teamCard(p, scale) {
     return Promise.all([fonts(), loadImg('/icon-512.png')]).then(function (a) {
       var logo = a[1], c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale; var ctx = c.getContext('2d'); ctx.scale(scale, scale);
-      var ac = css('--ac', '#e0552f'), ac2 = css('--ac2', '#f08a5e'), pen = new Pen(ctx, 7, ac);
+      var ac = css('--ac', '#fa4343'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 7, ac);
       backdrop(ctx, ac, ac2, 11); pen.rect(36, 36, W - 72, H - 72, 4, 4); header(ctx, logo, ac2, pen);
       ctx.fillStyle = ac; ctx.font = '700 40px ' + F; ctx.fillText('WE ARE REGISTERED', 64, 330);
       var name = String(p.team || 'YOUR TEAM').toUpperCase(), sz = fit(ctx, name, W - 128, 200, 800); ctx.fillStyle = '#fff'; ctx.fillText(name, 64, 330 + sz * .95);
       var y = 330 + sz * .95 + 22; pen.scribble(64, Math.min(W - 64, 64 + ctx.measureText(name).width), y, 5);
       if (p.tag) { ctx.fillStyle = ac2; ctx.font = '700 56px ' + F; ctx.fillText('[' + String(p.tag).toUpperCase() + ']', 64, y + 90) }
-      ctx.fillStyle = '#e8ebf3'; ctx.font = '700 58px ' + F; var tn = String(p.tournament || '').toUpperCase(); fit(ctx, tn, W - 128, 58, 700); ctx.fillText(tn, 64, y + 175);
-      if (p.slot) { pen.circle(W - 190, y + 120, 92, 4); ctx.fillStyle = '#9aa0ad'; ctx.font = '600 26px ' + F; ctx.textAlign = 'center'; ctx.fillText('SLOT', W - 190, y + 98); ctx.fillStyle = '#fff'; ctx.font = '800 80px ' + F; ctx.fillText(String(p.slot).padStart(2, '0'), W - 190, y + 168); ctx.textAlign = 'left' }
+      ctx.fillStyle = '#eeeeee'; ctx.font = '700 58px ' + F; var tn = String(p.tournament || '').toUpperCase(); fit(ctx, tn, W - 128, 58, 700); ctx.fillText(tn, 64, y + 175);
+      if (p.slot) { pen.circle(W - 190, y + 120, 92, 4); ctx.fillStyle = '#a3a3a3'; ctx.font = '600 26px ' + F; ctx.textAlign = 'center'; ctx.fillText('SLOT', W - 190, y + 98); ctx.fillStyle = '#fff'; ctx.font = '800 80px ' + F; ctx.fillText(String(p.slot).padStart(2, '0'), W - 190, y + 168); ctx.textAlign = 'left' }
       var ros = (p.roster || []).filter(function (r) { return r && r.ign }).slice(0, 6), top = y + 250;
       if (ros.length) {
         ctx.fillStyle = ac; ctx.font = '700 32px ' + F; ctx.fillText('THE LINE-UP', 64, top); pen.line(64, top + 14, 330, top + 14, 3);
@@ -87,16 +87,16 @@
   function winnersCard(t, scale) {
     return Promise.all([fonts(), loadImg('/icon-512.png')]).then(function (a) {
       var logo = a[1], c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale; var ctx = c.getContext('2d'); ctx.scale(scale, scale);
-      var ac = css('--ac', '#e0552f'), ac2 = css('--ac2', '#f08a5e'), pen = new Pen(ctx, 21, ac2);
+      var ac = css('--ac', '#fa4343'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 21, ac2);
       var rows = (t.lb || []).slice().sort(function (x, y) { return (+y.p || 0) - (+x.p || 0) || (+y.k || 0) - (+x.k || 0) }).slice(0, 3);
       backdrop(ctx, ac, ac2, 5); pen.rect(36, 36, W - 72, H - 72, 4, 4); header(ctx, logo, ac2, pen);
       ctx.fillStyle = ac; ctx.font = '700 44px ' + F; ctx.textAlign = 'center'; ctx.fillText('CHAMPIONS', W / 2, 250);
       var tn = String(t.n || 'TOURNAMENT').toUpperCase(); fit(ctx, tn, W - 160, 84, 800); ctx.fillStyle = '#fff'; ctx.fillText(tn, W / 2, 330);
       pen.trophy(W / 2, 380, 1.15, 4);
       var champ = rows[0], y0 = 830;
-      if (champ) { ctx.fillStyle = ac2; ctx.font = '700 34px ' + F; ctx.fillText('1ST PLACE', W / 2, y0); var nm = String(champ.team).toUpperCase(), s = fit(ctx, nm, W - 140, 150, 800); ctx.fillStyle = '#fff'; ctx.fillText(nm, W / 2, y0 + s * .9); pen.scribble(W / 2 - 220, W / 2 + 220, y0 + s * .9 + 18, 4); ctx.fillStyle = '#c9cfdb'; ctx.font = '600 34px ' + F; ctx.fillText((champ.p || 0) + ' POINTS  ·  ' + (champ.k || 0) + ' KILLS  ·  ' + (champ.w || 0) + ' BOOYAH', W / 2, y0 + s * .9 + 70) }
+      if (champ) { ctx.fillStyle = ac2; ctx.font = '700 34px ' + F; ctx.fillText('1ST PLACE', W / 2, y0); var nm = String(champ.team).toUpperCase(), s = fit(ctx, nm, W - 140, 150, 800); ctx.fillStyle = '#fff'; ctx.fillText(nm, W / 2, y0 + s * .9); pen.scribble(W / 2 - 220, W / 2 + 220, y0 + s * .9 + 18, 4); ctx.fillStyle = '#d2d2d2'; ctx.font = '600 34px ' + F; ctx.fillText((champ.p || 0) + ' POINTS  ·  ' + (champ.k || 0) + ' KILLS  ·  ' + (champ.w || 0) + ' BOOYAH', W / 2, y0 + s * .9 + 70) }
       ctx.textAlign = 'left'; var y2 = 1130;
-      rows.slice(1).forEach(function (r, i) { var x = 64 + i * 500; ctx.fillStyle = ac; ctx.font = '700 28px ' + F; ctx.fillText(i ? '3RD' : '2ND', x, y2); ctx.fillStyle = '#fff'; var nm2 = String(r.team).toUpperCase(); fit(ctx, nm2, 440, 56, 700); ctx.fillText(nm2, x, y2 + 52); ctx.fillStyle = '#9aa0ad'; ctx.font = '600 28px ' + F; ctx.fillText((r.p || 0) + ' pts · ' + (r.k || 0) + ' kills', x, y2 + 92) });
+      rows.slice(1).forEach(function (r, i) { var x = 64 + i * 500; ctx.fillStyle = ac; ctx.font = '700 28px ' + F; ctx.fillText(i ? '3RD' : '2ND', x, y2); ctx.fillStyle = '#fff'; var nm2 = String(r.team).toUpperCase(); fit(ctx, nm2, 440, 56, 700); ctx.fillText(nm2, x, y2 + 52); ctx.fillStyle = '#a3a3a3'; ctx.font = '600 28px ' + F; ctx.fillText((r.p || 0) + ' pts · ' + (r.k || 0) + ' kills', x, y2 + 92) });
       if (t.pz) { ctx.save(); ctx.translate(W - 180, 560); ctx.rotate(.14); pen.circle(0, 0, 110, 4); ctx.fillStyle = ac2; ctx.textAlign = 'center'; ctx.font = '600 26px ' + F; ctx.fillText('PRIZE POOL', 0, -16); ctx.fillStyle = '#fff'; ctx.font = '800 54px ' + F; ctx.fillText(String(t.pz).slice(0, 10), 0, 40); ctx.restore() }
       ctx.textAlign = 'left'; footer(ctx, ac, ac2, pen); return c;
     });
@@ -105,7 +105,7 @@
   /* ---- preview window ---- */
   function injectCss() {
     if (document.getElementById('ie-share-css')) return; var s = document.createElement('style'); s.id = 'ie-share-css';
-    s.textContent = '.ies{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;font-family:' + BODY + '}.ies-b{background:#0f0f12;color:#f4f4f5;border:1px solid #3f3f46;border-radius:18px;width:min(520px,100%);max-height:96vh;overflow:auto;padding:14px}.ies-b h3{margin:0 0 8px;font-size:17px}.ies-p{display:block;text-align:center;background:#18181b;border-radius:12px;min-height:200px;padding:8px}.ies-p canvas{display:inline-block;width:min(100%,49vh);height:auto;aspect-ratio:4/5;border-radius:8px;vertical-align:top}.ies-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.ies-r select{background:#18181b;color:#fff;border:1px solid #3f3f46;border-radius:10px;padding:10px;font:inherit}.ies-btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:800 14px ' + BODY + ';cursor:pointer;background:linear-gradient(120deg,#e0552f,#f08a5e);color:#14100a}.ies-btn.o{background:#27272a;color:#fff}.ies small{color:#a1a1aa;display:block;margin-top:8px}';
+    s.textContent = '.ies{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;font-family:' + BODY + '}.ies-b{background:#0a0a0a;color:#f4f4f4;border:1px solid #424242;border-radius:18px;width:min(520px,100%);max-height:96vh;overflow:auto;padding:14px}.ies-b h3{margin:0 0 8px;font-size:17px}.ies-p{display:block;text-align:center;background:#0f0f0f;border-radius:12px;min-height:200px;padding:8px}.ies-p canvas{display:inline-block;width:min(100%,49vh);height:auto;aspect-ratio:4/5;border-radius:8px;vertical-align:top}.ies-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.ies-r select{background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:10px;padding:10px;font:inherit}.ies-btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:800 14px ' + BODY + ';cursor:pointer;background:linear-gradient(120deg,#fa4343,#fc8080);color:#090909}.ies-btn.o{background:#181818;color:#fff}.ies small{color:#a5a5a5;display:block;margin-top:8px}';
     document.head.appendChild(s);
   }
   function ultraOk() { return innerWidth > 900 && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) }

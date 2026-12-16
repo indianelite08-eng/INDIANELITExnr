@@ -14,7 +14,7 @@ html[data-accent="logo"] :is(#lw-art,.lw-art,.lw-bg,[class*="artbg"]){filter:gra
 .ie-dd-p{background:#0a0a0a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;box-shadow:0 30px 70px -20px #000,0 0 0 1px rgba(0,0,0,.6)!important;padding:6px!important}
 .ie-dd-p a{border:0!important;border-radius:10px!important;background:transparent!important;padding:10px 12px!important}
 .ie-dd-p a:hover,.ie-dd-p a:focus-visible,.ie-dd-p a.cur{background:rgba(255,255,255,.07)!important;transform:none!important}
-.ie-dd-p a small{color:#8d8d94}
+.ie-dd-p a small{color:#909090}
 .ie-nav{flex-wrap:nowrap}
 @media(max-width:1180px) and (min-width:900px){.ie-dd-b,.ie-ln{padding:12px 9px;font-size:13px;letter-spacing:.08em}.ie-reg{padding:12px 14px}}
 /* mobile menu sheets */

@@ -1,10 +1,10 @@
 /* Elite Island - liquid glass notch, inspired by the OpenPixel notch/island look (original CSS, no code copied). Loaded after flame.css.
    A black glass capsule that blurs only what is behind it, a whisper-thin edge shine, a colour wash that follows the music, spring open/close. */
-.ie-notch{--sh-ac:#e0552f;--sh-spring:cubic-bezier(.34,1.45,.5,1);--wash:224,85,47;filter:none}
+.ie-notch{--sh-ac:#fa4343;--sh-spring:cubic-bezier(.34,1.45,.5,1);--wash:224,85,47;filter:none}
 .ie-notch[data-m=music]{--wash:240,138,94}
 .ie-notch[data-k=live]{--wash:255,59,48}
 .ie-notch[data-k=mine]{--wash:48,209,88}
-.ie-notch .n-body{border-radius:999px;color:#f4e6e0;
+.ie-notch .n-body{border-radius:999px;color:#f4e0e0;
  background:radial-gradient(130% 160% at 0% 0%,rgba(var(--wash),.26),transparent 58%),radial-gradient(120% 150% at 100% 100%,rgba(122,28,28,.42),transparent 62%),rgba(11,10,10,.80);
  -webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.45),0 12px 30px -10px rgba(0,0,0,.75);
@@ -19,30 +19,30 @@
 .ie-notch.pop .n-body{animation:nJelly .65s var(--sh-spring)}
 /* closed capsule: idle shows ELITE and a camera dot */
 .ie-notch[data-m=idle] .n-c{justify-content:center}
-.ie-notch[data-m=idle] .n-c::before{content:"ELITE";font:700 10px/1 var(--ee-bf,Inter,system-ui,sans-serif);letter-spacing:.24em;text-indent:.24em;color:rgba(244,230,224,.9)}
-.ie-notch[data-m=idle] .n-c::after{background:radial-gradient(circle at 35% 35%,#4a2a24,#0b0b0a 70%);box-shadow:0 0 0 1.5px rgba(255,255,255,.08)}
-.ie-notch .n-t{color:#f4e6e0}
+.ie-notch[data-m=idle] .n-c::before{content:"ELITE";font:700 10px/1 var(--ee-bf,Inter,system-ui,sans-serif);letter-spacing:.24em;text-indent:.24em;color:rgba(244,224,224,.9)}
+.ie-notch[data-m=idle] .n-c::after{background:radial-gradient(circle at 35% 35%,#373737,#0b0b0a 70%);box-shadow:0 0 0 1.5px rgba(255,255,255,.08)}
+.ie-notch .n-t{color:#f4e0e0}
 .ie-notch[data-m=music] .n-art{border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.18)}
-.ie-notch[data-k=room] .n-dot{background:#f4e6e0}
-.ie-notch .n-eq i{background:#f08a5e}
+.ie-notch[data-k=room] .n-dot{background:#f4e0e0}
+.ie-notch .n-eq i{background:#fc8080}
 /* open card */
-.ie-notch .n-h{color:#f08a5e}
-.ie-notch .n-ic{color:#f4e6e0;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.ie-notch .n-h{color:#fc8080}
+.ie-notch .n-ic{color:#f4e0e0;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
 .ie-notch .n-ic:hover{background:rgba(255,255,255,.15)}
-.ie-notch .n-ic.on{color:#ff8f6b;background:rgba(224,85,47,.18)}
+.ie-notch .n-ic.on{color:#ff9999;background:rgba(250,67,67,.18)}
 .ie-notch .n-cv{border-radius:18px;box-shadow:0 10px 26px -6px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
-.ie-notch .n-seek::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f08a5e var(--p),rgba(255,255,255,.16) var(--p))}
-.ie-notch .n-seek::-moz-range-progress{background:#f08a5e}
-.ie-notch .n-seek::-webkit-slider-thumb{background:#f4e6e0}
-.ie-notch .n-seek::-moz-range-thumb{background:#f4e6e0}
-.ie-notch .n-pp{background:linear-gradient(145deg,#f06a45,#c93d1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px -6px rgba(224,85,47,.7)}
+.ie-notch .n-seek::-webkit-slider-runnable-track{background:linear-gradient(90deg,#fc8080 var(--p),rgba(255,255,255,.16) var(--p))}
+.ie-notch .n-seek::-moz-range-progress{background:#fc8080}
+.ie-notch .n-seek::-webkit-slider-thumb{background:#f4e0e0}
+.ie-notch .n-seek::-moz-range-thumb{background:#f4e0e0}
+.ie-notch .n-pp{background:linear-gradient(145deg,#fb6868,#f91919);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px -6px rgba(250,67,67,.7)}
 .ie-notch .n-pp svg{fill:#fff}
-.ie-notch .n-btn{background:linear-gradient(145deg,#f06a45,#d4481f);color:#fff;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-.ie-notch .n-btn.o{background:rgba(255,255,255,.1);color:#f4e6e0}
+.ie-notch .n-btn{background:linear-gradient(145deg,#fb6868,#f92727);color:#fff;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ie-notch .n-btn.o{background:rgba(255,255,255,.1);color:#f4e0e0}
 .ie-notch .n-up,.ie-notch .n-r,.ie-notch .n-rm,.ie-notch .n-q{background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .ie-notch .n-up:hover{background:rgba(255,255,255,.13)}
-.ie-notch .n-up small,.ie-notch .n-link{color:#f08a5e}
-.ie-notch .n-q:focus{box-shadow:inset 0 0 0 1.5px #f08a5e}
+.ie-notch .n-up small,.ie-notch .n-link{color:#fc8080}
+.ie-notch .n-q:focus{box-shadow:inset 0 0 0 1.5px #fc8080}
 @media (prefers-reduced-motion:reduce){.ie-notch .n-body::after{animation:none}.ie-notch .n-body,.ie-notch.open .n-body,.ie-notch.pop .n-body,.ie-notch .n-x,.ie-notch.open .n-x,.ie-notch .n-c,.ie-notch.open .n-c{transition:none;animation:none}}
 html.ie-lite .ie-notch .n-body,html.no-glass .ie-notch .n-body{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,10,10,.95)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ie-notch .n-body{background:rgba(11,10,10,.95)}}

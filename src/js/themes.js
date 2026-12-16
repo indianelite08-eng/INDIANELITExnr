@@ -5,5 +5,5 @@ function apply(v){if(!M[v])v="logo";r.setAttribute("data-theme","dark");r.setAtt
  try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",M[v][1])}catch(e){}}
 function set(v){v="logo";apply(v);try{document.dispatchEvent(new CustomEvent("ie-accent",{detail:v}))}catch(e){}}
 function next(){var k=Object.keys(M),i=k.indexOf(get());set(k[(i+1)%k.length])}
-window.ieAccent={get:get,set:set,next:next,list:[["logo","Flame","Black, maroon and flame","#e0552f","#f08a5e"]]};
+window.ieAccent={get:get,set:set,next:next,list:[["logo","Flame","Black, maroon and flame","#fa4343","#fc8080"]]};
 apply(get());})();

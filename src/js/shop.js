@@ -38,7 +38,7 @@
     var ship = !cart.length ? 0 : (fo > 0 && sub >= fo ? 0 : fl);
     return { sub: sub, ship: ship, total: sub + ship };
   }
-  function toast(m) { var t = $("toast"); if (!t) { t = d.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:400;background:#15161b;color:#fff;border:1px solid rgba(255,255,255,.16);padding:12px 18px;border-radius:14px;font:600 14px system-ui;max-width:90vw;opacity:0;transition:opacity .25s"; d.body.appendChild(t); } t.textContent = m; t.style.opacity = "1"; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.opacity = "0"; }, 3200); }
+  function toast(m) { var t = $("toast"); if (!t) { t = d.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:400;background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.16);padding:12px 18px;border-radius:14px;font:600 14px system-ui;max-width:90vw;opacity:0;transition:opacity .25s"; d.body.appendChild(t); } t.textContent = m; t.style.opacity = "1"; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.opacity = "0"; }, 3200); }
 
   var ERR = {
     shop_closed: "The shop is closed for new orders right now.", bad_name: "Enter your full name.", bad_phone: "Enter a valid 10-digit Indian mobile number.",
@@ -144,7 +144,7 @@
     var pp = +CFG.print_price || 0;
     var html = '<h2 id="sh-t">' + esc(it.name) + "</h2><p class=\"sub\">" + inr(it.price) + " each · Free delivery" + (it.custom && pp ? " · name and number +" + inr(pp) : "") + "</p>" + (it.limited || it.left != null ? '<p class="lt">' + (it.limited ? "Limited edition" : "") + (it.limited && it.left != null ? " · " : "") + esc(leftTxt(it)) + "</p>" : "") +
       '<div class="pv"><div class="pvi">' + (it.img2 || it.img ? '<img src="' + esc(it.img2 || it.img) + '" alt="">' : "") +
-      '<div class="pvp" id="pvp" style="color:' + (it.tone === "light" ? "#f4f4f4" : "#16181f") + '"><span id="pvn"></span><em id="pvm"></em></div></div>' +
+      '<div class="pvp" id="pvp" style="color:' + (it.tone === "light" ? "#f4f4f4" : "#101010") + '"><span id="pvn"></span><em id="pvm"></em></div></div>' +
       "<div>" + (it.sizes.length ? '<span class="lbl" id="szl">Size</span><div class="chips" role="group" aria-labelledby="szl" id="szc"></div>' : "") +
       '<span class="lbl">Quantity</span><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="More">+</button></div></div></div>' +
       (it.custom ? '<span class="lbl">Print on the back (optional)</span><div class="two"><input id="pn" type="text" maxlength="12" placeholder="NAME e.g. RAHUL" autocomplete="off" aria-label="Name on back"><input id="pm" type="text" inputmode="numeric" maxlength="2" placeholder="No." autocomplete="off" aria-label="Number on back"></div>' : "") +
@@ -193,7 +193,7 @@
   function sumHtml() {
     var t = totals(), fo = +(CFG.ship && CFG.ship.free_over) || 0;
     return '<div class="sum"><div><span>Items</span><span>' + inr(t.sub) + "</span></div><div><span>Delivery</span><span>" + (t.ship ? inr(t.ship) : "Free") + "</span></div>" +
-      (fo > 0 && t.ship && t.sub < fo ? '<div style="font-size:13px;color:#98a2b8"><span>Add ' + inr(fo - t.sub) + " more for free delivery</span></div>" : "") +
+      (fo > 0 && t.ship && t.sub < fo ? '<div style="font-size:13px;color:#a8a8a8"><span>Add ' + inr(fo - t.sub) + " more for free delivery</span></div>" : "") +
       '<div class="tt"><span>Total</span><span>' + inr(t.total) + "</span></div></div>";
   }
   function cartSheet() {
@@ -251,7 +251,7 @@
     if (CFG.upi) {
       h += '<div class="paybox"><div class="amt">' + inr(o.total) + "</div>" +
         (mobile() ? '<a class="cta" style="text-decoration:none;display:grid;place-items:center;margin:0" id="upl" href="' + esc(upi) + '">Pay with your UPI app</a>' : "") +
-        '<div class="qrw" id="qr" aria-label="UPI QR code. Scan with any UPI app."></div><p style="margin:0;font-size:13px;color:#98a2b8">' + (mobile() ? "Or scan this QR from another phone." : "Scan with GPay, PhonePe, Paytm or any UPI app.") + "</p>" +
+        '<div class="qrw" id="qr" aria-label="UPI QR code. Scan with any UPI app."></div><p style="margin:0;font-size:13px;color:#a8a8a8">' + (mobile() ? "Or scan this QR from another phone." : "Scan with GPay, PhonePe, Paytm or any UPI app.") + "</p>" +
         '<div class="upr"><span>UPI ID</span><b id="upid">' + esc(CFG.upi) + '</b><button type="button" class="mini" id="cpy">Copy</button></div></div>' +
         '<ol class="ol"><li>Pay exactly <b>' + inr(o.total) + "</b> (the amount is fixed for this order; a different amount will not be accepted). Put <b>" + esc(o.code) + "</b> in the note if your app asks.</li><li>Open the payment in your UPI app and copy the <b>UTR / reference number</b>.</li><li>Paste it below and press <b>I have paid</b>.</li></ol>";
     } else {

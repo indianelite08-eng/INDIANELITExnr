@@ -3,36 +3,36 @@
    Also here: menu button on the right, Elite Island (see island-glass.css), mobile jersey fix, no "Show details" folds. */
 
 :root,html:root,html:root[data-theme],html:root[data-accent="logo"][data-theme],html:root:root[data-accent="logo"]{
-  --jr-black:#0b0b0a;--jr-char:#2a2c2b;--jr-ash:#3a3d3b;--jr-maroon:#7a1c1c;--jr-blood:#3b0d0b;--jr-flame:#e0552f;--jr-ember:#f08a5e;--jr-stripe:#f4e6e0;
-  --ac:#e0552f;--ac2:#f08a5e;--ach:#e0552f;--ac2h:#f08a5e;--acr:224,85,47;--ie-or:#e0552f;--ie-or2:#f08a5e;--ie-saf:#e0552f;
-  --ie-grad:linear-gradient(120deg,#e0552f,#f08a5e);--gt-rgb:224,85,47;--gt2-rgb:122,28,28;--gt3-rgb:244,230,224;
-  --gt-bg1:#0e0807;--gt-bg2:#070404;--gt-acc:#e0552f;--gt-acc2:#f08a5e;--bt:#0b0b0a;
+  --jr-black:#0b0b0a;--jr-char:#2a2c2b;--jr-ash:#3a3d3b;--jr-maroon:#7a1c1c;--jr-blood:#3b0b0b;--jr-flame:#fa4343;--jr-ember:#fc8080;--jr-stripe:#f4e0e0;
+  --ac:#fa4343;--ac2:#fc8080;--ach:#fa4343;--ac2h:#fc8080;--acr:250,67,67;--ie-or:#fa4343;--ie-or2:#fc8080;--ie-saf:#fa4343;
+  --ie-grad:linear-gradient(120deg,#fa4343,#fc8080);--gt-rgb:250,67,67;--gt2-rgb:122,28,28;--gt3-rgb:244,224,224;
+  --gt-bg1:#060606;--gt-bg2:#070404;--gt-acc:#fa4343;--gt-acc2:#fc8080;--bt:#0b0b0a;
 }
 html body{background-color:#0b0b0a}
-::selection{background:#e0552f;color:#fff}
+::selection{background:#fa4343;color:#fff}
 
 /* collar stripe (maroon / off-white / maroon) under the header, like the kit trim */
-html body header#hd,html body header.bh{border-bottom-color:transparent!important;box-shadow:0 1px 0 #7a1c1c,0 3px 0 #f4e6e0,0 5px 0 #7a1c1c!important}
+html body header#hd,html body header.bh{border-bottom-color:transparent!important;box-shadow:0 1px 0 #7a1c1c,0 3px 0 #f4e0e0,0 5px 0 #7a1c1c!important}
 
 /* footer fades into flame, like the bottom of the kit */
-html body footer{background:linear-gradient(180deg,#0b0b0a 0%,#1a0a08 55%,#3b0d0b 100%)!important}
+html body footer{background:linear-gradient(180deg,#0b0b0a 0%,#1a0808 55%,#3b0b0b 100%)!important}
 
 /* ---------------- menu on the RIGHT ---------------- */
-html body .ie-lm{order:99!important;margin:0 0 0 10px!important;background:#7a1c1c!important;color:#f4e6e0!important;border-radius:12px!important;box-shadow:inset 0 0 0 2px rgba(244,230,224,.22)}
-html body .ie-lm:hover{background:#e0552f!important;color:#0b0b0a!important}
+html body .ie-lm{order:99!important;margin:0 0 0 10px!important;background:#7a1c1c!important;color:#f4e0e0!important;border-radius:12px!important;box-shadow:inset 0 0 0 2px rgba(244,224,224,.22)}
+html body .ie-lm:hover{background:#fa4343!important;color:#0b0b0a!important}
 html body header#hd .hd,html body header.bh{display:flex;align-items:center}
 html body header#hd .hd>.br{margin-right:auto}
 html body header#hd .hd>.cta{margin-left:auto}
 html body header#hd .hd>.br+.cta{margin-left:auto}
 html body header#hd .hd>.br~.ie-lm{margin-left:10px!important}
 @media(min-width:900px){
-  html body #m2{left:auto!important;right:max(12px,calc((100vw - 1240px)/2))!important;width:min(1040px,calc(100vw - 24px))!important;border:0!important;border-top:4px solid #e0552f!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#141211,#0b0b0a)!important;box-shadow:0 0 0 2px #7a1c1c,0 30px 60px #000c!important;transform-origin:100% 0}
+  html body #m2{left:auto!important;right:max(12px,calc((100vw - 1240px)/2))!important;width:min(1040px,calc(100vw - 24px))!important;border:0!important;border-top:4px solid #fa4343!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#0b0b0b,#0b0b0a)!important;box-shadow:0 0 0 2px #7a1c1c,0 30px 60px #000c!important;transform-origin:100% 0}
   html body #m2 .m2-in{padding:20px 26px 24px}
 }
-@media(max-width:899px){html body #m2{border-top:4px solid #e0552f!important;background:#0b0b0a!important}}
-html body #m2 summary{color:#e0552f!important}
-html body #m2 [aria-current]{background:#3b0d0b!important}
-html body #m2 summary::after{color:#f4e6e0!important}
+@media(max-width:899px){html body #m2{border-top:4px solid #fa4343!important;background:#0b0b0a!important}}
+html body #m2 summary{color:#fa4343!important}
+html body #m2 [aria-current]{background:#3b0b0b!important}
+html body #m2 summary::after{color:#f4e0e0!important}
 html body #m2 .m2-home{border-bottom-color:#3a3d3b!important}
 
 /* ---------------- Elite Island: the look now lives in island-glass.css (OpenPixel-style liquid glass) ---------------- */
@@ -47,9 +47,9 @@ html body header .ie-isl::before{background:#0b0b0a!important;-webkit-backdrop-f
 
 /* ---------------- kit section: no yellow strip, fixed for phones ---------------- */
 .k-tape{display:none!important}
-html body #k{background:radial-gradient(60% 50% at 50% 0,rgba(224,85,47,.22),transparent 70%),linear-gradient(180deg,#0b0b0a,#1a0a08)!important}
-html body #k .jv{border-color:rgba(224,85,47,.4)!important}
-html body .k-buy{background:linear-gradient(100deg,#e0552f,#f08a5e)!important;color:#0b0b0a!important}
+html body #k{background:radial-gradient(60% 50% at 50% 0,rgba(250,67,67,.22),transparent 70%),linear-gradient(180deg,#0b0b0a,#1a0808)!important}
+html body #k .jv{border-color:rgba(250,67,67,.4)!important}
+html body .k-buy{background:linear-gradient(100deg,#fa4343,#fc8080)!important;color:#0b0b0a!important}
 #k .kg{grid-template-columns:minmax(0,1fr)}
 #k .kg>*{min-width:0}
 @media(min-width:901px){#k .kg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
