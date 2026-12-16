@@ -21,7 +21,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "admin": [
    "admin.01.css",
@@ -33,7 +34,8 @@
    "admin.v99.css",
    "motion94.css",
    "refresh.css",
-   "admin.hq.css"
+   "admin.hq.css",
+   "motion2.css"
   ],
   "awards": [
    "awards.01.css",
@@ -57,7 +59,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "community": [
    "community.01.css",
@@ -80,7 +83,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "dream": [
    "dream.01.css",
@@ -103,7 +107,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "index": [
    "index.01.css",
@@ -155,7 +160,9 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "speed.css",
+   "motion2.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -178,7 +185,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "register": [
    "register.01.css",
@@ -202,7 +210,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "results": [
    "results.01.css",
@@ -225,7 +234,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "rules": [
    "site.css",
@@ -248,7 +258,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "squads": [
    "site.css",
@@ -271,7 +282,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "terms": [
    "terms.01.css",
@@ -294,7 +306,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "tournaments": [
    "tournaments.01.css",
@@ -318,7 +331,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "gallery": [
    "site.css",
@@ -341,7 +355,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "player": [
    "player.01.css",
@@ -365,7 +380,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ],
   "shop": [
    "site.css",
@@ -388,7 +404,8 @@
    "refresh.css",
    "island-glass.css",
    "pwa.css",
-   "layout.css"
+   "layout.css",
+   "motion2.css"
   ]
  },
  "js": [

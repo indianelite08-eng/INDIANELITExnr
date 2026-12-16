@@ -67,7 +67,7 @@
   function teamCard(p, scale) {
     return Promise.all([fonts(), loadImg('/icon-512.png')]).then(function (a) {
       var logo = a[1], c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale; var ctx = c.getContext('2d'); ctx.scale(scale, scale);
-      var ac = css('--ac', '#fa4343'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 7, ac);
+      var ac = css('--ac', '#ff0000'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 7, ac);
       backdrop(ctx, ac, ac2, 11); pen.rect(36, 36, W - 72, H - 72, 4, 4); header(ctx, logo, ac2, pen);
       ctx.fillStyle = ac; ctx.font = '700 40px ' + F; ctx.fillText('WE ARE REGISTERED', 64, 330);
       var name = String(p.team || 'YOUR TEAM').toUpperCase(), sz = fit(ctx, name, W - 128, 200, 800); ctx.fillStyle = '#fff'; ctx.fillText(name, 64, 330 + sz * .95);
@@ -87,7 +87,7 @@
   function winnersCard(t, scale) {
     return Promise.all([fonts(), loadImg('/icon-512.png')]).then(function (a) {
       var logo = a[1], c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale; var ctx = c.getContext('2d'); ctx.scale(scale, scale);
-      var ac = css('--ac', '#fa4343'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 21, ac2);
+      var ac = css('--ac', '#ff0000'), ac2 = css('--ac2', '#fc8080'), pen = new Pen(ctx, 21, ac2);
       var rows = (t.lb || []).slice().sort(function (x, y) { return (+y.p || 0) - (+x.p || 0) || (+y.k || 0) - (+x.k || 0) }).slice(0, 3);
       backdrop(ctx, ac, ac2, 5); pen.rect(36, 36, W - 72, H - 72, 4, 4); header(ctx, logo, ac2, pen);
       ctx.fillStyle = ac; ctx.font = '700 44px ' + F; ctx.textAlign = 'center'; ctx.fillText('CHAMPIONS', W / 2, 250);
@@ -105,7 +105,7 @@
   /* ---- preview window ---- */
   function injectCss() {
     if (document.getElementById('ie-share-css')) return; var s = document.createElement('style'); s.id = 'ie-share-css';
-    s.textContent = '.ies{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;font-family:' + BODY + '}.ies-b{background:#0a0a0a;color:#f4f4f4;border:1px solid #424242;border-radius:18px;width:min(520px,100%);max-height:96vh;overflow:auto;padding:14px}.ies-b h3{margin:0 0 8px;font-size:17px}.ies-p{display:block;text-align:center;background:#0f0f0f;border-radius:12px;min-height:200px;padding:8px}.ies-p canvas{display:inline-block;width:min(100%,49vh);height:auto;aspect-ratio:4/5;border-radius:8px;vertical-align:top}.ies-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.ies-r select{background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:10px;padding:10px;font:inherit}.ies-btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:800 14px ' + BODY + ';cursor:pointer;background:linear-gradient(120deg,#fa4343,#fc8080);color:#090909}.ies-btn.o{background:#181818;color:#fff}.ies small{color:#a5a5a5;display:block;margin-top:8px}';
+    s.textContent = '.ies{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:12px;font-family:' + BODY + '}.ies-b{background:#0a0a0a;color:#f4f4f4;border:1px solid #424242;border-radius:18px;width:min(520px,100%);max-height:96vh;overflow:auto;padding:14px}.ies-b h3{margin:0 0 8px;font-size:17px}.ies-p{display:block;text-align:center;background:#0f0f0f;border-radius:12px;min-height:200px;padding:8px}.ies-p canvas{display:inline-block;width:min(100%,49vh);height:auto;aspect-ratio:4/5;border-radius:8px;vertical-align:top}.ies-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.ies-r select{background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:10px;padding:10px;font:inherit}.ies-btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font:800 14px ' + BODY + ';cursor:pointer;background:linear-gradient(120deg,#ff0000,#fc8080);color:#090909}.ies-btn.o{background:#181818;color:#fff}.ies small{color:#a5a5a5;display:block;margin-top:8px}';
     document.head.appendChild(s);
   }
   function ultraOk() { return innerWidth > 900 && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) }

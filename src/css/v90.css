@@ -5,7 +5,7 @@
 
 /* ---------- toggle button (bottom-left, above the music button) ---------- */
 #v90-tg{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:60;width:38px;height:38px;padding:0;border-radius:50%;
- display:grid;place-items:center;cursor:pointer;color:var(--ac,#fa4343);background:rgba(7,7,7,.72);border:1px solid rgba(255,255,255,.16);
+ display:grid;place-items:center;cursor:pointer;color:var(--ac,#ff0000);background:rgba(7,7,7,.72);border:1px solid rgba(255,255,255,.16);
  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);
  transition:transform .3s var(--v90-ease),opacity .3s var(--v90-ease),color .25s}
 #v90-tg svg{width:18px;height:18px;fill:currentColor}
@@ -13,7 +13,7 @@
 #v90-tg.off svg{opacity:.7}
 #v90-tg:disabled{opacity:.35;cursor:not-allowed}
 #v90-tg:active:not(:disabled){transform:scale(.9)}
-#v90-tg:focus-visible{outline:2px solid var(--ac,#fa4343);outline-offset:3px}
+#v90-tg:focus-visible{outline:2px solid var(--ac,#ff0000);outline-offset:3px}
 @media print{#v90-tg,#v90-spot{display:none!important}}
 
 /* ---------- cursor spotlight (mouse only; moved with transform) ---------- */

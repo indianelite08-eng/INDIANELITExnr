@@ -69,7 +69,7 @@ mkSec("faq",'<div class="w"><div class="kk ie-rv">Good to know</div><h2 class="i
   ["How do I enter a tournament?","Open the Tournaments section, pick an upcoming event and press Register on WhatsApp. Entry fee, prize pool and schedule are shown on each card. Join our Discord for room IDs and passwords on match day."],
   ["Where can I watch matches live?","Live matches play right on this website in the Live section (YouTube or Kick). Finished matches appear as replays. Turn on notifications on our YouTube channel so you never miss a stream."],
   ["How do I know if a tournament has ended?","Ended tournaments get a red ENDED ribbon and move to the Ended tab. Winners are listed in the Trophy room."],
-  ["Can I buy the official jersey?","Yes. Go to the Kit and Shop sections, choose your size and press Buy on WhatsApp. You can also try the jersey on with the AR try-on."],
+  ["Can I buy the official jersey?","Yes. Go to the Kit and Shop sections, choose your size and press Buy on WhatsApp."],
   ["Do you take partners and sponsors?","We do. Open Partner with us in the menu or email indianelite08@gmail.com."]
  ].map(function(q,i){return'<details'+(i===0?" open":"")+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></div>',jSec||null);
 

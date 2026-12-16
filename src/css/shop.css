@@ -15,7 +15,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .trust li{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12.5px;font-weight:700;color:#e0e0e0;letter-spacing:.02em}
 .trust li::before{content:"\2713";color:var(--ac2);margin-right:7px}
-.closed{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:rgba(250,67,67,.12);border:1px solid rgba(250,67,67,.4);color:#f6acac;font-weight:600}
+.closed{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.4);color:#f6acac;font-weight:600}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:rgba(var(--acr),.14);border:1px solid rgba(var(--acr),.45)}
 .resume[hidden],.closed[hidden]{display:none}
 .resume span{flex:1;min-width:200px;font-weight:600}
@@ -102,7 +102,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .upr b{font:700 16px ui-monospace,monospace;word-break:break-all}
 .mini{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 13px system-ui;cursor:pointer}
 .ol{margin:14px 0 0;padding-left:20px;color:#d0d0d0;line-height:1.7;font-size:14.5px}
-.noupi{padding:14px;border-radius:14px;background:rgba(250,67,67,.12);border:1px solid rgba(250,67,67,.4);color:#f6acac}
+.noupi{padding:14px;border-radius:14px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.4);color:#f6acac}
 .ok{text-align:center;padding:10px 0}
 .ok .tick{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;background:rgba(40,200,120,.18);color:#4be09b;display:grid;place-items:center;font-size:36px}
 /* track */
@@ -121,7 +121,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .tl li.cur::before{box-shadow:0 0 0 5px rgba(var(--acr),.28)}
 .tl li b{display:block}.tl li small{color:#a8a8a8}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;font:800 12px system-ui;letter-spacing:.06em;text-transform:uppercase;background:rgba(var(--acr),.2);color:var(--ac2)}
-.badge.bad{background:rgba(255,70,70,.18);color:#ffa8a8}
+.badge.bad{background:rgba(255,0,0,.18);color:#ffa8a8}
 .fine{color:#8a8a8a;font-size:13px;margin:0 0 20px}
 @media (prefers-reduced-motion:reduce){.ov,.sheet,.jc,.cta,.chp,.cartfab{transition:none}}
 
@@ -131,3 +131,7 @@ h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:.98;margin:.15em 0 .2em;letter
 .fd{margin-left:auto;font-size:.74rem;font-weight:700;color:#7ee2a8;background:rgba(126,226,168,.12);padding:3px 9px;border-radius:999px;align-self:center}
 
 .lt{margin:4px 0 0;font:800 11.5px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+
+/* jersey back print: both fields always visible, phone and desktop */
+.two #jbname,.two #jbnum{display:block!important;position:static!important;width:100%!important;min-width:0;box-sizing:border-box}
+.two{grid-template-columns:minmax(0,1fr) 90px!important}

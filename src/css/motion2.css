@@ -1,0 +1,12 @@
+/* motion v2: no cursor glow, quick button hover, one page-load fade */
+#v90-spot,.spot{display:none!important}
+html body :is(.btn,button){transition:background-color .15s ease,opacity .15s ease!important}
+html body :is(.btn,button):hover{filter:none!important;transform:none!important;box-shadow:none!important}
+html body :is(.btn.o,.nv,button:not([class])):hover{background-color:rgba(255,255,255,.08)!important}
+html body :is(.btn:not(.o),.bf-primary,button[type=submit]):hover{opacity:.88}
+html body .rv{opacity:1!important;transform:none!important}
+.ie-rise{animation:ie-rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.ie-fade{animation:ie-fade .4s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes ie-rise{from{opacity:0;translate:0 12px;filter:blur(6px)}}
+@keyframes ie-fade{from{opacity:0;filter:blur(6px)}}
+@media(prefers-reduced-motion:reduce){html *,html *::before,html *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

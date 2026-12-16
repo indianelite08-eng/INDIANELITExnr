@@ -319,3 +319,17 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot); else boot();
   d.addEventListener("visibilitychange", function () { if (d.hidden) reset(); });
 })();
+
+/* page-load fade: cards, buttons and chips fade only; other content also slides up */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var still="button,.btn,.card,[class*=chip],[class*=card],.jc,.fc";
+  (function walk(el){[].forEach.call(el.children,function(c){
+    if(c.matches("script,style,template,header,nav,dialog,[hidden],[aria-hidden=true]"))return;
+    var p=getComputedStyle(c).position;if(p==="fixed"||p==="sticky")return;
+    if(c.matches(still))c.classList.add("ie-fade");
+    else if(c.querySelector(still+",header,nav"))walk(c);
+    else c.classList.add("ie-rise");
+  })})(document.body);
+  document.addEventListener("animationend",function(e){if(/^ie-(rise|fade)$/.test(e.animationName))e.target.classList.remove("ie-rise","ie-fade")});
+})();
