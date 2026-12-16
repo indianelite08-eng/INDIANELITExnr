@@ -29,7 +29,7 @@ html:root:not(.no-glass) body .btn.o:hover{color:var(--on-signal)!important}html
 /* ---- broadcast hero ---- */
 #a.bx{position:relative;display:block;min-height:clamp(640px,88svh,960px);padding:0!important;overflow:hidden;isolation:isolate;background:radial-gradient(70% 60% at 78% 38%,rgba(255,0,0,.28),transparent 62%),radial-gradient(60% 50% at 20% 100%,rgba(255,0,0,.12),transparent 60%),var(--ground)}
 #a.bx::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(240,240,240,.025) 46px 47px)}
-#a.bx .bx-kit{position:absolute;right:clamp(8px,2vw,40px);top:clamp(92px,12vh,140px);width:clamp(240px,28vw,430px);z-index:1;clip-path:var(--chamf);border:0;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);transform:rotate(2deg)}
+#a.bx .bx-kit{position:absolute;right:clamp(8px,2vw,40px);top:clamp(92px,12vh,140px);width:clamp(280px,32vw,500px);z-index:1;clip-path:var(--chamf);border:0;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);transform:rotate(2deg)}
 #a.bx .bx-kit img{display:block;width:100%;height:auto}
 #a.bx .bx-copy{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(120px,22vh,200px) clamp(20px,4vw,48px) 200px}
 #a.bx .bx-eb{font:500 14px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 0 18px}
@@ -37,7 +37,7 @@ html:root:not(.no-glass) body .btn.o:hover{color:var(--on-signal)!important}html
 #a.bx h1{font:700 clamp(52px,9vw,148px)/.9 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin:0;color:var(--text)}
 #a.bx h1 .ot{color:var(--signal);-webkit-text-stroke:0;background:none}
 #a.bx .bx-lead{max-width:46ch;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:var(--muted);margin:22px 0 0}
-#a.bx .bx-third{position:absolute;left:clamp(12px,2vw,28px);right:clamp(12px,2vw,28px);bottom:clamp(12px,2.4vw,28px);z-index:3;display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap;padding:16px clamp(16px,2.4vw,28px);background:rgba(16,16,16,.94);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));border:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:bxUp .5s cubic-bezier(.22,1,.36,1) .25s both}
+#a.bx .bx-third{position:absolute;left:clamp(12px,2vw,28px);right:clamp(12px,2vw,28px);bottom:clamp(12px,2.4vw,28px);z-index:3;display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap;padding:16px clamp(16px,2.4vw,28px);background:rgba(16,16,16,.94);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));border:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#a.bx .bx-third.bx-wait{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .75s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}#a.bx .bx-third.bx-wait.in{opacity:1;transform:none}
 @keyframes bxUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 #a.bx .bx-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--signal);color:var(--on-signal);font:700 13px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
 #a.bx .bx-badge i{width:8px;height:8px;border-radius:50%;background:var(--on-signal);animation:bxP 1.4s ease-in-out infinite}
@@ -50,8 +50,8 @@ html:root:not(.no-glass) body .btn.o:hover{color:var(--on-signal)!important}html
   #a.bx{min-height:0}
   #a.bx .bx-copy{padding:104px 20px 28px}
   #a.bx h1{font-size:clamp(44px,13vw,72px)}
-    #a.bx .bx-kit{display:none}
-  #a.bx .bx-third{position:relative;left:auto;right:auto;bottom:auto;margin:0 12px 14px;flex-direction:column;align-items:stretch}
+    #a.bx .bx-kit{display:block;position:relative;right:auto;top:auto;width:min(360px,90vw);margin:8px auto 12px;transform:none;box-shadow:0 18px 40px -18px #000c;z-index:2}
+  #a.bx .bx-third{position:relative;left:auto;right:auto;bottom:auto;margin:0 12px 16px;flex-direction:column;align-items:stretch}#a.bx .bx-third.bx-wait{opacity:0;transform:translateY(28px)}#a.bx .bx-third.bx-wait.in{opacity:1;transform:none}
   #a.bx .bx-act .btn{flex:1;text-align:center;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){#a.bx .bx-third{animation:none}#a.bx .bx-badge i{animation:none}}

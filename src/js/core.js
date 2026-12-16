@@ -516,7 +516,7 @@ document.addEventListener("click",function(e){
     f.innerHTML = '<div class="ie-ft-in"><a class="ie-ft-br" href="/" aria-label="Indian Elite home"><img src="/icon-96.png" width="32" height="32" alt="" loading="lazy">INDIAN<b>ELITE</b></a>' +
       '<nav class="ie-ft-n" aria-label="Footer"><a href="/">Home</a><a href="/tournaments.html">Tournaments</a><a href="/squads.html">Squads</a><a href="/results.html">Results</a><a href="/shop.html">Jersey store</a><a href="/rules.html">Rules</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>' +
       '<p class="ie-ft-c"><a href="tel:' + TEL + '">+91 90649 77097</a><a href="mailto:' + MAIL + '">' + MAIL + '</a><a href="https://www.instagram.com/indianelite.in/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@indianelite_in" target="_blank" rel="noopener">YouTube</a></p>' +
-      '<p class="ie-ft-cp">© ' + Y + ' Indian Elite Esports. All rights reserved. Not affiliated with Garena. Garena Free Fire India is a trademark of its owner.</p></div>';
+      '<p class="ie-ft-cp">© ' + Y + ' Indian Elite. All rights reserved. Not affiliated with Garena. Garena Free Fire India is a trademark of its owner.</p></div>';
     d.body.appendChild(f);
   }
   var PH = /(\+91[\s-]?\d{5}[\s-]?\d{5})|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;

@@ -1,4 +1,4 @@
-# Indian Elite Update 2 — Free Fire tournament site
+# Indian Elite — Free Fire tournament site
 
 Static multi-page site (built from `src/` into `site/`) + Supabase (database, auth, storage) + one small deploy API. Hosted on Vercel (or Netlify). Owner / admin email: **indianelite08@gmail.com**.
 

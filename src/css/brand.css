@@ -1,0 +1,16 @@
+/* Brand theme: black base, red actions, gold highlights, silver lines, white text, green for live/success. Loaded last. Logo untouched. */
+html:root:root:root{--ac:#ff0000!important;--ach:#ff0000!important;--ac2:#d4af37!important;--ac2h:#d4af37!important;--acr:255,0,0!important;--silver:#c7ccd1!important;--gr:#12b76a!important;--ok:#12b76a!important;--ie-grn:#12b76a!important;--bg:#050505!important;--tx:#ffffff!important;--mut:#c7ccd1!important;--ln:rgba(199,204,209,.2)!important;--v99-line:rgba(199,204,209,.18)!important;--ie-grad:linear-gradient(120deg,#d4af37,#f1d77a)!important}
+/* red = main action */
+html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:#ff0000!important;color:#fff!important}
+/* silver = secondary buttons and card edges */
+html:root:root body .btn.o{border:1px solid #c7ccd1!important;color:#fff!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc){border-color:rgba(199,204,209,.22)!important}
+/* gold = headline accent, numbers, prices, section labels */
+html:root:root body #a h1 .ot{background:linear-gradient(100deg,#d4af37,#f6e3a1,#d4af37)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:root:root body :is(.kk,.kick,#a .hm b,.st b,.pr b,.shp-pr){color:#d4af37!important;-webkit-text-fill-color:#d4af37}
+/* gold to silver hairline under the header */
+html:root:root body :is(header#hd,header.bh){border-bottom:1px solid #d4af37!important;box-shadow:0 2px 0 rgba(199,204,209,.5)!important}
+html:root:root body footer{background:#050505!important;border-top:1px solid #d4af37!important}
+/* green = live, open, approved */
+html:root:root body :is(.ch.live,.ch.open,.pill.live,.pill.approved){background:#12b76a!important;border-color:#12b76a!important;color:#04150d!important}
+::selection{background:#d4af37;color:#050505}

@@ -4,7 +4,7 @@ html body :is(.btn,button){transition:background-color .15s ease,opacity .15s ea
 html body :is(.btn,button):hover{filter:none!important;transform:none!important;box-shadow:none!important}
 html body :is(.btn.o,.nv,button:not([class])):hover{background-color:rgba(255,255,255,.08)!important}
 html body :is(.btn:not(.o),.bf-primary,button[type=submit]):hover{opacity:.88}
-html body .rv{opacity:1!important;transform:none!important}
+html body .rv{opacity:1;transform:none}html body.rv-ready .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .75s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}html body.rv-ready .rv.in,html body .rv.in{opacity:1;transform:none}
 .ie-rise{animation:ie-rise .4s cubic-bezier(.22,1,.36,1) backwards}
 .ie-fade{animation:ie-fade .4s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes ie-rise{from{opacity:0;translate:0 12px;filter:blur(6px)}}
