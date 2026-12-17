@@ -26,7 +26,7 @@ html.ie-standalone [data-install],html.ie-standalone #inst{display:none!importan
 .ie-a2-bar div{flex:1;min-width:0;line-height:1.25}
 .ie-a2-bar b{display:block;font-size:14px}
 .ie-a2-bar small{display:block;font-size:12px;color:#acacac}
-.ie-a2-add{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:800 14px/1 inherit;background:linear-gradient(135deg,#ff0000,#ff0000);color:#fff;cursor:pointer}
+.ie-a2-add{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:800 14px/1 inherit;background:linear-gradient(135deg,#F0233C,#F0233C);color:#F3F5FA;cursor:pointer}
 .ie-a2-no{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#acacac;font-size:24px;line-height:1;cursor:pointer}
 
 /* ---- Add to home screen: how-to sheet ---- */
@@ -34,13 +34,13 @@ html.ie-standalone [data-install],html.ie-standalone #inst{display:none!importan
 .ie-a2-ov.on{opacity:1}
 .ie-a2-sh{position:relative;width:min(480px,100%);max-height:92dvh;overflow:auto;padding:26px 22px calc(22px + var(--sab));border-radius:28px 28px 0 0;background:#0a0a0a;color:#f4e0e0;border:1px solid rgba(255,255,255,.1);border-bottom:0;text-align:center;transform:translateY(40px);transition:transform .4s cubic-bezier(.22,1.1,.36,1)}
 .ie-a2-ov.on .ie-a2-sh{transform:none}
-.ie-a2-sh img{border-radius:16px;box-shadow:0 10px 30px -8px rgba(255,0,0,.5)}
+.ie-a2-sh img{border-radius:16px;box-shadow:0 10px 30px -8px rgba(240,35,60,.5)}
 .ie-a2-sh h2{margin:12px 0 4px;font-size:21px;line-height:1.2}
 .ie-a2-sh p{margin:0 0 14px;color:#acacac;font-size:14px}
 .ie-a2-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:#f4e0e0;font-size:24px;cursor:pointer}
 .ie-a2-steps{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:10px}
 .ie-a2-steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.35}
-.ie-a2-steps li i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,0,0,.16);color:#fc8080;font-style:normal;font-size:20px}
+.ie-a2-steps li i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(240,35,60,.16);color:#fc8080;font-style:normal;font-size:20px}
 .ie-a2-note{font-size:13px!important;padding:10px 12px;border-radius:12px;background:rgba(252,128,128,.1);text-align:left}
-.ie-a2-ok{width:100%;min-height:50px;border:0;border-radius:999px;font:800 16px/1 inherit;background:linear-gradient(135deg,#ff0000,#ff0000);color:#fff;cursor:pointer}
+.ie-a2-ok{width:100%;min-height:50px;border:0;border-radius:999px;font:800 16px/1 inherit;background:linear-gradient(135deg,#F0233C,#F0233C);color:#F3F5FA;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ie-a2-bar,.ie-a2-ov,.ie-a2-sh{transition:none}}

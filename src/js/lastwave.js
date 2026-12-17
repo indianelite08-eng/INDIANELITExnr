@@ -156,7 +156,7 @@
   }
 
   /* ============ 3. wavy scroll progress ============ */
-  var cv, cx, W = 0, H = 14, DPR = 1, amp = 0, ampT = 0, phase = 0, prog = 0, shown = 0, raf = 0, lastScroll = 0, colA = "#ff0000", colB = "#fc8080";
+  var cv, cx, W = 0, H = 14, DPR = 1, amp = 0, ampT = 0, phase = 0, prog = 0, shown = 0, raf = 0, lastScroll = 0, colA = "#F0233C", colB = "#fc8080";
   function readColors() {
     try {
       var cs = getComputedStyle(R);

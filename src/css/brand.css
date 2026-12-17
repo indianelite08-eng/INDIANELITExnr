@@ -1,26 +1,26 @@
 /* Brand theme: black base, red actions, gold highlights, silver lines, white text, green for live/success. Loaded last. Logo untouched. */
-html:root:root:root{--ac:#ff0000!important;--ach:#ff0000!important;--ac2:#d4af37!important;--ac2h:#d4af37!important;--acr:255,0,0!important;--silver:#c7ccd1!important;--gr:#12b76a!important;--ok:#12b76a!important;--ie-grn:#12b76a!important;--bg:#050505!important;--tx:#ffffff!important;--mut:#c7ccd1!important;--ln:rgba(199,204,209,.2)!important;--v99-line:rgba(199,204,209,.18)!important;--ie-grad:linear-gradient(120deg,#d4af37,#f1d77a)!important}
+html:root:root:root{--ac:#F0233C!important;--ach:#F0233C!important;--ac2:#F5C451!important;--ac2h:#F5C451!important;--acr:240,35,60!important;--silver:#A9B2C7!important;--gr:#1FC77E!important;--ok:#1FC77E!important;--ie-grn:#1FC77E!important;--bg:#070A12!important;--tx:#F3F5FA!important;--mut:#A9B2C7!important;--ln:rgba(169,178,199,.2)!important;--v99-line:rgba(169,178,199,.18)!important;--ie-grad:linear-gradient(120deg,#F5C451,#FFE09A)!important}
 /* red = main action */
-html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:#ff0000!important;color:#fff!important}
+html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:#F0233C!important;color:#F3F5FA!important}
 /* silver = secondary buttons and card edges */
-html:root:root body .btn.o{border:1px solid #c7ccd1!important;color:#fff!important}
-html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc){border-color:rgba(199,204,209,.22)!important}
+html:root:root body .btn.o{border:1px solid #A9B2C7!important;color:#F3F5FA!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc){border-color:rgba(169,178,199,.22)!important}
 /* gold = headline accent, numbers, prices, section labels */
-html:root:root body #a h1 .ot{background:linear-gradient(100deg,#d4af37,#f6e3a1,#d4af37)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
-html:root:root body :is(.kk,.kick,#a .hm b,.st b,.pr b,.shp-pr){color:#d4af37!important;-webkit-text-fill-color:#d4af37}
+html:root:root body #a h1 .ot{background:linear-gradient(100deg,#F5C451,#FFE09A,#F5C451)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:root:root body :is(.kk,.kick,#a .hm b,.st b,.pr b,.shp-pr){color:#F5C451!important;-webkit-text-fill-color:#F5C451}
 /* gold to silver hairline under the header */
-html:root:root body :is(header#hd,header.bh){border-bottom:1px solid #d4af37!important;box-shadow:0 2px 0 rgba(199,204,209,.5)!important}
-html:root:root body footer{background:#050505!important;border-top:1px solid #d4af37!important}
+html:root:root body :is(header#hd,header.bh){border-bottom:1px solid #F5C451!important;box-shadow:0 2px 0 rgba(169,178,199,.5)!important}
+html:root:root body footer{background:#070A12!important;border-top:1px solid #F5C451!important}
 /* green = live, open, approved */
-html:root:root body :is(.ch.live,.ch.open,.pill.live,.pill.approved){background:#12b76a!important;border-color:#12b76a!important;color:#04150d!important}
-::selection{background:#d4af37;color:#050505}
+html:root:root body :is(.ch.live,.ch.open,.pill.live,.pill.approved){background:#1FC77E!important;border-color:#1FC77E!important;color:#04150d!important}
+::selection{background:#F5C451;color:#070A12}
 /* black and charcoal backgrounds; red and green are accents only */
 :root{color-scheme:dark}
-html:root:root:root body{background:#050505!important}
-html:root:root:root body main>section:nth-of-type(even){background:#121214!important}
-html:root:root:root body main>section:nth-of-type(odd){background:#050505!important}
+html:root:root:root body{background:#070A12!important}
+html:root:root:root body main>section:nth-of-type(even){background:#0E1322!important}
+html:root:root:root body main>section:nth-of-type(odd){background:#070A12!important}
 /* Menu button stays on the right; the drop-down opens in the centre */
-html:root:root:root body #ie-lm{background:#ff0000!important;color:#fff!important}
+html:root:root:root body #ie-lm{background:#F0233C!important;color:#F3F5FA!important}
 html:root:root:root body .ie-dd-p{position:fixed!important;left:50%!important;right:auto!important;top:68px!important;translate:-50% 0}
 html:root:root:root body #m2{left:50%!important;right:auto!important;translate:-50% 0;margin:0!important;width:min(720px,calc(100vw - 24px))!important;transform-origin:50% 0!important}
 /* keep the tryouts banner below the headline text */
@@ -29,8 +29,30 @@ html:root:root:root body #a.bx{flex-wrap:wrap}
 /* esports styling */
 html:root:root body main :is(h1,h2,h3){text-transform:uppercase!important;font-family:"Chakra Petch",Inter,sans-serif!important;letter-spacing:.01em!important}
 html:root:root body main h2{font-style:italic!important}
-html:root:root body main h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;background:linear-gradient(90deg,#ff0000 0 55%,#d4af37 55% 80%,#c7ccd1 80%);transform:skewX(-30deg)}
-html:root:root:root body #a.bx{background:linear-gradient(115deg,transparent 0 58%,rgba(212,175,55,.1) 58% 72%,transparent 72% 74%,rgba(199,204,209,.08) 74% 76%,transparent 76%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),#050505!important}
-html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*){clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:0!important;border-top:3px solid #d4af37!important;transition:transform .2s ease}
+html:root:root body main h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;background:linear-gradient(90deg,#F0233C 0 55%,#F5C451 55% 80%,#A9B2C7 80%);transform:skewX(-30deg)}
+html:root:root:root body #a.bx{background:linear-gradient(115deg,transparent 0 58%,rgba(245,196,81,.1) 58% 72%,transparent 72% 74%,rgba(169,178,199,.08) 74% 76%,transparent 76%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),#070A12!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*){clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:0!important;border-top:3px solid #F5C451!important;transition:transform .2s ease}
 html:root:root body :is(a,button).btn{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-@media (hover:hover){html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*):hover{transform:translateY(-4px);border-top-color:#ff0000!important}}
+@media (hover:hover){html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*):hover{transform:translateY(-4px);border-top-color:#F0233C!important}}
+/* next tournament block */
+html body .nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:12px;padding:16px 22px;background:#0E1322;color:#F3F5FA;border-left:6px solid #F0233C;border-bottom:2px solid #F5C451}
+html body .nx .nx-tag{display:block;color:#F5C451;text-transform:uppercase;letter-spacing:.12em}
+html body .nx .nx-name{display:block;font:italic 700 24px/1.2 "Chakra Petch",Inter,sans-serif;text-transform:uppercase}
+html body .nx .nx-facts{display:flex;flex-wrap:wrap;gap:12px 26px;color:#A9B2C7;font-size:12px;text-transform:uppercase}
+html body .nx .nx-facts b{display:block;color:#F3F5FA;font-size:18px}
+html body .nx .nx-go{background:#F0233C;color:#F3F5FA;padding:13px 24px;font-weight:700;text-transform:uppercase;text-decoration:none}
+html body .nx{position:relative;z-index:1;margin-top:80px}
+html:root:root:root body .nx+#a{padding-top:16px!important;margin-top:0!important}
+html body .nx-stick{display:none}
+@media (max-width:700px){html body .nx-stick{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:998;background:#F0233C;color:#F3F5FA;text-align:center;padding:14px;font-weight:700;text-transform:uppercase;text-decoration:none;border:1px solid #F5C451;box-shadow:0 8px 24px #000c}
+html body{padding-bottom:76px!important}}
+/* phone: let the offline stream card grow so its buttons are not cut off */
+@media (max-width:700px){html:root:root body .trv:has(.trf){aspect-ratio:auto!important;height:auto!important;padding-top:0!important}html:root:root body .trv>.trf{position:static!important;padding:24px 16px!important}}
+
+/* Live section and its links exist only while a stream is really on */
+html:not(.ie-live) #lv,html:not(.ie-live) a[href="#lv"],html:not(.ie-live) a[href="/#lv"]{display:none!important}
+/* depth and colour */
+html:root:root:root body #a.bx{background:radial-gradient(90% 70% at 85% 0%,rgba(240,35,60,.24),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(76,92,230,.22),transparent 65%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 44px),#070A12!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc){background-image:linear-gradient(160deg,rgba(126,146,255,.09),transparent 55%)!important}
+html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:linear-gradient(135deg,#FF4158,#D9102F)!important;box-shadow:0 8px 22px -10px rgba(240,35,60,.85)}
+html:root:root body main h2::after{background:linear-gradient(90deg,#FF9933 0 33%,#F3F5FA 33% 66%,#1FC77E 66%)}

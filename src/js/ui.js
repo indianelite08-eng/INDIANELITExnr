@@ -137,3 +137,17 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else ini
 })();
 
 /* keep the music playing while moving around: with a song on, pages open in a frame above this one, so this page (and its player) never unloads */
+
+/* Show the Live section only when a stream with a working link is on */
+(function(){
+var KEYS=["ie_streams","ie_tourneys","ie_live"],root=document.documentElement;
+function ok(u){return/(youtu\.be\/|youtube\.com\/|kick\.com\/)\S+/i.test(String(u||""))}
+function arr(v){try{var a=JSON.parse(v);return Array.isArray(a)?a:[]}catch(e){return[]}}
+function paint(get){root.classList.toggle("ie-live",ok(get("ie_live"))||arr(get("ie_streams")).some(function(x){return x.s==="live"&&ok(x.url)})||arr(get("ie_tourneys")).some(function(x){return x.s==="live"&&ok(x.yt)}))}
+function local(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function check(){fetch("https://zmtpzdnwzqoswwvgbdbu.supabase.co/rest/v1/site_data?select=key,value&key=in.("+KEYS.join(",")+")",{headers:{apikey:"sb_publishable_vVlYfTX00L0t7ciay8BoCg_LUwIK0w5"}}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(rows){var m={};rows.forEach(function(r){m[r.key]=r.value});paint(function(k){return m[k]})}).catch(function(){paint(local)})}
+paint(local);check();
+addEventListener("storage",function(){paint(local)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+setInterval(function(){if(!document.hidden)check()},60000);
+})();

@@ -64,7 +64,7 @@ function paintStrip(){
  else if(up){var d=new Date(up.start)-Date.now(),cd="";if(up.start&&!isNaN(d)&&d>0)cd=" · in "+(d>864e5?Math.floor(d/864e5)+"d "+Math.floor(d%864e5/36e5)+"h":Math.floor(d/36e5)+"h "+Math.floor(d%36e5/6e4)+"m");sp.textContent="Next · "+up.n+cd;strip.classList.add("on","up")}}
 
 /* ---- theme swatches ---- */
-var TH=[["dark","Dark Tech","#ff0000"]];
+var TH=[["dark","Dark Tech","#F0233C"]];
 var sw=$("mx-sw");
 function paintSw(){var cur=(window.ieTheme&&ieTheme.get&&ieTheme.get())||"dark";sw.innerHTML="";TH.forEach(function(t){var b=document.createElement("button");b.type="button";b.title=t[1];b.setAttribute("aria-label","Theme: "+t[1]);b.style.background=t[2];if(cur===t[0])b.className="on";b.addEventListener("click",function(){if(window.ieTheme)ieTheme.set(t[0],false);paintSw()});sw.appendChild(b)})}
 

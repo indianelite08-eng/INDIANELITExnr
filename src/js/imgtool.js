@@ -15,14 +15,14 @@
 
   var css = document.createElement("style");
   css.textContent = ".iet{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px;font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif}" +
-    ".iet *{box-sizing:border-box}.iet-b{background:#0b0b0b;color:#f4f4f4;border:1px solid #424242;border-radius:14px;width:min(760px,100%);max-height:96vh;overflow:auto;padding:16px}" +
-    ".iet h3{margin:0 0 4px;font-size:18px;color:#ff0000}.iet small{color:#a5a5a5}.iet-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:640px){.iet-g{grid-template-columns:1fr}}" +
+    ".iet *{box-sizing:border-box}.iet-b{background:#0E1322;color:#f4f4f4;border:1px solid #424242;border-radius:14px;width:min(760px,100%);max-height:96vh;overflow:auto;padding:16px}" +
+    ".iet h3{margin:0 0 4px;font-size:18px;color:#F0233C}.iet small{color:#a5a5a5}.iet-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media(max-width:640px){.iet-g{grid-template-columns:1fr}}" +
     ".iet-p{background:#0f0f0f;border:1px solid #181818;border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:200px;padding:8px;background-image:linear-gradient(45deg,#222 25%,transparent 25%,transparent 75%,#222 75%),linear-gradient(45deg,#222 25%,transparent 25%,transparent 75%,#222 75%);background-size:16px 16px;background-position:0 0,8px 8px}" +
     ".iet-p canvas{max-width:100%;max-height:300px}.iet label{display:block;margin:8px 0 3px;color:#d6d6d6;font-weight:600;font-size:13px}" +
     ".iet select,.iet input[type=number]{width:100%;background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:8px;padding:8px;font:inherit}.iet input[type=range]{width:100%}" +
-    ".iet-r{display:flex;gap:6px;flex-wrap:wrap}.iet-c{background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}.iet-c.on{background:#ff0000;border-color:#ff0000;color:#111}" +
-    ".iet-bt{background:#ff0000;color:#111;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer}.iet-bt.o{background:transparent;color:#fff;border:1px solid #565656}" +
-    ".iet-i{margin-top:8px;padding:8px 10px;border-radius:8px;background:#121212;color:#ff0000;font-weight:600}.iet-w{display:flex;gap:8px;align-items:center}";
+    ".iet-r{display:flex;gap:6px;flex-wrap:wrap}.iet-c{background:#0f0f0f;color:#fff;border:1px solid #424242;border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}.iet-c.on{background:#F0233C;border-color:#F0233C;color:#111}" +
+    ".iet-bt{background:#F0233C;color:#111;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer}.iet-bt.o{background:transparent;color:#fff;border:1px solid #565656}" +
+    ".iet-i{margin-top:8px;padding:8px 10px;border-radius:8px;background:#121212;color:#F0233C;font-weight:600}.iet-w{display:flex;gap:8px;align-items:center}";
   document.head.appendChild(css);
 
   function load(file) {
@@ -85,7 +85,7 @@
         '<label>How to fit the picture</label><select data-mode><option value="keep">Keep the whole picture (never cuts)</option><option value="pad">Exact size, add empty space around (never cuts)</option><option value="crop">Exact size, crop to fill (you choose what is cut)</option></select>' +
         '<div data-keep><label>Longest side (pixels)</label><div class="iet-r" data-sides></div></div>' +
         '<div data-wh><label>Width × Height (pixels)</label><div class="iet-w"><input type="number" min="16" max="8000" data-w> <b>×</b> <input type="number" min="16" max="8000" data-h></div><label class="iet-w" style="font-weight:400"><input type="checkbox" data-lock> Keep proportions</label></div>' +
-        '<div data-bgbox><label>Empty space colour</label><select data-bg><option value="transparent">Transparent (PNG)</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="#060606">Near black</option><option value="#ff0000">Orange</option></select></div>' +
+        '<div data-bgbox><label>Empty space colour</label><select data-bg><option value="transparent">Transparent (PNG)</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="#060606">Near black</option><option value="#F0233C">Orange</option></select></div>' +
         '<div data-cropbox><label>Crop position: left–right</label><input type="range" min="0" max="100" data-cx><label>Crop position: top–bottom</label><input type="range" min="0" max="100" data-cy></div>' +
         '<label>Save as</label><select data-fmt><option value="keep">Same as original</option><option value="image/jpeg">JPEG (smaller)</option><option value="image/png">PNG (sharp, transparent)</option><option value="image/webp">WebP (smallest)</option></select>' +
         '<div data-qbox><label>Quality: <b data-qv></b>%</label><input type="range" min="30" max="100" data-q></div>' +
@@ -187,10 +187,10 @@
     function note() {
       if (!auto) return;
       var b = document.createElement("div");
-      b.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#0b0b0b;color:#fff;border:1px solid #ff0000;border-radius:12px;padding:10px 14px;font:14px system-ui,sans-serif;display:flex;gap:10px;align-items:center;max-width:94vw";
+      b.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#0E1322;color:#fff;border:1px solid #F0233C;border-radius:12px;padding:10px 14px;font:14px system-ui,sans-serif;display:flex;gap:10px;align-items:center;max-width:94vw";
       var t = out.map(function (f, k) { return (files[k] ? kbs(files[k].size) : "") + " → " + kbs(f.size) }).slice(0, 3).join(", ");
       b.innerHTML = "<span>Picture adjusted automatically (" + t + ")</span>";
-      var c = document.createElement("button"); c.type = "button"; c.textContent = "Ask me each time"; c.style.cssText = "background:#ff0000;color:#111;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer";
+      var c = document.createElement("button"); c.type = "button"; c.textContent = "Ask me each time"; c.style.cssText = "background:#F0233C;color:#111;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer";
       c.onclick = function () { D.auto = 0; save(); b.innerHTML = "<span>OK. Next picture will open the resize window.</span>"; setTimeout(function () { b.remove() }, 2500) };
       b.appendChild(c); document.body.appendChild(b); setTimeout(function () { b.remove() }, 6000);
     }

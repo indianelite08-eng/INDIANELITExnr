@@ -6,7 +6,7 @@
 .dk-kpi.hot{border-color:#fc8080}.dk-kpi.hot b{color:#fc8080}
 .dk-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.dk-tabs::-webkit-scrollbar{display:none}
 .dk-tabs button{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;color:inherit;font:600 13px system-ui;cursor:pointer}
-.dk-tabs button.on{background:linear-gradient(120deg,#ff0000,#fc8080);color:#090909;border-color:transparent}
+.dk-tabs button.on{background:linear-gradient(120deg,#F0233C,#fc8080);color:#090909;border-color:transparent}
 .dk-tabs i{font-style:normal;font-size:11px;margin-left:4px;padding:1px 7px;border-radius:99px;background:rgba(0,0,0,.25)}
 .dk-bar{align-items:center;gap:10px;margin-bottom:8px}.dk-bar input{flex:1;min-width:200px;min-height:42px}
 .dk-keys kbd{padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.3);font:11px ui-monospace,monospace}
@@ -20,7 +20,7 @@
 .dk-r{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.dk-r span{padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);font-size:12.5px}.dk-r code{font-size:12px}
 .dk-a{gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}.dk-a input{flex:1;min-width:160px;min-height:42px}.dk-a .btn{min-height:42px}
 .btn.danger{color:#ff8080;border-color:rgba(255,128,128,.45)}
-.dk-warn{margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(255,0,0,.14);color:#ffabab;font-size:13px}
+.dk-warn{margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(240,35,60,.14);color:#ffabab;font-size:13px}
 .dk-note{background:rgba(252,128,128,.12);border:1px solid rgba(252,128,128,.4);margin-bottom:10px}
 .dk-empty{text-align:center;padding:30px}
 .dk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}

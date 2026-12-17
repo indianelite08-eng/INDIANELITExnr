@@ -168,7 +168,8 @@
    "layout.css",
    "speed.css",
    "motion2.css",
-   "brand.css"
+   "brand.css",
+   "zone.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -469,6 +470,8 @@
   "elite-island.js",
   "install.js",
   "reveal.js",
-  "reveal.js"
+  "reveal.js",
+  "next.js",
+  "zone.js"
  ]
 }

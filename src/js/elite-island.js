@@ -379,12 +379,7 @@
 
   /* ---- smaller pictures on phones: big images load a 560px copy when the screen is narrow ---- */
   var SM = ["/img/p-f6f89a46dc", "/img/p-95231e6217", "/img/p-c6bbff9bc3", "/img/p-9a139f6735", "/img-webp/p-402a3cdd2c", "/img-webp/p-94cdb7d391", "/img-webp/p-be55dc5f88", "/img-webp/p-e34a187422", "/img-webp/p-d06e70aa3f", "/img-webp/p-31870aea24", "/img-webp/p-8fadd98c69"];
-  function shrinkImgs(root) {
-    if (innerWidth > 560) return;
-    [].forEach.call((root || d).querySelectorAll('img[src]'), function (im) {
-      var m = /^(\/img(?:-webp)?\/p-[\w]+)\.webp(\?.*)?$/.exec(im.getAttribute('src') || ''); if (m && SM.indexOf(m[1]) > -1) im.setAttribute('src', m[1] + '-sm.webp' + (m[2] || ''));
-    });
-  }
+  function shrinkImgs(root) { /* disabled: no -sm.webp files are shipped */ }
 
 
   /* =============================== boot =============================== */
