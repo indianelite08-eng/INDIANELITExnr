@@ -14,3 +14,23 @@ html:root:root body footer{background:#050505!important;border-top:1px solid #d4
 /* green = live, open, approved */
 html:root:root body :is(.ch.live,.ch.open,.pill.live,.pill.approved){background:#12b76a!important;border-color:#12b76a!important;color:#04150d!important}
 ::selection{background:#d4af37;color:#050505}
+/* black and charcoal backgrounds; red and green are accents only */
+:root{color-scheme:dark}
+html:root:root:root body{background:#050505!important}
+html:root:root:root body main>section:nth-of-type(even){background:#121214!important}
+html:root:root:root body main>section:nth-of-type(odd){background:#050505!important}
+/* Menu button stays on the right; the drop-down opens in the centre */
+html:root:root:root body #ie-lm{background:#ff0000!important;color:#fff!important}
+html:root:root:root body .ie-dd-p{position:fixed!important;left:50%!important;right:auto!important;top:68px!important;translate:-50% 0}
+html:root:root:root body #m2{left:50%!important;right:auto!important;translate:-50% 0;margin:0!important;width:min(720px,calc(100vw - 24px))!important;transform-origin:50% 0!important}
+/* keep the tryouts banner below the headline text */
+html:root:root:root body #a.bx .bx-third{position:relative!important;left:auto;right:auto;bottom:auto;flex-basis:100%;width:calc(100% - 32px);margin:16px}
+html:root:root:root body #a.bx{flex-wrap:wrap}
+/* esports styling */
+html:root:root body main :is(h1,h2,h3){text-transform:uppercase!important;font-family:"Chakra Petch",Inter,sans-serif!important;letter-spacing:.01em!important}
+html:root:root body main h2{font-style:italic!important}
+html:root:root body main h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;background:linear-gradient(90deg,#ff0000 0 55%,#d4af37 55% 80%,#c7ccd1 80%);transform:skewX(-30deg)}
+html:root:root:root body #a.bx{background:linear-gradient(115deg,transparent 0 58%,rgba(212,175,55,.1) 58% 72%,transparent 72% 74%,rgba(199,204,209,.08) 74% 76%,transparent 76%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),#050505!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*){clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:0!important;border-top:3px solid #d4af37!important;transition:transform .2s ease}
+html:root:root body :is(a,button).btn{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+@media (hover:hover){html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*):hover{transform:translateY(-4px);border-top-color:#ff0000!important}}

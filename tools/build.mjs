@@ -41,7 +41,7 @@ for (const [page, parts] of Object.entries(manifest.css)) {
   let n = 0;
   cssLinks[page] = [];
   for (const r of runs) {
-    const css = r.parts.map(p => fs.readFileSync(path.join(SRC, 'css', p), 'utf8')).join('\n');
+    const css = r.parts.map(p => { const c = fs.readFileSync(path.join(SRC, 'css', p), 'utf8'); return c; }).join('\n');
     const key = crypto.createHash('sha1').update(css).digest('hex');
     let name = byContent.get(key);
     if (!name) {
