@@ -264,31 +264,3 @@
 
   Q.PANES.desk = pDesk; Q.PANES.media = pMedia; Q.PANES.subs = pSubs; Q.PANES.bkp = pBkp;
 })();
-
-/* Match day panel on the Today screen: go live, end live, registration switch, announcement */
-(function(){
-var Q=window.__hq;if(!Q||!Q.PANES.dash)return;
-var $=Q.$,esc=Q.esc,D=Q.D,base=Q.PANES.dash;
-function ok(u){return/(youtu\.be\/|youtube\.com\/|kick\.com\/)\S+/i.test(String(u||""))}
-function onAir(){var a=(D.ie_streams||[]).filter(function(x){return x.s==="live"&&ok(x.url)}).map(function(x){return{n:x.n,u:x.url}});
- (D.ie_tourneys||[]).forEach(function(t){if(t.s==="live"&&ok(t.yt))a.push({n:t.n,u:t.yt})});if(ok(D.ie_live))a.push({n:"Main stream",u:D.ie_live});return a}
-function panel(){
- var el=$("p-dash");if(!el||!Array.isArray(D.ie_streams)||!Array.isArray(D.ie_tourneys))return;
- var old=$("md-day");if(old)old.remove();
- var a=onAir(),open=(D.ie_ctl||{}).regOpen!==false,c=document.createElement("div");c.id="md-day";c.className="card";
- c.style.borderTop="3px solid "+(a.length?"#1FC77E":"#F5C451");
- c.innerHTML='<h3>Match day</h3><p class="muted" style="margin:6px 0 10px">'+(a.length?"On air: <b>"+esc(a[0].n)+"</b>. Visitors can see the Live section.":"Nothing is live. The Live section is hidden from visitors.")+'</p>'+
- '<div class="row" style="flex-wrap:wrap;gap:8px"><input id="md-n" placeholder="Match title" maxlength="60" aria-label="Match title"><input id="md-u" type="url" placeholder="YouTube or Kick link" aria-label="Stream link"><button type="button" class="btn" id="md-go">Go live</button>'+
- (a.length?'<button type="button" class="btn o" id="md-end">End live</button><button type="button" class="btn o" id="md-copy">Copy announcement</button>':"")+
- '<button type="button" class="btn o" id="md-reg">'+(open?"Close registration":"Open registration")+'</button></div>';
- el.insertBefore(c,el.children[1]||null);
- $("md-go").onclick=function(){var u=$("md-u").value.trim();if(!ok(u)){Q.toast("Paste a YouTube or Kick link first.",1);return}
-  D.ie_streams.unshift({id:"s_"+Date.now().toString(36),s:"live",n:$("md-n").value.trim()||"Indian Elite live",url:u});Q.save(["ie_streams"],"You are live.");Q.PANES.dash()};
- if(a.length){
-  $("md-end").onclick=function(){if(!confirm("End every live stream?"))return;D.ie_streams.forEach(function(x){if(x.s==="live")x.s="past"});D.ie_tourneys.forEach(function(t){if(t.s==="live")t.yt=""});D.ie_live="";Q.save(["ie_streams","ie_tourneys","ie_live"],"Live ended.");Q.PANES.dash()};
-  $("md-copy").onclick=function(){navigator.clipboard.writeText("Indian Elite is LIVE: "+a[0].n+"\nWatch: "+a[0].u).then(function(){Q.toast("Announcement copied.")},function(){Q.toast("Could not copy.",1)})}}
- $("md-reg").onclick=function(){D.ie_ctl=D.ie_ctl||{};D.ie_ctl.regOpen=!open;Q.save(["ie_ctl"],open?"Registration closed.":"Registration opened.");Q.PANES.dash()};
-}
-Q.PANES.dash=function(){base();panel()};
-if($("p-dash")&&$("p-dash").children.length)panel();
-})();

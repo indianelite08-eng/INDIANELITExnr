@@ -328,7 +328,7 @@
   }
 
   /* ---------- wavy seekbar (three rolling waves, ported from the LastWave app's WavyProgressTrack) ---------- */
-  var cx = wave.getContext("2d"), DPR = 1, W = 0, H = 56, raf = 0, last = 0, clock = 0, amp = [13, 10, 7.5], ampNow = [1.2, 1.2, 1.2], colA = "#F0233C", colB = "#fc8080";
+  var cx = wave.getContext("2d"), DPR = 1, W = 0, H = 56, raf = 0, last = 0, clock = 0, amp = [13, 10, 7.5], ampNow = [1.2, 1.2, 1.2], colA = "#ff0000", colB = "#fc8080";
   function readColors() { try { var cs = getComputedStyle(R); colA = (cs.getPropertyValue("--ac") || colA).trim() || colA; colB = (cs.getPropertyValue("--ac2") || colB).trim() || colB; } catch (e) {} }
   function size() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -337,7 +337,7 @@
   function smoother(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
   function rgba(hex, a) {
     var m = String(hex).trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
-    if (!m) return "rgba(240,35,60," + a + ")";
+    if (!m) return "rgba(255,0,0," + a + ")";
     var h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1], n = parseInt(h, 16);
     return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
   }

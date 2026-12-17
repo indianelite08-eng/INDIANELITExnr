@@ -168,8 +168,7 @@
    "layout.css",
    "speed.css",
    "motion2.css",
-   "brand.css",
-   "zone.css"
+   "brand.css"
   ],
   "privacy": [
    "privacy.01.css",
@@ -471,7 +470,6 @@
   "install.js",
   "reveal.js",
   "reveal.js",
-  "next.js",
-  "zone.js"
+  "next.js"
  ]
 }

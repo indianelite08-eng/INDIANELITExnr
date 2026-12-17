@@ -4,13 +4,13 @@ Static multi-page site in `site/`, built from `src/` (CSS/JS) plus Supabase. Hos
 Owner email: **indianelite08@gmail.com**. Branding is **INDIAN ELITE** only.
 
 ## Palette
-- Red `#F0233C` — primary actions.
-- Gold `#F5C451` — accent only (headlines, labels, prices, hairlines).
-- Dark `#070A12` / `#0E1322` — surfaces.
-- Warm white `#F3F5FA` — text.
+- Red `#FF0000` — primary actions.
+- Gold `#EED59A` — accent only (headlines, labels, prices, hairlines).
+- Dark `#050505` / `#0B0B0B` — surfaces.
+- Warm white `#F5F1E8` — text.
 
 `src/css/brand.css` is loaded last and enforces this palette. `src/js/themes.js` keeps the
-`logo` theme and sets the browser theme colour to `#070A12`.
+`logo` theme and sets the browser theme colour to `#050505`.
 
 ## Edit and build
 - CSS/JS: edit files in `src/`, then run `npm install` (once) and `npm run build`.
