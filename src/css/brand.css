@@ -106,14 +106,8 @@ body[data-pg=squads] main>section:nth-of-type(even),body[data-pg=awards] main>se
 body[data-pg=home] main>section:nth-of-type(even),body[data-pg=tournaments] main>section:nth-of-type(even),body[data-pg=register] main>section:nth-of-type(even){background:#120607!important}
 body[data-pg=shop] main>section:nth-of-type(even),body[data-pg=gallery] main>section:nth-of-type(even){background:#0b0b0b!important}
 
-/* ===== HOME HERO: Deku poster + main squad ===== */
+/* ===== HOME HERO: Deku jersey poster ===== */
 html:root:root body #a.bx .bx-kit{width:clamp(260px,30vw,440px);border:1px solid rgba(199,204,209,.35);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #E10600,0 18px 60px rgba(225,6,0,.35)}
-.bx-squad{flex-basis:100%;margin:8px 16px 0;width:calc(100% - 32px);position:relative;z-index:2}
-.bx-sq-t{margin:0 0 8px;font:700 12px/1 "Chakra Petch",Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C7CCD1}
-.bx-squad ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.bx-squad li{position:relative;border:1px solid rgba(199,204,209,.3);border-radius:10px;overflow:hidden;background:#0b0b0b}
-.bx-squad li:hover{border-color:#E10600}
-.bx-squad img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
-.bx-squad b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;text-align:center;font:700 12px/1 "Chakra Petch",Inter,sans-serif;letter-spacing:.08em;color:#fff;background:linear-gradient(transparent,rgba(5,5,5,.92))}
-.bx-squad>a{display:inline-block;margin-top:8px;color:#F5F1E8;font-weight:700;font-size:13px;text-decoration:underline;text-decoration-color:#E10600}
-@media(max-width:700px){.bx-squad ul{gap:5px}.bx-squad b{font-size:10px;padding:10px 2px 4px}}
+
+/* Home: the hero holds the only Register CTA */
+body[data-pg="home"] .ie-reg,body[data-pg="home"] .nx-stick{display:none!important}

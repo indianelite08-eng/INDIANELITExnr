@@ -186,7 +186,7 @@ function ent(){}
 /* players and founders */
 var MAPS=["Bermuda","Bermuda 2.0","Purgatory","Kalahari","Alpine","NeXTerra","Solara"];function RL(){return(window.ieR?ieR.all():["IGL","Rusher","Sniper","Support","Flanker"]).concat(["Founder"])}
 var DU={IGL:"Calls drops, rotations and final-zone plays.",Rusher:"Opens fights and sets the pace.",Sniper:"Holds long angles and picks off key players.",Support:"Covers teammates, shares utility and revives.",Flanker:"Takes side angles and cuts off rotations.",Founder:"Co-founder of Indian Elite. Builds the team, runs tournaments and guides every squad."};
-var BASE=[{id:"b1",ig:"Ze Deku",real:"Aryan",role:"IGL"},{id:"b3",ig:"Pain",real:"Aditya",role:"Sniper"},{id:"b8",ig:"Rage",real:"",role:"Pro"},{id:"f1",ig:"Dhariya",real:"Dhariya",role:"Founder"},{id:"f2",ig:"Ayush",real:"Ayush",role:"Founder"},{id:"f3",ig:"Md. Jabir",real:"Md. Jabir",role:"Founder"},{id:"f4",ig:"Siddharth",real:"Siddharth",role:"Founder"}];
+var BASE=[{id:"b1",ig:"Ze Deku",real:"Aryan",role:"IGL",ph:"/img/deku.webp"},{id:"b3",ig:"Pain",real:"Aditya",role:"Sniper"},{id:"b8",ig:"Rage",real:"",role:"Pro"},{id:"f1",ig:"Dhariya",real:"Dhariya",role:"Founder"},{id:"f2",ig:"Ayush",real:"Ayush",role:"Founder"},{id:"f3",ig:"Md. Jabir",real:"Md. Jabir",role:"Founder"},{id:"f4",ig:"Siddharth",real:"Siddharth",role:"Founder"}];
 var FL=[["ig","In-game name"],["real","Real name"],["role","Role"],["age","Age"],["city","City"],["jn","Joined team"],["uid","UID"],["dev","Device"],["map","Favourite map"],["wp","Favourite weapon"],["mt","Matches played"],["kd","K/D ratio"],["hs","Headshot %"],["tp","Tournaments played"],["tw","Tournaments won"],["pp","Total prize pool won (₹)"],["bp","Best placement"],["ps","Playstyle",1],["ac","Achievements",1],["ex","Expectation and goals",1],["ig2","Instagram",1]];
 function list(){var c=[];try{c=JSON.parse(lsg("ie_pl_custom")||"[]")}catch(e){}return BASE.concat(c)}
 function det(p){var o={};try{o=JSON.parse(lsg("ie_pl_"+p.id)||"{}")}catch(e){}for(var k in p)if(o[k]==null)o[k]=p[k];return o}
@@ -806,7 +806,7 @@ function readBox(b){var h=b.querySelector(".lh"),pl=h.querySelector(".pill"),m={
 boxes.forEach(function(b){DEF[b.id]=readBox(b)});
 function load(){var o=null;try{o=JSON.parse(lg(KS)||"null")}catch(e){}cur={};boxes.forEach(function(b){cur[b.id]=(o&&o[b.id])?o[b.id]:JSON.parse(JSON.stringify(DEF[b.id]))})}
 function cnt(m){var f=m.slots.filter(function(x){return x.t==="p"}).length;return f+" of "+m.slots.length+" slots filled"}
-function pho(x){return(window.iePl&&x.h)?iePl.photo(x.h):""}
+function pho(x){return x.ph&&/^(\/img\/|https:\/\/|data:image\/)/.test(x.ph)?x.ph:(window.iePl&&x.h)?iePl.photo(x.h):/deku/i.test(x.h||"")?"/img/deku.webp":""}
 function card(x,i,m){var no=("0"+(i+1)).slice(-2),d=(i*.1).toFixed(1)+"s",e='<button class="edbtn pe" type="button" data-pe="'+esc(m.id)+'">✎ Edit</button>';
  if(x.t==="p"){var ini=(x.h||x.nm||"?").trim().charAt(0).toUpperCase(),ph=pho(x),inf='<h3>'+esc(x.h)+'</h3><div class="nm">'+esc(x.nm)+'</div>'+(x.ds?'<div class="ds">'+esc(x.ds)+'</div>':"");
   if(ph)return'<article class="pc bc rv in" data-i="'+esc(ini)+'" style="--d:'+d+'"><img loading="lazy" decoding="async" class="bph" src="'+esc(ph)+'" alt="'+esc(x.h)+'"><span class="bsh"></span><span class="no">'+no+'</span><span class="rl">'+esc(x.r)+'</span><div class="bi">'+inf+'</div>'+e+'</article>';
@@ -1002,7 +1002,7 @@ function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add(
 function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){toast("Copy failed")})}catch(e){toast("Copy failed")}}
 /* 1. ticker with IST clock */
 function ticker(){var m=document.querySelector("main"),b=$("lbn");if(!m||$("ixt"))return;var d=document.createElement("div");d.className="ixt";d.id="ixt";var ph0=document.getElementById("ixt-ph");if(ph0)ph0.remove();d.setAttribute("aria-label","Team news");
- var it=["<b>New</b> IE Pros roster","<b>Tryouts open</b> IE Ultima slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
+ var it=["<b>New</b> IE Pros roster","<b>Tryouts open</b> IE Main Squad slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
  var h=it.map(function(x){return"<span>"+x+"</span>"}).join("");d.innerHTML="<div>"+h+h+"</div>";m.insertBefore(d,b?b.nextSibling:m.firstChild);clk()}
 function clk(){var u=document.querySelectorAll("[data-clk]");if(!u.length)return;var t=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});[].forEach.call(u,function(e){e.textContent=t});}
 setInterval(clk,15000);
@@ -1015,7 +1015,7 @@ var FB=[];
 function readSq(){var r=[];[].forEach.call(document.querySelectorAll("#lu2 .bc,#lu2 .pc:not(.open)"),function(c){var h=c.querySelector("h3"),rl=c.querySelector(".bcr,.rl"),nm=c.querySelector("em,.nm");if(h&&rl)r.push([h.textContent.trim(),nm?nm.textContent.trim():"",rl.textContent.trim()])});return r.length?r:FB}
 function sq2(){var L=$("sq2l");if(!L)return;var r=readSq();L.innerHTML=r.map(function(x,i){return'<div class="sq2r"><em>0'+(i+1)+'</em><div><h4>'+esc(x[0])+'</h4><small>'+esc(x[2])+(x[1]?" · "+esc(x[1]):"")+'</small></div><button type="button" data-cp="'+esc(x[0])+'">Copy IGN</button></div>'}).join("")}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cp]");if(b)copy(b.dataset.cp,"Copied "+b.dataset.cp);var a=e.target.closest&&e.target.closest("#sq2 [data-role]");if(a){var ro=$("ro");if(ro){ro.value=a.dataset.role;ro.dispatchEvent(new Event("change"))}}
- if(e.target.id==="sq2s")share("Indian Elite IE Ultima: "+readSq().map(function(x){return x[0]+" ("+x[2]+")"}).join(", "))});
+ if(e.target.id==="sq2s")share("Indian Elite IE Main Squad: "+readSq().map(function(x){return x[0]+" ("+x[2]+")"}).join(", "))});
 /* 4. role quiz */
 var QS=[["The plane door opens. What are you doing?",["Calling the drop for the whole squad","Picking the hottest building","Scanning for the highest rooftop","Checking everyone has meds and a plan","Eyeing a quiet angle near the edge"]],
 ["The zone is closing and enemies are ahead.",["Give a clear rotation call","Push in first and force the fight","Hold a long angle and wait","Cover the team while they heal","Loop around and hit from behind"]],

@@ -18,7 +18,7 @@ function draw(t){
     if(at>Date.now()){var c=el('span',null,'Starts in'),b=el('b');c.appendChild(b);facts.appendChild(c);
       var tick=function(){var m=Math.max(0,Math.floor((at-Date.now())/60000));b.textContent=Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h '+m%60+'m'};tick();setInterval(tick,30000)}
   }
-  box.appendChild(t&&t.s==='up'?link('/register.html','Register team','nx-go'):link('/tournaments.html','View tournaments','nx-go'));
+  box.appendChild(link('/tournaments.html','View tournaments','nx-go'));
 }
 fetch(SB+'/rest/v1/site_data?key=eq.ie_tourneys&select=value',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -41,4 +41,4 @@ fetch(SB+'/rest/v1/site_data?key=eq.ie_tourneys&select=value',{headers:{apikey:K
 }).catch(function(){draw(null)});
 })();
 // Register button that stays at the bottom of phone screens.
-(function(){if(!document.getElementById('a'))return;var a=document.createElement('a');a.className='nx-stick';a.href='/register.html';a.textContent='Register team';document.body.appendChild(a)})();
+// Sticky Register bar removed: the hero button is the single Register CTA on the home page.
