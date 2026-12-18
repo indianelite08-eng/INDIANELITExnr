@@ -1,7 +1,7 @@
 /* Elite Island - liquid glass notch, inspired by the OpenPixel notch/island look (original CSS, no code copied). Loaded after flame.css.
    A black glass capsule that blurs only what is behind it, a whisper-thin edge shine, a colour wash that follows the music, spring open/close. */
-.ie-notch{--sh-ac:#ff0000;--sh-spring:cubic-bezier(.34,1.45,.5,1);--wash:224,85,47;filter:none}
-.ie-notch[data-m=music]{--wash:240,138,94}
+.ie-notch{--sh-ac:#ff0000;--sh-spring:cubic-bezier(.34,1.45,.5,1);--wash:225,6,0;filter:none}
+.ie-notch[data-m=music]{--wash:199,204,209}
 .ie-notch[data-k=live]{--wash:255,59,48}
 .ie-notch[data-k=mine]{--wash:48,209,88}
 .ie-notch .n-body{border-radius:999px;color:#f4e0e0;
@@ -11,7 +11,7 @@
  transition:width .6s var(--sh-spring),height .6s var(--sh-spring),border-radius .5s var(--sh-spring),box-shadow .35s,transform .3s var(--sh-spring)}
 /* whisper-thin edge shine + a slow colour wash that drifts while music plays */
 .ie-notch .n-body::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.13),transparent 40%);opacity:.7}
-.ie-notch .n-body::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(100deg,transparent 0,rgba(var(--wash),.34) 35%,rgba(122,28,28,.34) 65%,transparent 100%);background-size:220% 100%}
+.ie-notch .n-body::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(100deg,transparent 0,rgba(var(--wash),.34) 35%,rgba(5,5,5,.34) 65%,transparent 100%);background-size:220% 100%}
 .ie-notch[data-m=music] .n-body::after{opacity:1;animation:igWash 7s ease-in-out infinite alternate}
 @keyframes igWash{from{background-position:0 0}to{background-position:100% 0}}
 .ie-notch.open .n-body{border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 70px -14px rgba(0,0,0,.85),0 0 70px -28px rgba(var(--wash),.75)}
@@ -62,12 +62,7 @@ html.ie-lite .ie-notch .n-body,html.no-glass .ie-notch .n-body{-webkit-backdrop-
 .n-x::before{transition:opacity .14s}
 .ie-notch:not(.open) .n-x::before{opacity:0}
 #v99-scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,3,6,.5);transition:opacity .28s ease}
-/* show only when cursor is near (or open/focused). On touch devices keep it visible. */
-@media (hover:hover) and (pointer:fine){
-  .ie-notch .n-body{opacity:0;transform:translateY(-18px) scale(.96);pointer-events:none;transition:opacity .28s ease,transform .42s var(--sh-close),width .42s var(--sh-close),height .42s var(--sh-close),border-radius .42s var(--sh-close),box-shadow .3s}
-  .ie-notch.near .n-body,.ie-notch.open .n-body,.ie-notch.peek .n-body,.ie-notch:focus-within .n-body{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-  .ie-notch.open .n-body{transition:opacity .2s ease,transform .3s var(--sh-spring),width .6s var(--sh-spring),height .6s var(--sh-spring),border-radius .5s var(--sh-spring),box-shadow .35s}
-  /* invisible hover lane so the cursor can "find" it at the top center */
-  .ie-notch::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:min(320px,70vw);height:56px;pointer-events:auto}
-  .ie-notch.open::before,.ie-notch.near::before{pointer-events:none}
-}
+/* Island is ALWAYS visible (desktop and touch): slim black pill, red ring on hover/focus, lifts a little when the cursor is near. */
+.ie-notch .n-body{opacity:1;pointer-events:auto}
+.ie-notch:hover .n-body,.ie-notch.near .n-body{box-shadow:inset 0 0 0 1px rgba(199,204,209,.45),0 0 0 1.5px rgba(225,6,0,.7),0 8px 30px -6px rgba(225,6,0,.5);transform:translateY(1px) scale(1.04)}
+.ie-notch .n-body:focus-visible{outline:2px solid #F5F1E8;outline-offset:3px}

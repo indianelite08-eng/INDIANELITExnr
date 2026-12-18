@@ -3,8 +3,8 @@
    Also here: menu button on the right, Elite Island (see island-glass.css), mobile jersey fix, no "Show details" folds. */
 
 :root,html:root,html:root[data-theme],html:root[data-accent="logo"][data-theme],html:root:root[data-accent="logo"]{
-  --jr-black:#0b0b0a;--jr-char:#2a2c2b;--jr-ash:#3a3d3b;--jr-maroon:#7a1c1c;--jr-blood:#3b0b0b;--jr-flame:#ff0000;--jr-ember:#eed59a;--jr-stripe:#f4e0e0;
-  --ac:#ff0000;--ac2:#eed59a;--ach:#ff0000;--ac2h:#eed59a;--acr:255,0,0;--ie-or:#ff0000;--ie-or2:#eed59a;--ie-saf:#ff0000;
+  --jr-black:#0b0b0a;--jr-char:#2a2c2b;--jr-ash:#3a3d3b;--jr-maroon:#7a1c1c;--jr-blood:#3b0b0b;--jr-flame:#ff0000;--jr-ember:#C7CCD1;--jr-stripe:#f4e0e0;
+  --ac:#ff0000;--ac2:#C7CCD1;--ach:#ff0000;--ac2h:#C7CCD1;--acr:255,0,0;--ie-or:#ff0000;--ie-or2:#C7CCD1;--ie-saf:#ff0000;
   --ie-grad:linear-gradient(120deg,#ff0000,#fc8080);--gt-rgb:255,0,0;--gt2-rgb:122,28,28;--gt3-rgb:244,224,224;
   --gt-bg1:#060606;--gt-bg2:#070404;--gt-acc:#ff0000;--gt-acc2:#fc8080;--bt:#0b0b0a;
 }

@@ -1,5 +1,5 @@
 /* Control Room skin v75: same two looks as the website (Blue default, Default = logo colours), glass cards */
-html:root,html:root[data-accent]{--acr:255,0,0;--ac:#ff0000;--ac2:#eed59a;--bg:#000;--bg2:#0a0a0a;--card:rgba(255,255,255,.045);--tx:#f2f2f2;--mut:#a0a0a0;--ln:rgba(255,255,255,.12);--bt:#080808;--glow:rgba(255,0,0,.22)}
+html:root,html:root[data-accent]{--acr:255,0,0;--ac:#ff0000;--ac2:#C7CCD1;--bg:#000;--bg2:#0a0a0a;--card:rgba(255,255,255,.045);--tx:#f2f2f2;--mut:#a0a0a0;--ln:rgba(255,255,255,.12);--bt:#080808;--glow:rgba(255,0,0,.22)}
 body{background:#000!important;color:var(--tx)}
 .card,.stat,.tw{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--ln)!important}
 .card{border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important}

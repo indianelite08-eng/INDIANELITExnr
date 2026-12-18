@@ -424,7 +424,7 @@ function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Indian 
 function note(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(note._t);note._t=setTimeout(function(){t.classList.remove("on")},3500)}
 /* Discord / Kick buttons everywhere */
 function wireLinks(){[].forEach.call(document.querySelectorAll("[data-dc]"),function(a){var u=lk("dc");a.href=u||"/#support";if(u){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}else{a.removeAttribute("target")}a.onclick=null});
- [].forEach.call(document.querySelectorAll("[data-kc]"),function(a){var u=lk("kick");a.href=u||"/#lv";if(u){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}else{a.removeAttribute("target")}a.onclick=null});
+ [].forEach.call(document.querySelectorAll("[data-kc]"),function(a){var u=lk("kick");a.href=u||"/tournaments.html#live";if(u){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}else{a.removeAttribute("target")}a.onclick=null});
  var w=$("dcw"),id=(LK.dcw||"").replace(/\D/g,"");if(w){var want=id?'<iframe loading="lazy" src="https://discord.com/widget?id='+id+'&theme=dark" title="Discord server" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>':"";if(w.dataset.id!==id){w.dataset.id=id;w.innerHTML=want}}}
 /* video links: YouTube (watch, youtu.be, live, embed, shorts, id, channel UC...) and Kick (channel or video link) */
 function ytId(v){v=String(v||"").trim();var m=v.match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);if(m)return m[1];return/^[A-Za-z0-9_-]{11}$/.test(v)?v:""}
@@ -480,9 +480,9 @@ function renderAll(){showT(curT);showL(curL);wireLinks();tick()}
 function tick(){[].forEach.call(document.querySelectorAll(".cd[data-s]"),function(e){var d=new Date(e.dataset.s)-Date.now();if(isNaN(d)){e.textContent="";return}
  if(d<=0){e.textContent="Starting now";return}var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);e.textContent="Starts in "+D+"d "+H+"h "+M+"m"});stbar()}
 function stbar(){var b=$("stb");if(!b)return;var lv=S.filter(function(x){return x.s==="live"})[0]||T.filter(function(x){return x.s==="live"})[0],h="";
- if(lv){b.className="stb lv";b.href=S.indexOf(lv)>-1?"#lv":"/tournaments.html";h='<span class="dot"></span><b>Live now</b> '+esc(lv.n)}
+ if(lv){b.className="stb lv";b.href="/tournaments.html#live";h='<span class="dot"></span><b>Live now</b> '+esc(lv.n)}
  else{var up=S.concat(T).filter(function(x){return x.s==="up"}).sort(function(a,c){return(new Date(a.start)||9e15)-(new Date(c.start)||9e15)})[0];
-  if(up){b.className="stb";b.href=T.indexOf(up)>-1?"/tournaments.html":"#lv";var d=new Date(up.start)-Date.now(),cd="";if(up.start&&!isNaN(d)&&d>0)cd=" · in "+Math.floor(d/864e5)+"d "+Math.floor(d%864e5/36e5)+"h "+Math.floor(d%36e5/6e4)+"m";h='<b>Next</b> '+esc(up.n)+cd}}
+  if(up){b.className="stb";b.href="/tournaments.html";var d=new Date(up.start)-Date.now(),cd="";if(up.start&&!isNaN(d)&&d>0)cd=" · in "+Math.floor(d/864e5)+"d "+Math.floor(d%864e5/36e5)+"h "+Math.floor(d%36e5/6e4)+"m";h='<b>Next</b> '+esc(up.n)+cd}}
  if(h){b.innerHTML=h;b.hidden=false}else b.hidden=true}
 setInterval(tick,30000);
 $("trt").onclick=function(e){var b=e.target.closest("button");if(b)showT(b.dataset.t)};
@@ -1002,7 +1002,7 @@ function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add(
 function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){toast("Copy failed")})}catch(e){toast("Copy failed")}}
 /* 1. ticker with IST clock */
 function ticker(){var m=document.querySelector("main"),b=$("lbn");if(!m||$("ixt"))return;var d=document.createElement("div");d.className="ixt";d.id="ixt";var ph0=document.getElementById("ixt-ph");if(ph0)ph0.remove();d.setAttribute("aria-label","Team news");
- var it=["<b>New</b> IE Pros roster","<b>Tryouts open</b> Main Roster slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
+ var it=["<b>New</b> IE Pros roster","<b>Tryouts open</b> IE Ultima slots open",(function(){var L=(window.ieTList?window.ieTList():[]),a=L.filter(function(t){return t.s==="live"})[0],u=L.filter(function(t){return t.s==="up"})[0];return a?"<b>Live</b> "+esc(a.n):u?"<b>Next</b> "+esc(u.n):"<b>Ended</b> Thanks for watching. Next tournament soon"})(),"#BornToDominate","<b>IST</b> <u data-clk></u>"];
  var h=it.map(function(x){return"<span>"+x+"</span>"}).join("");d.innerHTML="<div>"+h+h+"</div>";m.insertBefore(d,b?b.nextSibling:m.firstChild);clk()}
 function clk(){var u=document.querySelectorAll("[data-clk]");if(!u.length)return;var t=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});[].forEach.call(u,function(e){e.textContent=t});}
 setInterval(clk,15000);
@@ -1015,7 +1015,7 @@ var FB=[];
 function readSq(){var r=[];[].forEach.call(document.querySelectorAll("#lu2 .bc,#lu2 .pc:not(.open)"),function(c){var h=c.querySelector("h3"),rl=c.querySelector(".bcr,.rl"),nm=c.querySelector("em,.nm");if(h&&rl)r.push([h.textContent.trim(),nm?nm.textContent.trim():"",rl.textContent.trim()])});return r.length?r:FB}
 function sq2(){var L=$("sq2l");if(!L)return;var r=readSq();L.innerHTML=r.map(function(x,i){return'<div class="sq2r"><em>0'+(i+1)+'</em><div><h4>'+esc(x[0])+'</h4><small>'+esc(x[2])+(x[1]?" · "+esc(x[1]):"")+'</small></div><button type="button" data-cp="'+esc(x[0])+'">Copy IGN</button></div>'}).join("")}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cp]");if(b)copy(b.dataset.cp,"Copied "+b.dataset.cp);var a=e.target.closest&&e.target.closest("#sq2 [data-role]");if(a){var ro=$("ro");if(ro){ro.value=a.dataset.role;ro.dispatchEvent(new Event("change"))}}
- if(e.target.id==="sq2s")share("Indian Elite Main Roster: "+readSq().map(function(x){return x[0]+" ("+x[2]+")"}).join(", "))});
+ if(e.target.id==="sq2s")share("Indian Elite IE Ultima: "+readSq().map(function(x){return x[0]+" ("+x[2]+")"}).join(", "))});
 /* 4. role quiz */
 var QS=[["The plane door opens. What are you doing?",["Calling the drop for the whole squad","Picking the hottest building","Scanning for the highest rooftop","Checking everyone has meds and a plan","Eyeing a quiet angle near the edge"]],
 ["The zone is closing and enemies are ahead.",["Give a clear rotation call","Push in first and force the fight","Hold a long angle and wait","Cover the team while they heal","Loop around and hit from behind"]],

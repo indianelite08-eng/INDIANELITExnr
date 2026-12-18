@@ -28,7 +28,9 @@ async function emit(name, code, loader) {
 
 for (const f of manifest.js) await emit(f, fs.readFileSync(path.join(SRC, 'js', f), 'utf8'), 'js');
 // CSS: shared base (site.css + ui.css) is its own cacheable file; per-page runs keep the ORIGINAL cascade order.
-const SHARED = new Set(['site.css', 'ui.css']);
+// Layers that every public page loads in the same order. Contiguous runs of these become ONE cached file (shared.<hash>.css)
+// instead of being copied into every page bundle.
+const SHARED = new Set(['site.css','ui.css','v87.css','lastwave.css','v90.css','v92.css','nofloat.css','black.css','motion94.css','esports96.css','v99.css','v1.css','fix20.css','elite-island.css','mobile.css','flame.css','refresh.css','island-glass.css','pwa.css','layout.css','motion2.css','brand.css']);
 const byContent = new Map();
 const cssLinks = {};
 for (const [page, parts] of Object.entries(manifest.css)) {
@@ -45,7 +47,7 @@ for (const [page, parts] of Object.entries(manifest.css)) {
     const key = crypto.createHash('sha1').update(css).digest('hex');
     let name = byContent.get(key);
     if (!name) {
-      name = r.shared ? 'base.css' : `${page}.${++n}.css`;
+      name = r.shared ? `shared.${key.slice(0, 6)}.css` : `${page}.${++n}.css`;
       if (fs.existsSync(path.join(OUT, name))) name = `${page}.${key.slice(0, 6)}.css`;
       byContent.set(key, name);
       await emit(name, css, 'css');

@@ -1,26 +1,26 @@
-/* Brand theme: black base, red actions, gold highlights, silver lines, white text, green for live/success. Loaded last. Logo untouched. */
-html:root:root:root{--ac:#ff0000!important;--ach:#ff0000!important;--ac2:#EED59A!important;--ac2h:#EED59A!important;--acr:255,0,0!important;--silver:#c7ccd1!important;--gr:#12b76a!important;--ok:#12b76a!important;--ie-grn:#12b76a!important;--bg:#050505!important;--tx:#F5F1E8!important;--mut:#c7ccd1!important;--ln:rgba(199,204,209,.2)!important;--v99-line:rgba(199,204,209,.18)!important;--ie-grad:linear-gradient(120deg,#EED59A,#F7E6BD)!important}
+/* PALETTE (only these 4 + green for live/success): black #050505, red #E10600, silver #C7CCD1, white #F5F1E8. One button colour = red everywhere. Loaded last. */
+html:root:root:root{--ac:#E10600!important;--ach:#ff2a1f!important;--ac2:#ff2a1f!important;--ac2h:#ff2a1f!important;--acr:225,6,0!important;--silver:#c7ccd1!important;--gr:#12b76a!important;--ok:#12b76a!important;--ie-grn:#12b76a!important;--bg:#050505!important;--tx:#F5F1E8!important;--mut:#c7ccd1!important;--ln:rgba(199,204,209,.2)!important;--v99-line:rgba(199,204,209,.18)!important;--ie-grad:linear-gradient(120deg,#E10600,#ff3b30)!important}
 /* red = main action */
-html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:#ff0000!important;color:#F5F1E8!important}
+html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg){background:#E10600!important;color:#fff!important;-webkit-text-fill-color:#fff}
 /* silver = secondary buttons and card edges */
 html:root:root body .btn.o{border:1px solid #c7ccd1!important;color:#F5F1E8!important}
 html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc){border-color:rgba(199,204,209,.22)!important}
 /* gold = headline accent, numbers, prices, section labels */
-html:root:root body #a h1 .ot{background:linear-gradient(100deg,#EED59A,#F7E6BD,#EED59A)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
-html:root:root body :is(.kk,.kick,#a .hm b,.st b,.pr b,.shp-pr){color:#EED59A!important;-webkit-text-fill-color:#EED59A}
+html:root:root body #a h1 .ot{background:linear-gradient(100deg,#fff,#C7CCD1,#fff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:root:root body :is(.kk,.kick,#a .hm b,.st b,.pr b,.shp-pr){color:#C7CCD1!important;-webkit-text-fill-color:#C7CCD1}
 /* gold to silver hairline under the header */
-html:root:root body :is(header#hd,header.bh){border-bottom:1px solid #EED59A!important;box-shadow:0 2px 0 rgba(199,204,209,.5)!important}
-html:root:root body footer{background:#050505!important;border-top:1px solid #EED59A!important}
+html:root:root body :is(header#hd,header.bh){border-bottom:1px solid #C7CCD1!important;box-shadow:0 2px 0 rgba(199,204,209,.5)!important}
+html:root:root body footer{background:#050505!important;border-top:1px solid #C7CCD1!important}
 /* green = live, open, approved */
 html:root:root body :is(.ch.live,.ch.open,.pill.live,.pill.approved){background:#12b76a!important;border-color:#12b76a!important;color:#04150d!important}
-::selection{background:#EED59A;color:#050505}
+::selection{background:#C7CCD1;color:#050505}
 /* black and charcoal backgrounds; red and green are accents only */
 :root{color-scheme:dark}
 html:root:root:root body{background:#050505!important}
 html:root:root:root body main>section:nth-of-type(even){background:#0B0B0B!important}
 html:root:root:root body main>section:nth-of-type(odd){background:#050505!important}
 /* Menu button stays on the right; the drop-down opens in the centre */
-html:root:root:root body #ie-lm{background:#ff0000!important;color:#F5F1E8!important}
+html:root:root:root body #ie-lm{background:#E10600!important;color:#fff!important}
 html:root:root:root body .ie-dd-p{position:fixed!important;left:50%!important;right:auto!important;top:68px!important;translate:-50% 0}
 html:root:root:root body #m2{left:50%!important;right:auto!important;translate:-50% 0;margin:0!important;width:min(720px,calc(100vw - 24px))!important;transform-origin:50% 0!important}
 /* keep the tryouts banner below the headline text */
@@ -29,22 +29,91 @@ html:root:root:root body #a.bx{flex-wrap:wrap}
 /* esports styling */
 html:root:root body main :is(h1,h2,h3){text-transform:uppercase!important;font-family:"Chakra Petch",Inter,sans-serif!important;letter-spacing:.01em!important}
 html:root:root body main h2{font-style:italic!important}
-html:root:root body main h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;background:linear-gradient(90deg,#ff0000 0 55%,#EED59A 55% 80%,#c7ccd1 80%);transform:skewX(-30deg)}
-html:root:root:root body #a.bx{background:linear-gradient(115deg,transparent 0 58%,rgba(238,213,154,.1) 58% 72%,transparent 72% 74%,rgba(199,204,209,.08) 74% 76%,transparent 76%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),#050505!important}
-html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*){clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:0!important;border-top:3px solid #EED59A!important;transition:transform .2s ease}
+html:root:root body main h2::after{content:"";display:block;width:96px;height:5px;margin-top:10px;background:linear-gradient(90deg,var(--pg,#E10600) 0 40%,#F5F1E8 40% 60%,#C7CCD1 60%);transform:skewX(-30deg)}
+html:root:root:root body #a.bx{background:linear-gradient(115deg,transparent 0 58%,rgba(199,204,209,.1) 58% 72%,transparent 72% 74%,rgba(199,204,209,.08) 74% 76%,transparent 76%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),#050505!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*){clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:0!important;border-top:3px solid #C7CCD1!important;transition:transform .2s ease}
 html:root:root body :is(a,button).btn{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 @media (hover:hover){html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*):hover{transform:translateY(-4px);border-top-color:#ff0000!important}}
 /* next tournament block */
-html body .nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:12px;padding:16px 22px;background:#0B0B0B;color:#F5F1E8;border-left:6px solid #ff0000;border-bottom:2px solid #EED59A}
-html body .nx .nx-tag{display:block;color:#EED59A;text-transform:uppercase;letter-spacing:.12em}
+html body .nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:12px;padding:16px 22px;background:#0B0B0B;color:#F5F1E8;border-left:6px solid #e5231b;border-bottom:2px solid #C7CCD1}
+html body .nx .nx-tag{display:block;color:#C7CCD1;text-transform:uppercase;letter-spacing:.12em}
 html body .nx .nx-name{display:block;font:italic 700 24px/1.2 "Chakra Petch",Inter,sans-serif;text-transform:uppercase}
 html body .nx .nx-facts{display:flex;flex-wrap:wrap;gap:12px 26px;color:#c7ccd1;font-size:12px;text-transform:uppercase}
 html body .nx .nx-facts b{display:block;color:#F5F1E8;font-size:18px}
-html body .nx .nx-go{background:#ff0000;color:#F5F1E8;padding:13px 24px;font-weight:700;text-transform:uppercase;text-decoration:none}
+html body .nx .nx-go{background:#E10600;color:#120a02;padding:13px 24px;font-weight:700;text-transform:uppercase;text-decoration:none}
 html body .nx{position:relative;z-index:1;margin-top:80px}
 html:root:root:root body .nx+#a{padding-top:16px!important;margin-top:0!important}
 html body .nx-stick{display:none}
-@media (max-width:700px){html body .nx-stick{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:998;background:#ff0000;color:#F5F1E8;text-align:center;padding:14px;font-weight:700;text-transform:uppercase;text-decoration:none;border:1px solid #EED59A;box-shadow:0 8px 24px #000c}
+@media (max-width:700px){html body .nx-stick{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:998;background:#E10600;color:#120a02;text-align:center;padding:14px;font-weight:700;text-transform:uppercase;text-decoration:none;border:1px solid #C7CCD1;box-shadow:0 8px 24px #000c}
 html body{padding-bottom:76px!important}}
 /* phone: let the offline stream card grow so its buttons are not cut off */
 @media (max-width:700px){html:root:root body .trv:has(.trf){aspect-ratio:auto!important;height:auto!important;padding-top:0!important}html:root:root body .trv>.trf{position:static!important;padding:24px 16px!important}}
+
+/* ===== v100: logo colours (orange + gold + white on black), red kept as an accent ===== */
+html:root:root:root{--red:#e5231b}
+html:root:root body :is(.btn:not(.o),a.b:not(.o),.btn2.p,.cta,.ie-reg) *{color:#fff!important;-webkit-text-fill-color:#fff}
+/* outline buttons were rendering white-on-white: make the text always readable */
+html:root:root:root body .btn.o,html:root:root:root body a.btn.o,html:root:root:root body button.btn.o{background:#111!important;color:#F5F1E8!important;-webkit-text-fill-color:#F5F1E8!important;border:1px solid #E10600!important;opacity:1!important;filter:none!important}
+html:root:root:root body .btn.o::before{display:none!important}
+html:root:root:root body .btn.o:hover{background:#E10600!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* red accents: live, alerts, ended, hover bars, active tabs underline, numbers */
+html:root:root:root body :is(.pill.live,.ch.live,.stb.lv,.mx-live i,.bx-badge i){background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+html:root:root:root body :is(.pill.live,.ch.live) *{color:#fff!important}
+html:root:root:root body :is(.tabs button.on,.ie-sqtabs .ch.on,.trt button.on,.gp-tabs .on){background:#E10600!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important}
+html:root:root:root body .ie-sqtabs .ch.on small{color:#fff!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc,.hw>*):hover{border-top-color:var(--red)!important}
+html:root:root body #a .hm b,html:root:root body .stats b{color:#E10600!important}
+html:root:root body a:not(.btn):not(.cta):not([class*="ie-"]):not(.mo):not(.bb):not(.br){color:#C7CCD1}
+html:root:root body footer a,html:root:root body .ie-ft a{color:#F5F1E8!important}
+html:root:root body footer a:hover{color:#E10600!important}
+html:root:root body h1,html:root:root body h2{color:#F5F1E8}
+/* text that was dim, tiny or clipped: keep it readable everywhere */
+html:root:root body main :is(p,li,small,dd,dt,label,span){text-shadow:none}
+html:root:root body :is(.bx-proof-card small,.sub,.lead,.ds,.nm,small){color:#d9d4c7!important;opacity:1!important}
+html:root:root body .bx-proof-card b{color:#E10600!important;display:block}
+html:root:root body .bx-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+html:root:root body .bx-proof-card{background:#0f0f0f;border-left:3px solid var(--red);padding:10px 12px}
+html:root:root body .bx-proof-card small{font-size:13px!important;line-height:1.45}
+html:root:root body .ie-ft-cp,html:root:root body .cp,html:root:root body .cp *{color:#c7ccd1!important;font-size:12px}
+html:root:root body ::selection{background:#E10600;color:#050505}
+html:root:root body .ie-prog,html:root:root body #bar{background:linear-gradient(90deg,#e5231b,#E10600,#C7CCD1)!important}
+html:root:root body .bx{background:radial-gradient(60% 50% at 85% 20%,rgba(225,6,0,.16),transparent 70%),radial-gradient(40% 40% at 5% 90%,rgba(229,35,27,.14),transparent 70%),#050505!important}
+/* squads page */
+html:root:root body .sq2 .sq2-k{color:#e5231b!important}
+html:root:root body .sq2 .sq2-tabs button{color:#F5F1E8!important;opacity:1!important}
+html:root:root body .sq2 .sq2-tabs button.on{background:#E10600!important;color:#fff!important}
+html:root:root body .sq2 .sq2-tabs button small{color:inherit!important;opacity:.8}
+html:root:root body .sq2 .sq2-strip i.on{background:#E10600!important}
+html:root:root body .sq2 .tag{background:#e5231b!important;color:#fff!important}
+html:root:root body .sq2 .meta b{color:#F5F1E8!important}
+html:root:root body .sq2 .meta small{color:#c7ccd1!important}
+/* v100: force the logo gradient + dark text on every primary button (older rules painted a red gradient with transparent text) */
+html:root:root:root body :is(a.btn,button.btn,.btn2.p,.nx-go,a.cta,button.cta):not(.o):not(.dis){background:#E10600!important;background-image:#E10600!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+html:root:root:root body :is(a.btn,button.btn,.nx-go):not(.o):hover{background-image:#E10600!important;filter:brightness(1.08)}
+html:root:root:root body a.nx-go{color:#fff!important}
+html:root:root:root body .btn.dis{background:#2a2a2a!important;color:#d9d4c7!important;-webkit-text-fill-color:#d9d4c7!important}
+
+/* ===== PER-PAGE ACCENT (same 4 colours, different lead on each page; buttons stay red everywhere) ===== */
+body{--pg:#E10600}
+body[data-pg=home],body[data-pg=tournaments],body[data-pg=register],body[data-pg=results],body[data-pg=dream],body[data-pg=notfound]{--pg:#E10600}
+body[data-pg=squads],body[data-pg=awards],body[data-pg=community],body[data-pg=rules],body[data-pg=terms],body[data-pg=privacy]{--pg:#C7CCD1}
+body[data-pg=shop],body[data-pg=gallery],body[data-pg=player]{--pg:#F5F1E8}
+html:root:root body :is(.kk,.kick,.sq2 .sq2-k){color:var(--pg)!important;-webkit-text-fill-color:var(--pg)}
+html:root:root body :is(header#hd,header.bh){border-bottom-color:var(--pg)!important}
+html:root:root body footer{border-top-color:var(--pg)!important}
+html:root:root body :is(.card,.tile,.tc,.jc,.pc,.trc,.fc):hover{border-color:var(--pg)!important}
+body[data-pg=squads] main>section:nth-of-type(even),body[data-pg=awards] main>section:nth-of-type(even),body[data-pg=community] main>section:nth-of-type(even){background:#0d0e10!important}
+body[data-pg=home] main>section:nth-of-type(even),body[data-pg=tournaments] main>section:nth-of-type(even),body[data-pg=register] main>section:nth-of-type(even){background:#120607!important}
+body[data-pg=shop] main>section:nth-of-type(even),body[data-pg=gallery] main>section:nth-of-type(even){background:#0b0b0b!important}
+
+/* ===== HOME HERO: Deku poster + main squad ===== */
+html:root:root body #a.bx .bx-kit{width:clamp(260px,30vw,440px);border:1px solid rgba(199,204,209,.35);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #E10600,0 18px 60px rgba(225,6,0,.35)}
+.bx-squad{flex-basis:100%;margin:8px 16px 0;width:calc(100% - 32px);position:relative;z-index:2}
+.bx-sq-t{margin:0 0 8px;font:700 12px/1 "Chakra Petch",Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C7CCD1}
+.bx-squad ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bx-squad li{position:relative;border:1px solid rgba(199,204,209,.3);border-radius:10px;overflow:hidden;background:#0b0b0b}
+.bx-squad li:hover{border-color:#E10600}
+.bx-squad img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.bx-squad b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;text-align:center;font:700 12px/1 "Chakra Petch",Inter,sans-serif;letter-spacing:.08em;color:#fff;background:linear-gradient(transparent,rgba(5,5,5,.92))}
+.bx-squad>a{display:inline-block;margin-top:8px;color:#F5F1E8;font-weight:700;font-size:13px;text-decoration:underline;text-decoration-color:#E10600}
+@media(max-width:700px){.bx-squad ul{gap:5px}.bx-squad b{font-size:10px;padding:10px 2px 4px}}

@@ -3,14 +3,13 @@
 Static multi-page site in `site/`, built from `src/` (CSS/JS) plus Supabase. Hosted on Vercel or Netlify.
 Owner email: **indianelite08@gmail.com**. Branding is **INDIAN ELITE** only.
 
-## Palette
-- Red `#FF0000` — primary actions.
-- Gold `#EED59A` — accent only (headlines, labels, prices, hairlines).
-- Dark `#050505` / `#0B0B0B` — surfaces.
-- Warm white `#F5F1E8` — text.
-
-`src/css/brand.css` is loaded last and enforces this palette. `src/js/themes.js` keeps the
-`logo` theme and sets the browser theme colour to `#050505`.
+## Palette (4 colours only, plus green for live/success)
+- Black `#050505` (surfaces; `#0B0B0B`, `#120607` red-tinted and `#0D0E10` silver-tinted for alternate sections).
+- Red `#E10600` - every button, one colour site-wide.
+- Silver `#C7CCD1` - lines, secondary text, secondary buttons.
+- White `#F5F1E8` - text.
+Each page sets `data-pg` on `<body>`; `src/css/brand.css` gives each page a lead accent (red: home, tournaments, register,
+results, dream; silver: squads, awards, community, rules, terms, privacy; white: shop, gallery, player). Buttons never change.
 
 ## Edit and build
 - CSS/JS: edit files in `src/`, then run `npm install` (once) and `npm run build`.
@@ -46,3 +45,12 @@ the Indian Elite team, not promised on the site.
 Deploy the `site/` directory. `robots.txt`, `sitemap.xml`, `_headers` and `_redirects` are included.
 After changing the domain, update the canonical links and `sitemap.xml` (or run
 `sh tools/set-domain.sh https://your-domain.in` where available).
+
+## Control Room access
+The sign-in now asks the database (`reg_admin_ping`) whether the account is in `site_owners`. A fan who signed up on the
+public site is signed out of the Control Room immediately. Add owners only with `insert into public.site_owners`.
+In Supabase > Authentication, keep "Confirm email" ON.
+
+## Player photos
+`node tools/export-player-photos.mjs` moves photos stored inside the database into `site/img` and writes
+`supabase/replace-player-photos.sql` (run it once in the SQL editor).
